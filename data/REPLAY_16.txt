@@ -1,0 +1,74 @@
+==== verify_exact_rational.py ====
+{"lost_slope_upper": "1/48", "retained_slope_lower": "1/24", "speed_lower": "164/5", "triangle_slack_lower": "1/250"}
+rejected_mutants 10 negative_control=uncut_triangle_fails
+==== verify_grid.py ====
+primal relaxation certificates 24 bodies 8
+==== verify_bary.py ====
+control_below fixed below-threshold separator checked
+control_sharp d 2 n 3 simplices 3 balanced atoms 7
+skew3 d 3 n 4 simplices 5 balanced atoms 17
+needle3 d 3 n 4 simplices 5 balanced atoms 17
+flat3 d 3 n 4 simplices 7 balanced atoms 25
+fan3 d 3 n 4 simplices 5 balanced atoms 17
+skew4 d 4 n 5 simplices 4 balanced atoms 16
+thin4 d 4 n 5 simplices 4 balanced atoms 16
+split4 d 4 n 5 simplices 3 balanced atoms 11
+skew5 d 5 n 6 simplices 4 balanced atoms 19
+thin5 d 5 n 6 simplices 3 balanced atoms 13
+split5 d 5 n 6 simplices 3 balanced atoms 13
+skew6 d 6 n 7 simplices 2 balanced atoms 8
+spike7 d 7 n 8 simplices 2 balanced atoms 9
+instances 14 corruptions rejected 95
+==== test_integer_band.py ====
+outside problem 2 2 91 (6, 6) (8, 8) 0 -1
+critical 2 3 91 -1 -1
+outside problem 3 3 56 (1, 1, 1) (3, 3, 3) 0 -1
+critical 3 4 56 -1 -1
+signed rectangle 19 (-4, -1) (-2, 1) -12 -2
+numeric and schema controls complete
+==== verify_triangle_rigidity.py ====
+atom_p0.json (146, 141, 16, 140, 5, '4243578096945/7395555347677')
+tri_big0_n3.json (599, 599, 497, 598, 0, '0')
+tri_big0_n4.json (56, 54, 47, 54, 0, '0')
+tri_big0_n5.json (56, 56, 55, 56, 0, '0')
+==== verify_scaled.py ====
+rejected_mutants 7
+tri_scaled_n4.json 70 (72, 72, 65, 72, 0, '0')
+rejected_mutants 7
+tri_scaled_n5.json 70 (72, 72, 69, 72, 0, '0')
+==== verify_interval_kernels.py ====
+3 one-coordinate density 12 mass 24 normalized lower 1/12 upper 25/24
+4 one-coordinate density 135/7 mass 270/7 normalized lower 7/90 upper 35/54
+5 one-coordinate density 143/2 mass 143 normalized lower 4/143 upper 55/13
+==== verify_cube_tv_v2.py ====
+1 9508 14118 101238 208803 417605
+2 295933 290040 5711639 17848869 71395476
+3 7107825 5724584 326147964 1365744598 8194467585
+4 140533731 109807452 18404626365 96624288416 772994307323
+5 2731134502 1680376652 1033668937732 6525035169430 65250351694297
+8 16406127343924 5711865248112 148733232582484215 1412965709533600035 22607451352537600546
+10 5009325817258065 1288100125082211 317727818525972643770 3693585890364431983819 73871717807288639676361
+16 116518558619563350342511 10396714978085363802501 3154145609712163943842032125823 56774620974818950989156578264806 1816787871194206431653010504473766
+==== verify_power_ends.py ====
+active 2780 excluded 1420 tail 50
+upper bounds rounded up 49959/62500 157577/200000 largest box (76, 48)
+==== verify_double_cone_large.py ====
+OK 64 rational intervals; worst bound scaled up to 1/1000000: -1776
+OK 8 endpoint bounds, 2 reserves, 3 tail bounds, left mass
+==== verify_double_ramps.py ====
+OK 1082 brackets 2164 groups 1103 nonempty integrations 2110 leaves, largest (860, (3, 3, False))
+==== verify_join_large.py ====
+OK r=3 all p>=80: 2 reserves, 6 pointwise bounds, mass, first moment, tails
+==== verify_join_ramps.py ====
+OK 3472 clipped 3452 {'root': 7707, 'empty': 3136, 'local': 0, 'integral': 3045} leaves 3586 max 80
+==== verify_bipyramid_tail.py ====
+parameter pairs 481 odd 247 minimum derivative margin (Fraction(6203, 222264), 6, 6)
+==== verify_heights.py ====
+height4_4.json (5, 9) mutations 8
+height4_5.json (11, 16) mutations 8
+height5_5.json (11, 16) mutations 8
+==== test_asym.py ====
+asym_signed_4_4.json (4, 4, 6, 3, 20, 27) mutations rejected 13
+asym_4_5.json (4, 5, 8, 4, 34, 48) mutations rejected 13
+flat half correctly rejected
+==== finished 16 sequential checks ====

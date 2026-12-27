@@ -1,0 +1,16 @@
+{
+  "schema": "half-disk-inequalities-v1",
+  "b": "999/1000",
+  "c": "3/2",
+  "sum_lo": "159/125",
+  "sum_hi": "637/500",
+  "width_lo": "11/250",
+  "width_hi": "9/200",
+  "inner_lo": "1/16",
+  "inner_hi": "21/100",
+  "slope_lo": "1/16",
+  "slope_hi": "1/4",
+  "endpoint_speed": "32",
+  "loss_lip": "1/48",
+  "second_width": "24/25"
+}

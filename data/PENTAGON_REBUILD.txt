@@ -1,0 +1,29 @@
+WSL2 isolated single-worker reproduction. Standard output follows.
+lattice 34 candidate 628
+atoms 12003
+edges 373
+pruned 11991 369
+iteration 0 rank 334 support 11991 negative 4290
+iteration 1 rank 334 support 7701 negative 2807
+iteration 2 rank 333 support 4894 negative 1440
+iteration 3 rank 332 support 3453 negative 650
+iteration 4 rank 330 support 2802 negative 201
+iteration 5 rank 327 support 2598 negative 33
+iteration 6 rank 327 support 2565 negative 1
+iteration 7 rank 327 support 2564 negative 0
+FOUND recomputed/tri_big0_n3.json 2564
+recomputed/tri_big0_n3.json (5, 3, "('9', '12')", 2564, [1])
+rejected_mutants 7
+same data True
+byte-identical atom_p0.json
+eca914ef42bed77082c28673c056ab69721d2f6b2b61fa6920bdcf457a8d5de6  atom_p0.json
+eca914ef42bed77082c28673c056ab69721d2f6b2b61fa6920bdcf457a8d5de6  recomputed/atom_p0.json
+byte-identical tri_big0_n3.json
+ff2c29b1e81ea630b56e6bc75237b06a2eb580ed5c33e743f2b3d9b00bb94ae9  tri_big0_n3.json
+ff2c29b1e81ea630b56e6bc75237b06a2eb580ed5c33e743f2b3d9b00bb94ae9  recomputed/tri_big0_n3.json
+byte-identical tri_big0_n4.json
+f0ce772e43234a3731a255da2cab22ef093c874a112c3d9faf96d18aad1886d6  tri_big0_n4.json
+f0ce772e43234a3731a255da2cab22ef093c874a112c3d9faf96d18aad1886d6  recomputed/tri_big0_n4.json
+byte-identical tri_big0_n5.json
+715dd6bdc65f30f92db470344edecc5506c20eac0e498f371e38312be3d9ac16  tri_big0_n5.json
+715dd6bdc65f30f92db470344edecc5506c20eac0e498f371e38312be3d9ac16  recomputed/tri_big0_n5.json
