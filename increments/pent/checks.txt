@@ -1,0 +1,80 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+9aaf06d9c2892fe8d8bbb29198815fb7e19d64250f1271d856c258cb1cdd2f43  lib/PentagonSpec.lean
+f81e67e5e43841ad98608dd0cc363ee8183d3d6e4479e2dbccf99388c59bf7a8  lib/PentagonBase.lean
+c511e05e9d39d43a38febbd30da5cf8aea4984c4ca106e7cc8ce4b8c7ec89c9a  lib/PentagonDual.lean
+ee04114378467aaf565f40f5a9cb2211065a5a93ec339b6047dde8d85705c466  lib/PentagonTables.lean
+50ba15aa021cf75999cfa5581699e0faa7487609b19954c6e78f655dd8d068bc  lib/PentagonArea.lean
+8649dd7bbf4891c182f9b62a24a6ee208137356b083f08b0fffd2f886f831ece  lib/PentagonBary.lean
+d47549c7398753de1038de02ea36941db7a12a0cbae53716d027ad6396608a70  lib/PentagonWinding.lean
+8d6fdbfe35bdff68e57be8f2a57628951cd798f3cab738f82c466c53977cdbc2  lib/PentagonEdges.lean
+e826950b8f93acf5a42a72c592fd288478446fb6b5bd4e5c1811ef904d0009aa  lib/PentagonVertices.lean
+2779bb474ad236b2edcc5063049754a949d31ad6b160d65a679475e3c48cf395  lib/PentagonCycle.lean
+73247eac44c898a019257f789591b274a4eb95c39ae1b0316cb9c83e1a58779d  lib/PentagonFan.lean
+94cfe7bf895de9b4e7b3fbf345a99b35933d5857b66865d3983270af2739f3cc  lib/PentagonCriterion.lean
+25ae9625070b9e94e0f4fccf4d672244d57f48de34944c7737e00cd398d1147f  lib/PentagonMean.lean
+afb1f077f04e234d4e5d8414ad76bd7e2143901f1cbb949f36e51d5118bb52b1  lib/PentagonFlat.lean
+77fcbb83f3bde7688f9cc13b4e5e1cdbf74d08190bf7177abf294e46309253c8  Statement.lean
+455c8ee6749eac27b57cbafe2f2503d2512f891927103a03d3c7d927df12ea0e  FanBound.lean
+ef21dab0eb8945e1cf28a1ea7d3015082ddcf891cb41d6f5220864addece80a5  SymRows.lean
+16f05c74e1c933d7281d2dffc625f5960e1e24d9281b9ba100e08349d627e922  Potentials.lean
+277aa7c86b8f57b2bfe40d7b1890f6775b53168d554c4f01b8a486d0c8eaab91  Rates.lean
+0cbfbbf526f19baebc641833e1373cbb236f43339536add453790efa3c062b0f  VertexMean.lean
+d1f0b6c9d07732c605aaa359f96038fde21d134c60369d2062c75556737b65a6  FiveReduction.lean
+34995b1894c1928b7a3ea8c062d9333b66dd30f4aed78c71134cd63772ad4c3a  Audit.lean
+AllPentagons : Prop
+def PentMix.AllPentagons : Prop :=
+∀ (K : Set (EuclideanSpace ℝ (Fin 2))) (n : ℕ),
+  OMA.S_finance_convex_body_complete_mixability.IsConvexBody K →
+    (Set.extremePoints ℝ K).ncard = 5 →
+      2 + 1 ≤ n →
+        OMA.S_finance_convex_body_complete_mixability.CompletelyMixable n
+          (OMA.S_finance_convex_body_complete_mixability.uniformOn K)
+PentMix.three_counts : AllPentagons ↔ ∀ (P : Set E), IsPentagon P → Mix P 3 ∧ Mix P 4 ∧ Mix P 5
+PentMix.bad_count (P : Set E) (hp : IsPentagon P) : (∃ n, 3 ≤ n ∧ ¬Published P n) ↔ ∃ n, 3 ≤ n ∧ n ≤ 5 ∧ ¬Mix P n
+PentMix.Table.Five.Centered.five {P : Set E} {a b c d e : E} (h : Centered P a b c d e) (hp : IsPentagon P) : Mix P 5
+'PentMix.published_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.three_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.bad_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Five.Centered.ear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Five.Centered.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Five.potentials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Five.get_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Five.Centered.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def PentMix.Published : Set E → ℕ → Prop :=
+fun P n =>
+  OMA.S_finance_convex_body_complete_mixability.CompletelyMixable n
+    (OMA.S_finance_convex_body_complete_mixability.uniformOn P)
+def PentMix.IsPentagon : Set E → Prop :=
+fun P => IsCompact P ∧ Convex ℝ P ∧ (interior P).Nonempty ∧ (Set.extremePoints ℝ P).ncard = 5
+structure PentMix.Table.Five.Centered (P : Set E) (a b c d e : E) : Prop
+number of parameters: 6
+parents:
+  PentMix.Table.Five.Centered.toCycle : Table.Cycle P a b c d e
+fields:
+  PentMix.Table.Cycle.vertices : Set.extremePoints ℝ P = {a, b, c, d, e}
+  PentMix.Table.Cycle.abc : 0 < det a b c
+  PentMix.Table.Cycle.abd : 0 < det a b d
+  PentMix.Table.Cycle.abe : 0 < det a b e
+  PentMix.Table.Cycle.acd : 0 < det a c d
+  PentMix.Table.Cycle.ace : 0 < det a c e
+  PentMix.Table.Cycle.ade : 0 < det a d e
+  PentMix.Table.Cycle.bcd : 0 < det b c d
+  PentMix.Table.Cycle.bce : 0 < det b c e
+  PentMix.Table.Cycle.bde : 0 < det b d e
+  PentMix.Table.Cycle.cde : 0 < det c d e
+  PentMix.Table.Five.Centered.sum : a + b + c + d + e = 5 • centroid P
+constructor:
+  PentMix.Table.Five.Centered.mk {P : Set E} {a b c d e : E} (toCycle : Table.Cycle P a b c d e)
+    (sum : a + b + c + d + e = 5 • centroid P) : Centered P a b c d e
+field notation resolution order:
+  PentMix.Table.Five.Centered, PentMix.Table.Cycle
+PentMix.five_of_vertex_average {P : Set E} {a b c d e : E} (hp : IsPentagon P) (h : Table.Cycle P a b c d e)
+  (hc : a + b + c + d + e = 5 • centroid P) : Published P 5
+PentMix.remaining :
+  AllPentagons ↔
+    ∀ (P : Set E),
+      IsPentagon P →
+        ∀ (a b c d e : E), Table.Cycle P a b c d e → Mix P 3 ∧ Mix P 4 ∧ (a + b + c + d + e ≠ 5 • centroid P → Mix P 5)
+'PentMix.five_of_vertex_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

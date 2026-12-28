@@ -1,0 +1,36 @@
+# Five uniform points in a convex pentagon with matching centroids
+
+Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical exploration, proof construction, Lean formalization and checking. December 2026.
+
+Let K be a compact convex subset of the Euclidean plane with nonempty interior and exactly five extreme points. List them in counterclockwise order as a, b, c, d, e. Write g for the integral of the identity with respect to normalized area on K.
+
+**Theorem.** If a + b + c + d + e = 5g, then there is a probability law on five points of K with each marginal equal to normalized area on K and with sum 5g almost surely. No rotational symmetry is assumed.
+
+The Lean entry points are [FiveReduction.lean](FiveReduction.lean) (`PentMix.five_of_vertex_average`, `PentMix.remaining`) and [VertexMean.lean](VertexMean.lean) (`Centered.five`). The latter specifies the sum. The first uses the exact joint-law predicate of the [Left to Solve statement](https://github.com/lefttosolve2/open-math-agents/blob/0d6b8b3a04986ddcd470e84d5a2814847bc513d3/statements/finance-convex-body-complete-mixability.lean) by @nlhoahiep. [Statement.lean](Statement.lean) keeps the three definitions and proves the equivalence with this formulation. The original open theorem is omitted.
+
+For each fixed pentagon, all counts from three onwards are equivalent to counts 3, 4 and 5 together, by concatenating joint laws. Any failure implies a failure at one of those counts on the same body. The five-copy result above removes the matching-centroid case from the last count. Three and four copies for general pentagons and five copies for the other centroid positions remain outside this proof.
+
+## Proof
+
+Use the continuous dual test for complete mixability. Suppose the sum of f on every admissible five-tuple is nonnegative. For a triangle of vertices, integrate f in standard simplex coordinates and symmetrize over all six orders. Call this value R. Multiplication by the positive doubled area gives the integral over the physical triangle.
+
+1. Take three columns that are permutations of the vertices. Interpolating with common simplex coordinates preserves the required sum. [Rates.lean](Rates.lean) uses 22 such tables. [Potentials.lean](Potentials.lean) eliminates variables by explicit linear inequalities to obtain five real numbers of sum zero, one per vertex. On every triangle of distinct vertices, R is at least the sum of the three corresponding numbers.
+2. Score a fan triangulation by multiplying these lower bounds by the respective doubled areas and adding. Choose a fan whose score is maximal. Its middle triangle determines the affine interpolation of the three corresponding vertex numbers. Comparing with the two adjacent diagonal flips shows that the two remaining numbers lie below or on this plane.
+3. Each of those two remaining vertices occurs in just its ear triangle. The centroid identity implies that each ear accounts for less than three fifths of the area. Substituting the plane and the two deficits therefore gives a nonnegative fan score. See [FanBound.lean](FanBound.lean). This proves the integral test, and the compact representation theorem gives the joint law.
+
+## Reproduction
+
+Use Lean 4.33.1 and [Mathlib at 0df444a3](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). With a built checkout of that revision, set `PENT` to the absolute path of this directory. From the Mathlib checkout run
+
+```sh
+lake env bash "$PENT/verify.sh"
+```
+
+The script builds the modules in [dependency order](modules) in a fresh directory. Only Mathlib and its dependencies are required. [Audit.lean](Audit.lean) prints types and transitive axioms. The [author-side replay](checks.txt) used an empty output directory and the prebuilt dependencies. No independent review or platform acceptance is claimed. The hashes in SHA256SUMS can be checked from this directory with `shasum -a 256 -c SHA256SUMS`.
+
+## Sources
+
+- R. Wang, [Open Problem 5, §2.5](https://arxiv.org/pdf/1411.6190#page=16).
+- C. Grunspan, [convex quadrilaterals, v2](https://zenodo.org/records/25563853), for duality and common barycentric tables. J. Kulhia, [v2, Remark 81](https://zenodo.org/records/25421222), for addition of copy counts.
+- The modules in `lib/` adapt earlier work in this project, including the compact duality argument for symmetric bodies and the [regular polygon formalization](https://github.com/Magicalliuning/convex-body-complete-mixability-bounds/tree/c78a11b3a7e0f7b791958259a5fac28674249b93/formalization). All Lean dependencies specific to this result are included here.
+- See [NOTICE](NOTICE) for attribution of the upstream definitions and their Apache-2.0 license.
