@@ -166,4 +166,43 @@ PentMix.Table.Five.Sample.three : Mix K 3
 PentMix.Table.Five.Sample.every (n : ℕ) (hn : 3 ≤ n) : Published K n
 'PentMix.Table.Five.Sample.three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Five.Sample.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+47d72370a32c4f723f7267a2374b934d70c5cc8261a670dfa35b82cb8e92812f  Strict.lean
+70b2f8935376eceea8d4676fb071ef62392190ec017372e028e540aa101431db  Gauge.lean
+5a6bcfaf70f914ec380aa9add25735940ea364601aaba7e557e30c1e0051c594  Patch.lean
+528a742f41d9a400315a636ef54b501c07ad0833a8880f675662856a7b4efd78  Cone3.lean
+6cca1e9f111b251a11454d45303aea981c346dd6d4d1988e05121f1f0ec24aad  Cone4.lean
+8c40f4919f838e8f58be26ce8c35a01b36b168b25c514473a4d0cce73c9236a4  Cone5.lean
+193dff7814cc3b5d5a7722b48f799aef8583d64e61e2a6ee31cb1b19ad6596c9  Nodes3.lean
+792c8ce612c90870fcbde94b187773597427c550f827e82ff534af0faf159b41  Nodes4.lean
+56e732b0bcde99374c479162133214860c18c8e5fbd89a9e6cb56775ab4a9c22  Nodes5.lean
+7a1bf36567ae0c3a76f7047771b83eb541be5d83424d182ac428da5889086274  Join3.lean
+0db7e96bd48cfacaf3d2b4694495d28d7a33f72af725808c5cbfb775913eb188  Join4.lean
+c78e14eef5c6aeb59710eb535134211ede5150a11c4cb072eb6481be33daa0a1  Join5.lean
+d7d8d37a7f0e7c5f1b00e199de2312d18d52a9a1abc779484ed8801e0dedf065  OpenFamily.lean
+d0eaaae840dd738fab4eb9480e2cfacf0dd04d3e437e32b34c8cd3057351e288  LocalAudit.lean
+def PentMix.Table.Local.point : Verts :=
+![Five.Sample.a, Five.Sample.b, Five.Sample.c, Five.Sample.d, Five.Sample.x]
+def PentMix.Table.Local.region : Verts → Set E :=
+fun p => hull5 (p 0) (p 1) (p 2) (p 3) (p 4)
+PentMix.Table.Local.open_family :
+  ∃ ε, 0 < ε ∧ ∀ (p : Verts), dist p point < ε → IsPentagon (region p) ∧ ∀ (n : ℕ), 3 ≤ n → Published (region p) n
+PentMix.Table.Local.residual :
+  ∃ ε,
+    0 < ε ∧
+      (AllPentagons ↔
+        ∀ (p : Verts),
+          positive p →
+            ε ≤ dist p point →
+              Mix (region p) 3 ∧
+                (¬Level.HasCuts (region p) → Mix (region p) 4) ∧ (UncoveredFive (region p) → Mix (region p) 5))
+'PentMix.Table.Local.Stable.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.mix_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.P3.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.P4.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.P5.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.P3.local_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.P4.local_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.P5.local_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.open_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0

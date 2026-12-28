@@ -4,7 +4,9 @@ Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical expl
 
 Let K be a compact convex subset of the Euclidean plane with nonempty interior and exactly five extreme points. List them in counterclockwise order as a, b, c, d, e. Write g for the integral of the identity with respect to normalized area on K.
 
-**All counts for one pentagon.** Let K be the convex hull of (0,2), (−4,1), (0,0), (3,0), (2,1). For every integer n ≥ 3 the uniform area law on this K admits a constant-sum coupling. The sum is n times (−1/5,13/15). The theorem [Sample.every](ThreeExample.lean) uses the original Left to Solve predicate. This is a specific pentagon with unequal centroids. The arbitrary-pentagon problem remains open in this project.
+**All counts on an open family.** [OpenFamily.lean](OpenFamily.lean) proves the existence of a single positive radius around the ordered five vertices (0,2), (−4,1), (0,0), (3,0), (2,1). Under independent Euclidean displacements of every vertex smaller than that radius, the convex hull is still a full-dimensional pentagon and its normalized area law is n-completely mixable for every n ≥ 3. See [the proof and its limits](Neighborhood.md). The radius is existential.
+
+**Reference pentagon.** Let K be the convex hull of (0,2), (−4,1), (0,0), (3,0), (2,1). For every integer n ≥ 3 the uniform area law on this K admits a constant-sum coupling. The sum is n times (−1/5,13/15). The theorem [Sample.every](ThreeExample.lean) uses the original Left to Solve predicate. This is a specific pentagon with unequal centroids. The arbitrary-pentagon problem remains open in this project.
 
 **Three copies for this K.** Let A,B,C,D,X be the vertices listed above. Add U=(−3/5,3/5), V=(2/5,8/5), W=(7/5,3/5). The triples ACU, BDV and BXW all sum to three times the area centroid. [ThreeExample.lean](ThreeExample.lean) uses 13 tables with columns permuting those triples. Each row is a nondegenerate triangle. After weighting the tables, the directed edges cancel to the boundary of K, using the subdivision of AW at V. Linear programming suggested the support. The Lean proof verifies all membership, determinant, subdivision and rational weight calculations internally. There is no solver dependency.
 
@@ -34,7 +36,7 @@ Use Lean 4.33.1 and [Mathlib at 0df444a3](https://github.com/leanprover-communit
 lake env bash "$PENT/verify.sh"
 ```
 
-The script builds the modules in [dependency order](modules) in a fresh directory. Only Mathlib and its dependencies are required. [Audit.lean](Audit.lean), [ExtraAudit.lean](ExtraAudit.lean), [FourAudit.lean](FourAudit.lean) and [ThreeAudit.lean](ThreeAudit.lean) print types and transitive axioms. The [author-side replay](checks.txt) used an empty output directory and the prebuilt dependencies. No independent review or platform acceptance is claimed. The hashes in SHA256SUMS can be checked from this directory with `shasum -a 256 -c SHA256SUMS`.
+The script builds the modules in [dependency order](modules) in a fresh directory. Only Mathlib and its dependencies are required. [Audit.lean](Audit.lean), [ExtraAudit.lean](ExtraAudit.lean), [FourAudit.lean](FourAudit.lean), [ThreeAudit.lean](ThreeAudit.lean) and [LocalAudit.lean](LocalAudit.lean) print types and transitive axioms. The [author-side replay](checks.txt) used an empty output directory and the prebuilt dependencies. The transcript retains project declarations only. The unqualified axiom command for residual also prints an unrelated library declaration. No independent review or platform acceptance is claimed. The hashes in SHA256SUMS can be checked from this directory with `shasum -a 256 -c SHA256SUMS`.
 
 ## Sources
 
