@@ -148,4 +148,22 @@ PentMix.Table.Five.Sample.only_three : (∀ (n : ℕ), 3 ≤ n → Published Sam
 'PentMix.Table.Level.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Five.Sample.four_and_five' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Five.Sample.only_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+d941ce1fe791aa1c9994c72bb616f2fc16a06bfb5d696d513bd07aa326587288  ThreeExample.lean
+fa07d77f7dd70e6ea1036f897128eba671fa73de383058755a912cae3d88ed5c  ThreeAudit.lean
+def PentMix.Table.Five.Sample.K : Set E :=
+hull5 a b c d x
+def PentMix.Table.Five.Sample.a : E :=
+V 0 2
+def PentMix.Table.Five.Sample.b : E :=
+V (-4) 1
+def PentMix.Table.Five.Sample.c : E :=
+V 0 0
+def PentMix.Table.Five.Sample.d : E :=
+V 3 0
+def PentMix.Table.Five.Sample.x : E :=
+V 2 1
+PentMix.Table.Five.Sample.three : Mix K 3
+PentMix.Table.Five.Sample.every (n : ℕ) (hn : 3 ≤ n) : Published K n
+'PentMix.Table.Five.Sample.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Five.Sample.every' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0

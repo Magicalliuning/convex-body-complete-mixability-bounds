@@ -1,10 +1,14 @@
-# Four and five uniform points in a convex pentagon
+# Complete mixability for convex pentagons
 
 Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical exploration, proof construction, Lean formalization and checking. December 2026.
 
 Let K be a compact convex subset of the Euclidean plane with nonempty interior and exactly five extreme points. List them in counterclockwise order as a, b, c, d, e. Write g for the integral of the identity with respect to normalized area on K.
 
-**Four copies.** [Opposite pairs of triangles](Four.md) gives a geometric sufficient condition. [FourExample.lean](FourExample.lean) applies it to the same unequal-centroid pentagon as the five-copy test below. For that example the all-count question reduces to three copies.
+**All counts for one pentagon.** Let K be the convex hull of (0,2), (−4,1), (0,0), (3,0), (2,1). For every integer n ≥ 3 the uniform area law on this K admits a constant-sum coupling. The sum is n times (−1/5,13/15). The theorem [Sample.every](ThreeExample.lean) uses the original Left to Solve predicate. This is a specific pentagon with unequal centroids. The arbitrary-pentagon problem remains open in this project.
+
+**Three copies for this K.** Let A,B,C,D,X be the vertices listed above. Add U=(−3/5,3/5), V=(2/5,8/5), W=(7/5,3/5). The triples ACU, BDV and BXW all sum to three times the area centroid. [ThreeExample.lean](ThreeExample.lean) uses 13 tables with columns permuting those triples. Each row is a nondegenerate triangle. After weighting the tables, the directed edges cancel to the boundary of K, using the subdivision of AW at V. Linear programming suggested the support. The Lean proof verifies all membership, determinant, subdivision and rational weight calculations internally. There is no solver dependency.
+
+**Four copies.** [Opposite pairs of triangles](Four.md) gives a geometric sufficient condition. [FourExample.lean](FourExample.lean) applies it to the same unequal-centroid pentagon as the five-copy test below. This supplies the four-copy step of the all-count result.
 
 **Matching centroids, five copies.** If a + b + c + d + e = 5g, then there is a probability law on five points of K with each marginal equal to normalized area on K and with sum 5g almost surely. No rotational symmetry is assumed.
 
@@ -30,7 +34,7 @@ Use Lean 4.33.1 and [Mathlib at 0df444a3](https://github.com/leanprover-communit
 lake env bash "$PENT/verify.sh"
 ```
 
-The script builds the modules in [dependency order](modules) in a fresh directory. Only Mathlib and its dependencies are required. [Audit.lean](Audit.lean), [ExtraAudit.lean](ExtraAudit.lean) and [FourAudit.lean](FourAudit.lean) print types and transitive axioms. The [author-side replay](checks.txt) used an empty output directory and the prebuilt dependencies. No independent review or platform acceptance is claimed. The hashes in SHA256SUMS can be checked from this directory with `shasum -a 256 -c SHA256SUMS`.
+The script builds the modules in [dependency order](modules) in a fresh directory. Only Mathlib and its dependencies are required. [Audit.lean](Audit.lean), [ExtraAudit.lean](ExtraAudit.lean), [FourAudit.lean](FourAudit.lean) and [ThreeAudit.lean](ThreeAudit.lean) print types and transitive axioms. The [author-side replay](checks.txt) used an empty output directory and the prebuilt dependencies. No independent review or platform acceptance is claimed. The hashes in SHA256SUMS can be checked from this directory with `shasum -a 256 -c SHA256SUMS`.
 
 ## Sources
 
