@@ -113,4 +113,39 @@ PentMix.Table.Five.Sample.prior_debit_negative :
 'PentMix.Table.Five.Sample.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Five.Sample.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Five.Sample.prior_debit_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+fc8eb649510fa4ad45711e2d776e1b4efa42e030b1cd251cb7677e31edae9b59  lib/FourBasics.lean
+9b7900db3591771672e0b87caaaf72ee6ff1193b0d0c6b14e9b740769b4fd9d7  lib/PentagonLevel.lean
+576a064c4a0211a3a6a81d1763c574a1b899739dc3fac479e3aa5d062be0a803  lib/PentagonLevelRows.lean
+6c9416481669c77cf0334b3352a2a2c3354940bbe4356f09b272d3081924b40f  lib/PentagonPair.lean
+00c4a8273439f4827ca4109dc8a8392ab848de2158573831b87234b7bd422df5  lib/PentagonSingle.lean
+03cd4f75d986c4359d5fdc1664cefad9d5e0303af464130dd4a46db4c7f7f3e1  lib/PentagonLevelEdge.lean
+5e2549748549e15996ce6cdcf22857ed3a4f4af1511d529db6afbd9b5297a6fe  FourCuts.lean
+2c75fbf40aae2f7b48be67c1f3d383342c02f819365473fa71cb39e841ff8c03  FourExample.lean
+a1bb76b97c71d2c036f1cb7cdc2d232923e469adf9ee7e28525fd9456a16125b  FourAudit.lean
+def PentMix.Table.Level.HasCuts : Set E → Prop :=
+fun P => ∃ a b c d e x y z U V, Table.Cycle P a b c d e ∧ Cuts P a b c d e x y z U V
+structure PentMix.Table.Level.Cuts (P : Set E) (a b c d e x y z : E) (U V : ℝ) : Prop
+number of parameters: 11
+fields:
+  PentMix.Table.Level.Cuts.board : Board P (4 • centroid P) e x y z
+  PentMix.Table.Level.Cuts.edge1 : x ∈ segment ℝ a b
+  PentMix.Table.Level.Cuts.edge2 : y ∈ segment ℝ b c
+  PentMix.Table.Level.Cuts.edge3 : z ∈ segment ℝ c d
+  PentMix.Table.Level.Cuts.even : Opposite e x y z a c U
+  PentMix.Table.Level.Cuts.odd : Opposite x y z e b d V
+  PentMix.Table.Level.Cuts.total : 4 * (U + V) ≤ twice a b c d e
+constructor:
+  PentMix.Table.Level.Cuts.mk {P : Set E} {a b c d e x y z : E} {U V : ℝ} (board : Board P (4 • centroid P) e x y z)
+    (edge1 : x ∈ segment ℝ a b) (edge2 : y ∈ segment ℝ b c) (edge3 : z ∈ segment ℝ c d) (even : Opposite e x y z a c U)
+    (odd : Opposite x y z e b d V) (total : 4 * (U + V) ≤ twice a b c d e) : Cuts P a b c d e x y z U V
+PentMix.Table.Level.reduced :
+  AllPentagons ↔ ∀ (P : Set E), IsPentagon P → Mix P 3 ∧ (¬HasCuts P → Mix P 4) ∧ (UncoveredFive P → Mix P 5)
+PentMix.Table.Five.Sample.cuts : HasCuts Sample.K
+PentMix.Table.Five.Sample.four_and_five : Published Sample.K 4 ∧ Published Sample.K 5
+PentMix.Table.Five.Sample.only_three : (∀ (n : ℕ), 3 ≤ n → Published Sample.K n) ↔ Published Sample.K 3
+'PentMix.Table.Level.Cuts.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Level.HasCuts.published' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Level.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Five.Sample.four_and_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Five.Sample.only_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0

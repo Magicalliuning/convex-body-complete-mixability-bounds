@@ -1,12 +1,14 @@
-# Five uniform points in a convex pentagon
+# Four and five uniform points in a convex pentagon
 
 Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical exploration, proof construction, Lean formalization and checking. December 2026.
 
 Let K be a compact convex subset of the Euclidean plane with nonempty interior and exactly five extreme points. List them in counterclockwise order as a, b, c, d, e. Write g for the integral of the identity with respect to normalized area on K.
 
-**Matching centroids.** If a + b + c + d + e = 5g, then there is a probability law on five points of K with each marginal equal to normalized area on K and with sum 5g almost surely. No rotational symmetry is assumed.
+**Four copies.** [Opposite pairs of triangles](Four.md) gives a geometric sufficient condition. [FourExample.lean](FourExample.lean) applies it to the same unequal-centroid pentagon as the five-copy test below. For that example the all-count question reduces to three copies.
 
-**Unequal centroids.** A separate sufficient condition uses a linear system with ten residual weights. It applies, for example, to the pentagon with vertices (0,2), (−4,1), (0,0), (3,0), (2,1). See [the construction and example](Transfer.md), [the interface](Further.lean) and [the exact witness](Unequal.lean).
+**Matching centroids, five copies.** If a + b + c + d + e = 5g, then there is a probability law on five points of K with each marginal equal to normalized area on K and with sum 5g almost surely. No rotational symmetry is assumed.
+
+**Unequal centroids, five copies.** A separate sufficient condition uses a linear system with ten residual weights. It applies, for example, to the pentagon with vertices (0,2), (−4,1), (0,0), (3,0), (2,1). See [the construction and example](Transfer.md), [the interface](Further.lean) and [the exact witness](Unequal.lean).
 
 The Lean entry points for matching centroids are [FiveReduction.lean](FiveReduction.lean) (`PentMix.five_of_vertex_average`, `PentMix.remaining`) and [VertexMean.lean](VertexMean.lean) (`Centered.five`). The latter specifies the sum. The first uses the exact joint-law predicate of the [Left to Solve statement](https://github.com/lefttosolve2/open-math-agents/blob/0d6b8b3a04986ddcd470e84d5a2814847bc513d3/statements/finance-convex-body-complete-mixability.lean) by @nlhoahiep. [Statement.lean](Statement.lean) keeps the three definitions and proves the equivalence with this formulation. The original open theorem is omitted.
 
@@ -28,7 +30,7 @@ Use Lean 4.33.1 and [Mathlib at 0df444a3](https://github.com/leanprover-communit
 lake env bash "$PENT/verify.sh"
 ```
 
-The script builds the modules in [dependency order](modules) in a fresh directory. Only Mathlib and its dependencies are required. [Audit.lean](Audit.lean) and [ExtraAudit.lean](ExtraAudit.lean) print types and transitive axioms. The [author-side replay](checks.txt) used an empty output directory and the prebuilt dependencies. No independent review or platform acceptance is claimed. The hashes in SHA256SUMS can be checked from this directory with `shasum -a 256 -c SHA256SUMS`.
+The script builds the modules in [dependency order](modules) in a fresh directory. Only Mathlib and its dependencies are required. [Audit.lean](Audit.lean), [ExtraAudit.lean](ExtraAudit.lean) and [FourAudit.lean](FourAudit.lean) print types and transitive axioms. The [author-side replay](checks.txt) used an empty output directory and the prebuilt dependencies. No independent review or platform acceptance is claimed. The hashes in SHA256SUMS can be checked from this directory with `shasum -a 256 -c SHA256SUMS`.
 
 ## Sources
 
