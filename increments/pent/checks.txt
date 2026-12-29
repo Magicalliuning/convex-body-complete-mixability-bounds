@@ -555,4 +555,91 @@ PentMix.Table.Slide.prefix_test {P : Set E} {k : ℕ} {t : ℝ} (hp : IsPentagon
 'PentMix.Table.Slide.four_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Slide.five_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Slide.prefix_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+9e5cb8c804f7a5e1c7f510175ed9834a6a353b24042fde2848cf09f4b9a8c29a  LineProfile.lean
+4ff61846f84e410ce972b520a48b39e8fd7d61cf66a36702651ef2b425af27fc  SideMoment.lean
+64272d42352eccd46357ce29e1ef6da2459773597edd31d75a832eff2349a413  ShortBand.lean
+8946863ffd36b6fb3229c658de13818b3b2309858c43391c5a639c8e90d1a1f1  FibreIntegral.lean
+7b48821d2c07e9835efab1954ef080d0de212976a4d34cf42ddf51a3f9973281  SliceBalance.lean
+eb0e1f9f4ee16c384430803f41c83bf3325b66b8736461bb83a57f126a16d558  CentroidChord.lean
+e6b1b0e63e2542ffb98a68890bebf78dce20ec1abe7cee3dee1b09dc1a5a076d  ChordAudit.lean
+structure PentMix.Table.Chord.Side (f : ℝ → ℝ) : Prop
+number of parameters: 1
+fields:
+  PentMix.Table.Chord.Side.start : f 0 = 1
+  PentMix.Table.Chord.Side.nn : ∀ (x : ℝ), 0 ≤ f x
+  PentMix.Table.Chord.Side.int : MeasureTheory.IntegrableOn f (Set.Ici 0) MeasureTheory.volume
+  PentMix.Table.Chord.Side.first : MeasureTheory.IntegrableOn (fun x => x * f x) (Set.Ici 0) MeasureTheory.volume
+  PentMix.Table.Chord.Side.pos : 0 < mass f
+  PentMix.Table.Chord.Side.chord : ∀ (x y z : ℝ),
+      0 ≤ x → x ≤ y → y ≤ z → 0 < f x → 0 < f z → (z - y) * f x + (y - x) * f z ≤ (z - x) * f y
+constructor:
+  PentMix.Table.Chord.Side.mk {f : ℝ → ℝ} (start : f 0 = 1) (nn : ∀ (x : ℝ), 0 ≤ f x)
+    (int : MeasureTheory.IntegrableOn f (Set.Ici 0) MeasureTheory.volume)
+    (first : MeasureTheory.IntegrableOn (fun x => x * f x) (Set.Ici 0) MeasureTheory.volume) (pos : 0 < mass f)
+    (chord : ∀ (x y z : ℝ), 0 ≤ x → x ≤ y → y ≤ z → 0 < f x → 0 < f z → (z - y) * f x + (y - x) * f z ≤ (z - x) * f y) :
+    Side f
+structure PentMix.Table.Chord.Balanced (f g : ℝ → ℝ) : Prop
+number of parameters: 2
+fields:
+  PentMix.Table.Chord.Balanced.left : Side f
+  PentMix.Table.Chord.Balanced.right : Side g
+  PentMix.Table.Chord.Balanced.opp : Opposite f g
+  PentMix.Table.Chord.Balanced.total : mass f + mass g = 1
+  PentMix.Table.Chord.Balanced.center : moment f = moment g
+constructor:
+  PentMix.Table.Chord.Balanced.mk {f g : ℝ → ℝ} (left : Side f) (right : Side g) (opp : Opposite f g)
+    (total : mass f + mass g = 1) (center : moment f = moment g) : Table.Chord.Balanced f g
+def Balanced.{u_1, u_3} : (𝕜 : Type u_1) → {E : Type u_3} → [SeminormedRing 𝕜] → [SMul 𝕜 E] → Set E → Prop :=
+fun 𝕜 {E} [SeminormedRing 𝕜] [SMul 𝕜 E] A => ∀ (a : 𝕜), ‖a‖ ≤ 1 → a • A ⊆ A
+structure PentMix.Table.Chord.Normal (P : Set E) (r s : E) : Prop
+number of parameters: 3
+fields:
+  PentMix.Table.Chord.Normal.hp : IsPentagon P
+  PentMix.Table.Chord.Normal.area : Table.det 0 r s = MeasureTheory.volume.real P
+  PentMix.Table.Chord.Normal.unit : width P (centroid P) r s 0 = 1
+constructor:
+  PentMix.Table.Chord.Normal.mk {P : Set E} {r s : E} (hp : IsPentagon P)
+    (area : Table.det 0 r s = MeasureTheory.volume.real P) (unit : width P (centroid P) r s 0 = 1) : Normal P r s
+structure PentMix.Table.Chord.Axis (P : Set E) (r s : E) (L R : ℝ) : Prop
+number of parameters: 5
+parents:
+  PentMix.Table.Chord.Axis.toNormal : Normal P r s
+fields:
+  PentMix.Table.Chord.Normal.hp : IsPentagon P
+  PentMix.Table.Chord.Normal.area : Table.det 0 r s = MeasureTheory.volume.real P
+  PentMix.Table.Chord.Normal.unit : width P (centroid P) r s 0 = 1
+  PentMix.Table.Chord.Axis.pl : 0 < L
+  PentMix.Table.Chord.Axis.pr : 0 < R
+  PentMix.Table.Chord.Axis.length : L + R = 1
+  PentMix.Table.Chord.Axis.cut : ∀ (x : ℝ), centroid P + x • r ∈ P ↔ x ∈ Set.Icc (-L) R
+constructor:
+  PentMix.Table.Chord.Axis.mk {P : Set E} {r s : E} {L R : ℝ} (toNormal : Normal P r s) (pl : 0 < L) (pr : 0 < R)
+    (length : L + R = 1) (cut : ∀ (x : ℝ), centroid P + x • r ∈ P ↔ x ∈ Set.Icc (-L) R) : Axis P r s L R
+field notation resolution order:
+  PentMix.Table.Chord.Axis, PentMix.Table.Chord.Normal
+def PentMix.Table.Chord.width : Set E → E → E → E → ℝ → ℝ :=
+fun P o r s y => MeasureTheory.volume.real (Table.Slide.sectionAt o r s P y)
+PentMix.Table.Chord.Balanced.grunbaum {f g : ℝ → ℝ} (h : Table.Chord.Balanced f g) : 4 / 9 ≤ mass f
+PentMix.Table.Chord.Balanced.profile {f g : ℝ → ℝ} (h : Table.Chord.Balanced f g) {t : ℝ} (ht : t ∈ Set.Icc 0 (3 / 8)) :
+  1 - t / (2 * mass f) ≤ f t
+PentMix.Table.Chord.parallel_chords {P : Set E} {v : E} (hp : IsPentagon P) (hv : v ≠ 0) :
+  ∃ r s L R k,
+    Axis P r s L R ∧
+      0 < k ∧
+        v = k • r ∧
+          ∀ y ∈ Set.Icc 0 (3 / 8),
+            1 - 9 / 8 * y ≤ width P (centroid P) r s y ∧
+              1 - 9 / 8 * y ≤ width P (centroid P) r s (-y) ∧
+                2 - 81 / 40 * y ≤ width P (centroid P) r s y + width P (centroid P) r s (-y)
+'PentMix.Table.Chord.Side.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.Balanced.grunbaum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.Side.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.Balanced.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.Balanced.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.Balanced.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.fubini' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.width_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.Normal.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.Axis.aspect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.parallel_chords' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0
