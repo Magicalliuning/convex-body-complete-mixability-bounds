@@ -1035,4 +1035,61 @@ PentMix.Table.Param.middle_result {p : ℝ} (h : p ∈ Icc (9 / 20) (3 / 5)) (o 
 'PentMix.Table.Param.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Param.image_pent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Param.middle_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+084cd8ca4b190f00dc3466a73d768fd8d1d323abdfdd6c70173fcbc9875e050f  ExtendRay.lean
+019b458b731e9090ee34e043e1543bca1b29f0af1ca076bb7360e9198bbabcae  FlatAxis.lean
+22e7f28506b77529af059c78a734389384b64241dd6fb4450f4891aca1fdddbe  Early3.lean
+4a388a13a557b4c38eb96bd54352896e27cc0c1a9ecbf16c6411090ceff554e2  Early4.lean
+a3f85fd5fc75e756eb706c7e0edfc2b5c260647bcd038c62db3c32a0ec26ed9e  Cross4.lean
+e25610fb7f28e468504c328e74053ddca4c012252912f4276aca8d80c930a0cb  Late4.lean
+48efce4e8eb100efbaa20a6e14780ca88878f20fea1cdf91be6c68e9ae291287  Cross5.lean
+8cfafd61f853c84b1b669b2a5a4ab628c38c3c7bde433bcdb269b0c8615bc043  Late5.lean
+52b39ada4b45567442ec8963fa63ac7dacd043c26de2299f41fe319646e746ba  Early5a.lean
+48e2ba1959182ac0612179b08078eb15b423f405913d91c7b58bcfa2393d9c89  Early5b.lean
+a538f630a3a4c64e03d12417d3c861a26cc5a8c47ff14b7129a7de5aa36c07f7  High3a.lean
+351a642d52f4d616f5ffb1d55a77ca394b5064ecb4885455f006059174cf926e  High3b.lean
+20b95c32fc0a01621f90bc5e21849b53a4ba807cdf5c4784e52a21a5a5c4b9d3  BevelAll.lean
+0cda9319e96ba5e7912e2f2396f14c7a0bbc4f39357e6bd6c3df12b35851dc66  BevelCuts.lean
+fdeb485a1366ac478ba3456db98cdadefa8c0bba879a43e007ee275b3444aeea  AllBevelAudit.lean
+def PentMix.Table.Param.ParallelCuts : E → E → E → E → E → Prop :=
+fun a b c d e => Table.det 0 (b - a) (d - e) = 0 ∧ Table.det 0 (e - a) (c - b) = 0 ∧ Table.det 0 (e - b) (d - c) = 0
+PentMix.Table.Param.three_range {p : ℝ} (hp : 0 < p) (hq : p < 1) : Published (shape 1 p) 3
+PentMix.Table.Param.four_range {p : ℝ} (hp : 0 < p) (hq : p < 1) : Published (shape 1 p) 4
+PentMix.Table.Param.five_range {p : ℝ} (hp : 0 < p) (hq : p < 1) : Published (shape 1 p) 5
+PentMix.Table.Param.all_bevels {p : ℝ} (hp : 0 < p) (hq : p < 1) (n : ℕ) (hn : 3 ≤ n) : Published (shape 1 p) n
+PentMix.Table.Param.bevel_images {p : ℝ} (hp : 0 < p) (hq : p < 1) (o r s : E) (hd : Table.det 0 r s ≠ 0) :
+  have K := Table.hull5 o (o + r) (o + r + p • s) (o + p • r + s) (o + s);
+  IsPentagon K ∧
+    ∀ (n : ℕ),
+      3 ≤ n →
+        OMA.S_finance_convex_body_complete_mixability.CompletelyMixable n
+          (OMA.S_finance_convex_body_complete_mixability.uniformOn K)
+PentMix.Table.Param.parallel_all {P : Set E} {a b c d e : E} (hp : IsPentagon P) (h : Table.Cycle P a b c d e)
+  (hs : ParallelCuts a b c d e) (n : ℕ) (hn : 3 ≤ n) : Published P n
+PentMix.Table.Param.trimmed_all :
+  IsPentagon Table.Trim.K ∧ (∀ (n : ℕ), 3 ≤ n → Published Table.Trim.K n) ∧ ¬Table.LocalAreas.Good Table.Trim.K 2
+PentMix.Table.Param.after_bevels :
+  AllPentagons ↔
+    ∀ (P : Set E), IsPentagon P → BeyondBevels P → ∀ k ∈ Set.Icc 1 3, Table.LocalAreas.Residue P k → Published P (k + 2)
+'PentMix.Table.Param.strictly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.open_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.from_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Early3.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.High3a.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.High3b.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Early4.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Cross4.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Late4.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Early5a.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Early5b.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Cross5.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Late5.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.three_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.four_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.five_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.all_bevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.bevel_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.parallel_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.trimmed_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.after_bevels' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0
