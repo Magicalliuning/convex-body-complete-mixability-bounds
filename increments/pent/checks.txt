@@ -373,4 +373,57 @@ PentMix.Table.Skip.sparse_tests (few : ∀ (n : ℕ), 3 ≤ n → n ≤ 5 → Sp
 'PentMix.Table.Skip.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Skip.sparse_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Skip.sparse_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+680605f3cf46964aebb86d808b4a0f426da38479d762693c386838b6eb6014e8  Mesh.lean
+db544c71e2a5c425456b12ea434d93b94043f2938521926c22a06d5d3f76b667  MeshSize.lean
+11ed962832514ae0a0aca5bcb6b889d6127627a45eaa58d5ea98bb348b8539b8  MeshWeights.lean
+097cef12517b74644064d56bd99838d080fed3927f23dbf6bda3df4b05110173  MeshDual.lean
+b296e44ffbb94e26e5c23047a10620f73a7453aa26c0fe20475dcef08fcfa2f3  MeshFan.lean
+37291ebda7dd4c6853651a81cebf98041e57e3d78f1725505d36b6ad8d3b9cd1  MeshGap.lean
+e21b0e4d364d0bc920655e2d4acd7ae2de00cae403d9e5524d982004260f3f36  MeshGrid.lean
+45fd151bb0fb6e50b392c1a97321bc64e033082565885bdbe29189a714017fc9  MeshInteger.lean
+46354e6a7248c3a03019943eaa9ab7c4df6790c705338eb7d3b59beecf411476  MeshAudit.lean
+def PentMix.Table.Mesh.Certificate : Skip.Par → ℕ → (m : ℕ) → (Label m → ℝ) → Prop :=
+fun z n m h =>
+  total z h ≤ -1 ∧
+    ∀ (j : Fin n → Label m), closeEnough (∑ i, rep z m (j i)) (n • Skip.mean z) (2 * ↑n * rad m) → 0 ≤ ∑ i, h (j i)
+def PentMix.Table.Mesh.rejected : ℕ → ℕ → Set Skip.Par :=
+fun n N => {z | z ∈ Skip.strict ∧ ∃ h, Mesh.Certificate z n (Nat.log 4 N) h}
+def PentMix.Table.Mesh.numRejected : ℕ → ℕ → ℕ :=
+fun n N => Skip.count N (rejected n N)
+PentMix.Table.Mesh.size_bound {N : ℕ} (hN : 0 < N) : Fintype.card (Label (Nat.log 4 N)) ≤ 3 * N
+PentMix.Table.Mesh.refutes {z : Skip.Par} {n m : ℕ} [NeZero n] (hz : z ∈ Skip.strict) {h : Label m → ℝ}
+  (hc : Mesh.Certificate z n m h) : IsPentagon (Skip.body z) ∧ ¬Published (Skip.body z) n
+PentMix.Table.Mesh.exact {z : Skip.Par} {n : ℕ} [NeZero n] (hz : z ∈ Skip.strict) :
+  Published (Skip.body z) n ↔ ∀ (m : ℕ), passes z n m
+PentMix.Table.Mesh.one_witness : ¬AllPentagons ↔ ∃ n N, 3 ≤ n ∧ n ≤ 5 ∧ 0 < N ∧ ∃ j, Skip.site j ∈ rejected n N
+PentMix.Table.Mesh.density :
+  ¬AllPentagons ↔ ∃ n K, 3 ≤ n ∧ n ≤ 5 ∧ 0 < K ∧ ∀ (N : ℕ), K ≤ N → (N / K) ^ 4 ≤ numRejected n N
+PentMix.Table.Mesh.threshold :
+  AllPentagons ↔ ∀ (n : ℕ), 3 ≤ n → n ≤ 5 → ∀ (K : ℕ), 0 < K → ∃ N, K ≤ N ∧ numRejected n N < (N / K) ^ 4
+'PentMix.Table.Mesh.sub_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.descendants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.mesh_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.uniform_reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.one_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PentMix.Table.Mesh.integerWitness : Skip.Par → ℕ → ℕ → Prop :=
+fun z n m => ∃ w, Mesh.Certificate z n m fun i => ↑(w i)
+PentMix.Table.Mesh.failure_iff_integer :
+  ¬AllPentagons ↔
+    ∃ n N, 3 ≤ n ∧ n ≤ 5 ∧ 0 < N ∧ ∃ j, Skip.site j ∈ Skip.strict ∧ integerWitness (Skip.site j) n (Nat.log 4 N)
+PentMix.Table.Mesh.integer_density :
+  ¬AllPentagons ↔ ∃ n K, 3 ≤ n ∧ n ≤ 5 ∧ 0 < K ∧ ∀ (N : ℕ), K ≤ N → (N / K) ^ 4 ≤ tally n N
+PentMix.Table.Mesh.integer_threshold :
+  AllPentagons ↔ ∀ (n : ℕ), 3 ≤ n → n ≤ 5 → ∀ (K : ℕ), 0 < K → ∃ N, K ≤ N ∧ tally n N < (N / K) ^ 4
+'PentMix.Table.Mesh.round_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.integer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.failure_iff_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.integer_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.integer_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0

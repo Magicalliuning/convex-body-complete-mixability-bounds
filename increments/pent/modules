@@ -75,3 +75,12 @@ StrictShapes
 Grid
 GridReduction
 GridAudit
+Mesh
+MeshSize
+MeshWeights
+MeshDual
+MeshFan
+MeshGap
+MeshGrid
+MeshInteger
+MeshAudit
