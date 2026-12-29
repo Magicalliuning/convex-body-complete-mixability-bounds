@@ -317,4 +317,60 @@ PentMix.Table.Local.outside :
 'PentMix.Table.Local.Check.image' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Local.chart_every' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Local.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+5adecaa2736c7fbc55fb5631c16bf09359db9cdc9f6df5ad8a26e81bf8cddb8c  SkipFrame.lean
+8ab99e4439d39fdba9722f0ae63e6e2425b6e0dab8c5289f3479010dfb562351  SkipNormalize.lean
+66399db53117261d1477b8c4dca0ea949380f5bac8482269e6fd03dce2099ad1  SkipContinuous.lean
+2a8df08632cf83441028beac640a90d84aec7a17fe0cad47254d8714c2a5201a  SkipClosed.lean
+2ffcaffd79ab07571e63e4c4401389cd8de843567ff637dd11c966ecef4087c5  StrictShapes.lean
+027adab08df04576459c772bb6cb1e113c3817fd466a1e609447aae086243049  Grid.lean
+3ed838017d2edb1bb664d693baae0bfde67fc92ae4b005f66999b5bdf13a9874  GridReduction.lean
+f9338986e390d5066efca1a2d12fdff2c66fcf8ef76ebd38d678d2cf5ef98a8b  GridAudit.lean
+structure PentMix.Table.Skip.Shape (u v p q : ℝ) : Prop
+number of parameters: 4
+fields:
+  PentMix.Table.Skip.Shape.u0 : 0 < u
+  PentMix.Table.Skip.Shape.v0 : 0 < v
+  PentMix.Table.Skip.Shape.p0 : 0 < p
+  PentMix.Table.Skip.Shape.q0 : 0 < q
+  PentMix.Table.Skip.Shape.u1 : u ≤ 1
+  PentMix.Table.Skip.Shape.v1 : v ≤ 1
+  PentMix.Table.Skip.Shape.corner : p * q < u * v
+  PentMix.Table.Skip.Shape.first : p * (1 + q) + v * (1 - u) ≤ 1
+  PentMix.Table.Skip.Shape.second : q * (1 + p) + u * (1 - v) ≤ 1
+constructor:
+  PentMix.Table.Skip.Shape.mk {u v p q : ℝ} (u0 : 0 < u) (v0 : 0 < v) (p0 : 0 < p) (q0 : 0 < q) (u1 : u ≤ 1)
+    (v1 : v ≤ 1) (corner : p * q < u * v) (first : p * (1 + q) + v * (1 - u) ≤ 1)
+    (second : q * (1 + p) + u * (1 - v) ≤ 1) : Shape u v p q
+def PentMix.Table.Skip.strict : Set Par :=
+{z | 0 < z.1} ∩ {z | z.1 < 1} ∩ {z | 0 < z.2.1} ∩ {z | z.2.1 < 1} ∩ {z | 0 < z.2.2.2} ∩ {z | z.2.2.2 < z.2.2.1} ∩
+      {z | z.2.2.1 * z.2.2.2 < z.1 * z.2.1} ∩
+    {z | z.2.2.1 * (1 + z.2.2.2) + z.2.1 * (1 - z.1) < 1} ∩
+  {z | z.2.2.2 * (1 + z.2.2.1) + z.1 * (1 - z.2.1) < 1}
+def PentMix.Table.Skip.Many : Set Par → Prop :=
+fun U => ∃ K, 0 < K ∧ ∀ (N : ℕ), K ≤ N → (N / K) ^ 4 ≤ count N U
+def PentMix.Table.Skip.Sparse : Set Par → Prop :=
+fun U => ∀ (K : ℕ), 0 < K → ∃ N, K ≤ N ∧ count N U < (N / K) ^ 4
+PentMix.Table.Skip.normalized {P : Set E} (hp : IsPentagon P) :
+  ∃ u v p q, Shape u v p q ∧ q ≤ p ∧ ∃ o r s, det 0 r s ≠ 0 ∧ Normalize.frame o r s '' core u v p q = P
+PentMix.Table.Skip.ratio_bound {P : Set E} (hp : IsPentagon P) :
+  ∃ o a b c d,
+    Table.Cycle P o a b c d ∧
+      Largest o a b c d ∧ |det o a b / det o b c - det o c d / det o b c| ≤ 5 - (twice o a b c d / det o b c) ^ 2
+PentMix.Table.Skip.Shape.equality {u v p q : ℝ} (s : Shape u v p q) :
+  (1 + p + q) ^ 2 = 5 ↔ u = 1 ∧ v = 1 ∧ p = q ∧ p ^ 2 + p = 1
+PentMix.Table.Skip.frequent_counterexample : ¬AllPentagons ↔ ∃ n, 3 ≤ n ∧ n ≤ 5 ∧ ∃ f, Many (excludes n f)
+PentMix.Table.Skip.grid_iff : AllPentagons ↔ ∀ (n : ℕ), 3 ≤ n → n ≤ 5 → Sparse (bad n)
+PentMix.Table.Skip.sparse_tests (few : ∀ (n : ℕ), 3 ≤ n → n ≤ 5 → Sparse {z | z ∈ strict ∧ ¬surveyed n z}) :
+  AllPentagons
+'PentMix.Table.Skip.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Skip.ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Skip.Shape.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Skip.dense_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Skip.open_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Skip.strict_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Skip.grid_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Skip.frequent_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Skip.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Skip.sparse_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Skip.sparse_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0

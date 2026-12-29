@@ -4,6 +4,8 @@ Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical expl
 
 Let K be a compact convex subset of the Euclidean plane with nonempty interior and exactly five extreme points. List them in counterclockwise order as a, b, c, d, e. Write g for the integral of the identity with respect to normalized area on K.
 
+**Density reduction for all pentagons.** [A common test on fine grids](Grid.md) gives an equivalence. Any genuine failure yields one of the counts 3, 4, 5 and one continuous separating test working on a positive fraction of every sufficiently fine four-parameter grid. Thus sound sufficient criteria may leave a sparse set uncovered. The required bound on that exceptional set remains open. See [GridReduction.lean](GridReduction.lean).
+
 **Explicit all-count region.** [A closed coordinate test](Explicit.md) allows each of ten vertex coordinates to move by at most 10⁻¹⁰. With a centroid check the bound becomes 10⁻⁸. Any invertible affine image is allowed. In normalized coordinates only four vertex parameters remain. See [ExplicitFamily.lean](ExplicitFamily.lean).
 
 **Fixed-size sufficient condition.** [Four selected columns](Finite.md) gives a finite linear infeasibility test with at most 25 labels for each count from 3 to 5. [FiniteResidual.lean](FiniteResidual.lean) proves the reduction. Universal existence of suitable columns remains unproved.
@@ -40,7 +42,7 @@ Use Lean 4.33.1 and [Mathlib at 0df444a3](https://github.com/leanprover-communit
 lake env bash "$PENT/verify.sh"
 ```
 
-The script builds the modules in [dependency order](modules) in a fresh directory. Only Mathlib and its dependencies are required. [Audit.lean](Audit.lean), [ExtraAudit.lean](ExtraAudit.lean), [FourAudit.lean](FourAudit.lean), [ThreeAudit.lean](ThreeAudit.lean), [LocalAudit.lean](LocalAudit.lean), [FiniteAudit.lean](FiniteAudit.lean) and [ExplicitAudit.lean](ExplicitAudit.lean) print types and transitive axioms. The [author-side replay](checks.txt) used an empty output directory and the prebuilt dependencies. No independent review or platform acceptance is claimed. The hashes in SHA256SUMS can be checked from this directory with `shasum -a 256 -c SHA256SUMS`.
+The script builds the modules in [dependency order](modules) in a fresh directory. Only Mathlib and its dependencies are required. [Audit.lean](Audit.lean), [ExtraAudit.lean](ExtraAudit.lean), [FourAudit.lean](FourAudit.lean), [ThreeAudit.lean](ThreeAudit.lean), [LocalAudit.lean](LocalAudit.lean), [FiniteAudit.lean](FiniteAudit.lean), [ExplicitAudit.lean](ExplicitAudit.lean) and [GridAudit.lean](GridAudit.lean) print types and transitive axioms. The [author-side replay](checks.txt) used an empty output directory and the prebuilt dependencies. No independent review or platform acceptance is claimed. The hashes in SHA256SUMS can be checked from this directory with `shasum -a 256 -c SHA256SUMS`.
 
 ## Sources
 

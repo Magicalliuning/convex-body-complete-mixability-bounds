@@ -67,3 +67,11 @@ Estimate4
 Estimate5
 ExplicitFamily
 ExplicitAudit
+SkipFrame
+SkipNormalize
+SkipContinuous
+SkipClosed
+StrictShapes
+Grid
+GridReduction
+GridAudit
