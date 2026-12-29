@@ -95,3 +95,14 @@ PCompute
 PRound
 PThree
 PAudit
+SliceArea
+Ear
+SlideLens
+BaseLens
+FanPoint
+SlideStep
+VertexLens
+Width
+OffsetLens
+OffsetTest
+OffsetAudit

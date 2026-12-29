@@ -510,4 +510,49 @@ PentMix.Pair.sparse_candidates (h : ∀ (n : ℕ), 3 ≤ n → n ≤ 5 → Table
 'PentMix.Pair.no_config' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Pair.all_iff_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Pair.sparse_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+First stage exited successfully. Second stage with matching dependency hashes follows.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+3652c4e3da88deb8f87a51c745736a8c0da381188e1e3a0d8fc0f5ad49b11707  SliceArea.lean
+7cdcee62a39f2f3f0e1d688b5e5a167596b06bacfb812c2b315843f829e6f2bb  Ear.lean
+14bb30782237fe97f62caeb4aca98737cb5fe3f150db3d222f28b0d752ccde75  SlideLens.lean
+806bdbe0cb01d23ecdedd9da0015ad0b6f343cebcf6a04905afbfc1dc8c1e843  BaseLens.lean
+ce31f6b904db3e5cac4b285459d84912c2867d471fabe0d66a64d857d773bc1b  FanPoint.lean
+2fa75f3d97f99d210b543ae4e03ddb3f67a0cdb5fb65583c479e0fe6ce1ec5e2  SlideStep.lean
+4114b21ebd4225c6ec8ad1d6068555f2a2c33e446a3d7da6ebec949ee737a0c8  VertexLens.lean
+ccf1dc332d070617c372592c1c03d3a5e368ea4056b5e01383369f88eefa0c2e  Width.lean
+96f50724b3d4caab61d4a487f8b88c00f2fbf9c088cd668e3ec60cda6a06e9d6  OffsetLens.lean
+791b0698ba9be3eb2fe2f87a660cc6399b49354c4843184591346ec2534ee055  OffsetTest.lean
+e794305e685e5de8c30201f0dbc25c4f203078228784afba96a2874228b14d5c  OffsetAudit.lean
+def PentMix.Table.Slide.off : Set E → E → E :=
+fun P x => (1 / 2) • (3 • centroid P + x)
+def PentMix.Table.Slide.ray : Set E → ℝ → E → E :=
+fun P t x => (2 - t) • centroid P + t • x
+def PentMix.Table.Slide.Avoid : Set E → ℕ → Finset E → ℝ → Prop :=
+fun P k A t => ∀ (p : Fin k → E), (∀ (i : Fin k), p i ∈ A) → ∀ x ∈ P, Pair.sumFor P p ≠ ray P t x
+PentMix.Table.Slide.half_area {P : Set E} {x : E} (hp : IsPentagon P) (hx : x ∈ P) :
+  MeasureTheory.volume.real P ≤ 2 * MeasureTheory.volume.real (Pair.lens P (off P x))
+PentMix.Table.Slide.outward {P : Set E} {x : E} (hp : IsPentagon P) (hx : x ∈ P) {t : ℝ} (ht : t ∈ Set.Icc (1 / 2) 2) :
+  2 * (2 - t) ^ 2 * MeasureTheory.volume.real P ≤ 9 * MeasureTheory.volume.real (Pair.lens P (ray P t x))
+PentMix.Table.Slide.four_outside {P : Set E} (hp : IsPentagon P) (h : ¬Published P 4) :
+  ∃ A, Pair.Contacts P A ∧ Pair.Thin P 2 A ∧ Avoid P 2 A (1 / 2)
+PentMix.Table.Slide.five_outside {P : Set E} (hp : IsPentagon P) (h : ¬Published P 5) :
+  ∃ A, Pair.Contacts P A ∧ Pair.Thin P 3 A ∧ Avoid P 3 A (13 / 20)
+PentMix.Table.Slide.prefix_test {P : Set E} {k : ℕ} {t : ℝ} (hp : IsPentagon P) (ht : t ∈ Set.Icc (1 / 2) 2)
+  (hc : 9 ≤ ↑(k + 2) * (2 - t) ^ 2)
+  (hs : ∀ (A : Finset E), Pair.Contacts P A → ∃ p, (∀ (i : Fin k), p i ∈ A) ∧ ∃ x ∈ P, Pair.sumFor P p = ray P t x) :
+  Published P (k + 2)
+'PentMix.Table.Slide.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Slide.moving_lens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Slide.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Slide.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Slide.quadrilateral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Slide.vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Slide.area_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Slide.half_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Slide.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Slide.outward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Slide.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Slide.four_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Slide.five_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Slide.prefix_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0
