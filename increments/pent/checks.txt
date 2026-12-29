@@ -1002,4 +1002,37 @@ PentMix.Table.Trim.two_counts (k : ℕ) : k ∈ Set.Icc 1 2 → ∃ P, IsPentago
 'PentMix.Table.Trim.not_good_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Trim.strict_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Trim.two_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+a5c05ec27cbfe2373e5ab9507cac5901af0d871a4b6749cd5303ade80d521859  PolyVerify.lean
+cba4a661b689725c27bebda00bb07fe4c17ca650264af20c488e132243823bb2  Bevel.lean
+82831ef1a7da4225f966d9d750f0099b172f8032aa1f61b225c28033c373e41f  SymEdge.lean
+4f4de90373ae8c505be8f13ce9ff59a02b3744c95e70b07f7d1cd9ba08031dfb  BevelTransport.lean
+d9ef1455a116d5f87fbc3e30bc8f5deac2254e6823ecce1da050179529388cb3  Mid3.lean
+e3e0a2f8a4971f22cc97f388e2f2ad8d93624e6f213777f7a3979c07a7b3196e  Mid4.lean
+5fef92a4ddba94558c07512cbb94bf5a2697b90c3282606761731ee0b7f2e5b5  Mid5.lean
+7a1210120b14ec05c91820effc868054d1eb09d73b6a7503cec079efb37c6297  MiddleFamily.lean
+4ea999e826d0a98bc28a74a62e0801219b49114eb49d34e66c1048a2184ee235  BevelAudit.lean
+PentMix.Table.Param.clipped {p : ℝ} (hp : 0 < p) (hq : p < 1) :
+  shape 1 p = {x | 0 ≤ x.ofLp 0 ∧ 0 ≤ x.ofLp 1 ∧ x.ofLp 0 ≤ 1 ∧ x.ofLp 1 ≤ 1 ∧ x.ofLp 0 + x.ofLp 1 ≤ 1 + p}
+PentMix.Table.Param.middle_result {p : ℝ} (h : p ∈ Icc (9 / 20) (3 / 5)) (o r s : E) (hd : det 0 r s ≠ 0) :
+  have K := hull5 o (o + r) (o + r + p • s) (o + p • r + s) (o + s);
+  IsPentagon K ∧
+    ∀ (n : ℕ),
+      3 ≤ n →
+        OMA.S_finance_convex_body_complete_mixability.CompletelyMixable n
+          (OMA.S_finance_convex_body_complete_mixability.uniformOn K)
+'PentMix.Table.Param.prod_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.from_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.chart_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Mid3.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Mid4.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Mid5.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.mid3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.mid4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.mid5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.mid_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.mid_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.image_pent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.middle_result' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0

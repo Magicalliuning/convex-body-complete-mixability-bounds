@@ -149,3 +149,12 @@ TrimShape
 TrimPositive
 TrimMask
 TrimAudit
+PolyVerify
+Bevel
+SymEdge
+BevelTransport
+Mid3
+Mid4
+Mid5
+MiddleFamily
+BevelAudit
