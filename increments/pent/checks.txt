@@ -510,8 +510,6 @@ PentMix.Pair.sparse_candidates (h : ∀ (n : ℕ), 3 ≤ n → n ≤ 5 → Table
 'PentMix.Pair.no_config' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Pair.all_iff_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Pair.sparse_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
-First stage exited successfully. Second stage with matching dependency hashes follows.
-Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 3652c4e3da88deb8f87a51c745736a8c0da381188e1e3a0d8fc0f5ad49b11707  SliceArea.lean
 7cdcee62a39f2f3f0e1d688b5e5a167596b06bacfb812c2b315843f829e6f2bb  Ear.lean
 14bb30782237fe97f62caeb4aca98737cb5fe3f150db3d222f28b0d752ccde75  SlideLens.lean
@@ -642,4 +640,70 @@ PentMix.Table.Chord.parallel_chords {P : Set E} {v : E} (hp : IsPentagon P) (hv 
 'PentMix.Table.Chord.Normal.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Chord.Axis.aspect' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Chord.parallel_chords' depends on axioms: [propext, Classical.choice, Quot.sound]
+First stage exited successfully. Second stage with matching dependency hashes follows.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+22ab143d9539567cfce9a062781de4fb6164a18bdae2d443f2ab4419acd12da1  IntervalMatch.lean
+f2fac26c4a8bd97e41bdc67f46d91bd897578725136e5df8ba2abc868e57044f  MatchBand.lean
+70dd5b723b98f4dd1c791b8a4c91f36c184a2ed2129f8e08676637af95e18dd6  MatchEnergy.lean
+eb67bd8f0f726a4d3239a8e131f13e636d82c1e140117ee4093785681db1628d  NoLine.lean
+5d3ca5b2eb95e5d16a0e725b72269890da669a5520c1ef711621128ea39fc1f0  ThreeContacts.lean
+3c18bdf86bae457a481063a0824a70d39a69235fe749f679c5ebd359f8cf7057  ContactAudit.lean
+def PentMix.Table.Chord.fourLines : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun F G a b c d M s h =>
+  onLine F G a b c d M s ∧
+    onLine F G a b c d M (s + h) ∧ onLine F G a b c d M (s + h + h) ∧ onLine F G a b c d M (s + h + h + h)
+structure PentMix.Table.Chord.Progression (P : Set E) (r : E) (L R : ℝ) (F : E → ℝ) (M t h : ℝ) : Prop
+number of parameters: 8
+fields:
+  PentMix.Table.Chord.Progression.cont : Continuous F
+  PentMix.Table.Chord.Progression.nn : ∀ (p : E), 0 ≤ F p
+  PentMix.Table.Chord.Progression.hm : 0 < M
+  PentMix.Table.Chord.Progression.top : h ≤ 1
+  PentMix.Table.Chord.Progression.left : t ≤ 9 / 10 - 2 * L
+  PentMix.Table.Chord.Progression.right : 2 * R - 9 / 10 ≤ t + h + h + h
+  PentMix.Table.Chord.Progression.first : allowed P r F M t
+  PentMix.Table.Chord.Progression.second : allowed P r F M (t + h)
+  PentMix.Table.Chord.Progression.third : allowed P r F M (t + h + h)
+  PentMix.Table.Chord.Progression.last : allowed P r F M (t + h + h + h)
+constructor:
+  PentMix.Table.Chord.Progression.mk {P : Set E} {r : E} {L R : ℝ} {F : E → ℝ} {M t h : ℝ} (cont : Continuous F)
+    (nn : ∀ (p : E), 0 ≤ F p) (hm : 0 < M) (top : h ≤ 1) (left : t ≤ 9 / 10 - 2 * L)
+    (right : 2 * R - 9 / 10 ≤ t + h + h + h) (first : allowed P r F M t) (second : allowed P r F M (t + h))
+    (third : allowed P r F M (t + h + h)) (last : allowed P r F M (t + h + h + h)) : Progression P r L R F M t h
+def PentMix.Table.Chord.free : Set E → (E → ℝ) → E → Prop :=
+fun P F x => x ∈ P ∧ F x = 0
+def PentMix.Table.Chord.TriangleTest : Set E → Prop :=
+fun P =>
+  ∃ A a b c u v w,
+    Contacts P A ∧
+      A.card = 3 ∧
+        a ∈ A ∧
+          b ∈ A ∧
+            c ∈ A ∧
+              a ≠ b ∧
+                a ≠ c ∧
+                  b ≠ c ∧
+                    Aligned P a b c u v w ∧
+                      0 < u ∧
+                        (∀ x ∈ A, ∀ y ∈ A, centroid P ∉ segment ℝ x y) ∧
+                          Thin P 3 A ∧
+                            Table.Slide.Avoid P 3 A (13 / 20) ∧
+                              ∃ s t r, Trio P a b c s t r ∧ Encloses P s t r ∧ Crowded P s t r
+PentMix.Table.Chord.no_line {P : Set E} {x y : E} {M : ℝ} {F : E → ℝ} {A : Finset E} (hg : Gap P 5 A F M)
+  (hx : free P F x) (hy : free P F y) : centroid P ∉ segment ℝ x y
+PentMix.Table.Chord.forces_triangle {P : Set E} (hp : IsPentagon P) (h : ¬Published P 5) : TriangleTest P
+PentMix.Table.Chord.refined_counts :
+  AllPentagons ↔ ∀ (P : Set E), IsPentagon P → Published P 3 ∧ Published P 4 ∧ (TriangleTest P → Published P 5)
+'PentMix.Table.Chord.match_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.Progression.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.Progression.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.Progression.contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.triple_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.line_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.no_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.strict_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.contacts_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.forces_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.five_of_no_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.refined_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0

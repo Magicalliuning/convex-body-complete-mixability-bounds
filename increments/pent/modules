@@ -113,3 +113,9 @@ FibreIntegral
 SliceBalance
 CentroidChord
 ChordAudit
+IntervalMatch
+MatchBand
+MatchEnergy
+NoLine
+ThreeContacts
+ContactAudit
