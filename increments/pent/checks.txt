@@ -706,4 +706,88 @@ PentMix.Table.Chord.refined_counts :
 'PentMix.Table.Chord.forces_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Chord.five_of_no_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Chord.refined_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ceb94464b81ccd509ae1919c1f7cde9478e4526438db8906894e5b8689f84b19  Spread.lean
+619e56ceeb9c0321ee763cad05f0dbe7eff4c74ec4045d8870f75acdfd920be9  SpreadBudget.lean
+ebb7fa00869068e13d18ee87cbc5a2d43a07f797479a86f7f770506b4f4d742f  ShiftCost.lean
+cc2ef887b95167fbfb6f9736ea980f39d46351eac0dd77434db2c9dad97eba39  Displaced.lean
+469e8d29c331d7b34755cad1c5b6a6705ce3630a871d6aae186a11381ab9b711  ContactRatio.lean
+5f9b68d6d7d878c6a240aa1b6eaa91e6b73515094bad20386f21f19b8a5ad93e  InnerTriangle.lean
+473e6a8ac8d4ab1ce607d2361e3e2de757692d872152de78db1a5ca6a1bd9717  ContactBounds.lean
+7489f025b7db1ec89d5e88b6a245404ca149996fac13b9fd215a3f55d811f3b0  RatioAudit.lean
+structure PentMix.Table.Chord.Separator (P : Set E) (F : E → ℝ) (M : ℝ) : Prop
+number of parameters: 3
+fields:
+  PentMix.Table.Chord.Separator.hp : IsPentagon P
+  PentMix.Table.Chord.Separator.cont : Continuous F
+  PentMix.Table.Chord.Separator.nn : ∀ (p : E), 0 ≤ F p
+  PentMix.Table.Chord.Separator.pos : 0 < M
+  PentMix.Table.Chord.Separator.small : 5 * ∫ (p : E) in P, F p < M * MeasureTheory.volume.real P
+  PentMix.Table.Chord.Separator.test : ∀ p ∈ Dual.slice 5 P (5 • centroid P), M ≤ ∑ i, F (p i)
+constructor:
+  PentMix.Table.Chord.Separator.mk {P : Set E} {F : E → ℝ} {M : ℝ} (hp : IsPentagon P) (cont : Continuous F)
+    (nn : ∀ (p : E), 0 ≤ F p) (pos : 0 < M) (small : 5 * ∫ (p : E) in P, F p < M * MeasureTheory.volume.real P)
+    (test : ∀ p ∈ Dual.slice 5 P (5 • centroid P), M ≤ ∑ i, F (p i)) : Separator P F M
+def PentMix.Table.Chord.anchor : Set E → E → E :=
+fun P z => (101 / 100) • centroid P - (1 / 100) • z
+structure PentMix.Table.Chord.Centered (P : Set E) (F : E → ℝ) (a b c : E) (u v w : ℝ) : Prop
+number of parameters: 8
+fields:
+  PentMix.Table.Chord.Centered.ha : free P F a
+  PentMix.Table.Chord.Centered.hb : free P F b
+  PentMix.Table.Chord.Centered.hc : free P F c
+  PentMix.Table.Chord.Centered.hu : 0 < u
+  PentMix.Table.Chord.Centered.hv : 0 < v
+  PentMix.Table.Chord.Centered.hw : 0 < w
+  PentMix.Table.Chord.Centered.unit : u + v + w = 1
+  PentMix.Table.Chord.Centered.avg : u • a + v • b + w • c = centroid P
+constructor:
+  PentMix.Table.Chord.Centered.mk {P : Set E} {F : E → ℝ} {a b c : E} {u v w : ℝ} (ha : free P F a) (hb : free P F b)
+    (hc : free P F c) (hu : 0 < u) (hv : 0 < v) (hw : 0 < w) (unit : u + v + w = 1)
+    (avg : u • a + v • b + w • c = centroid P) : Centered P F a b c u v w
+def PentMix.Table.Chord.Restricted : Set E → Prop :=
+fun P =>
+  ∃ A a b c u v w,
+    Pair.Contacts P A ∧
+      A.card = 3 ∧
+        a ∈ A ∧
+          b ∈ A ∧
+            c ∈ A ∧
+              Table.det a b c ≠ 0 ∧
+                Pair.Aligned P a b c u v w ∧
+                  1 / 101 < u ∧
+                    u < 20 / 73 ∧
+                      w < 60 / 73 ∧
+                        (v < 20 / 73 ∨ w < 40 / 73) ∧
+                          anchor P '' P ⊆ interior (Table.cell a b c) ∧
+                            MeasureTheory.volume.real P ≤ 10000 * MeasureTheory.volume.real (Table.cell a b c) ∧
+                              (∀ x ∈ A, ∀ y ∈ A, ∀ z ∈ P, anchor P z ∉ segment ℝ x y) ∧
+                                Pair.Thin P 3 A ∧
+                                  Table.Slide.Avoid P 3 A (13 / 20) ∧
+                                    ∃ s t r, Pair.Trio P a b c s t r ∧ Pair.Encloses P s t r ∧ Pair.Crowded P s t r
+PentMix.Table.Chord.Separator.avoids {P : Set E} {F : E → ℝ} {z x y : E} {M : ℝ} (h : Separator P F M) (hx : free P F x)
+  (hy : free P F y) (hz : z ∈ P) : anchor P z ∉ segment ℝ x y
+PentMix.Table.Chord.Centered.ratio {P : Set E} {F : E → ℝ} {M u v w r s t : ℝ} {a b c z : E}
+  (h : Centered P F a b c u v w) (H : Separator P F M) (hz : z ∈ P) (hk : r + s + t = 1)
+  (he : r • a + s • b + t • c = z) : r < 101 * u ∧ s < 101 * v ∧ t < 101 * w
+PentMix.Table.Chord.Centered.inside {P : Set E} {F : E → ℝ} {M u v w : ℝ} {a b c : E} (h : Centered P F a b c u v w)
+  (H : Separator P F M) : anchor P '' P ⊆ interior (Table.cell a b c)
+PentMix.Table.Chord.Centered.area {P : Set E} {F : E → ℝ} {M u v w : ℝ} {a b c : E} (h : Centered P F a b c u v w)
+  (H : Separator P F M) : MeasureTheory.volume.real P ≤ 10000 * MeasureTheory.volume.real (Table.cell a b c)
+PentMix.Table.Chord.forces_restricted {P : Set E} (hp : IsPentagon P) (h : ¬Published P 5) : Restricted P
+PentMix.Table.Chord.bounded_counts :
+  AllPentagons ↔ ∀ (P : Set E), IsPentagon P → Published P 3 ∧ Published P 4 ∧ (Restricted P → Published P 5)
+'PentMix.Table.Chord.Spread.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.Separator.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.Separator.shrunken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.displaced_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.Separator.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.Centered.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.Centered.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.Centered.det_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.Centered.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.Centered.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.Centered.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.forces_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.five_of_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Chord.bounded_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0
