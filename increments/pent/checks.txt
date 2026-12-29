@@ -1136,3 +1136,164 @@ PentMix.Table.Param.Skew.remaining_counts {P : Set E} {a b c d e : E} (hp : IsPe
 'PentMix.Table.Param.Skew.parallel_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Param.Skew.remaining_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0
+# Clean independent replay of 266 modules (through SkewThreeAudit) + 11 wide-v1 modules (through SkewThreeWideAudit) on Lean 4.33.1 + Mathlib 0df444a3
+3e419cd9704af47bab9deaeede4143c754ea41c511e0cba3b3cde19c76645e8b  TriCore.lean
+8439b04785e9f0fdc832a5d8caf9746030e7f2d647280e529580d64b12c7ce4f  TriJ0Data.lean
+a18dd6baf1b76b2f7a9ec07f12dbb64757d244e1bdf37e107d1874add33b9f4c  TriJ1Data.lean
+342d15dfa4ef4f6f34480fbd88c4c929d05923738f6819b7b401af5c2cda5dce  TriBox1Data.lean
+f84b50d588577f18a4a4ff49d658b9fc5a313328a0d54c95299fa6e4051de955  TriBox2Data.lean
+3b30f5302c59e7f650c1811733021fdcbfce193392b46b31f7c2ae367c9b1e97  TriBox3Data.lean
+733f63fd12c7504999cb7a781530a399ea14aedb67cb9a504a1714e290c87154  TriJ0Bal.lean
+2dbbbce202e9e37089d0331eaea8fa63a8894ce6ab92f03990c1dd94b7df9f5a  TriJ0Ids.lean
+a4876d9d956e2d97fd1a06355dacb43b5a7d04d247d86297c158610569b871ba  TriJ1Bal.lean
+76828d7f1c02f932cc3fc4f2be698f4fa6bb7c8230c9b6010b0c478c4e127c7b  TriJ1Ids.lean
+16c127dc03943eaa3705ce1b52e385a742f650951442ac5424f0078c0503299b  TriBox1C0.lean
+3d47aebc7a1be440d9fdb0ee30bb70cb358107d917830f302778ee28ea6aa62d  TriBox1C1.lean
+3603dab0f62c34d33164dff32c2b6bfa017e21d487f478893e4876513f7e104d  TriBox1C2.lean
+8e70a65e584945422b7a11ddb9a85d1482b0350ae0874be9ff359d6a9311c0e5  TriBox1C3.lean
+4f51a87eab3a06186816de304b5761faee62eac8ddfece8009fcdb55ec435071  TriBox1C4.lean
+e94ac3c62b27394094723230e4b1aaf1ae553ad99d97d1b4fe9b1007b1104197  TriBox1C5.lean
+3075877d6bfe16a80693637a74aaddc224d915376f24ec29c5aca8029ba7305c  TriBox1C6.lean
+8d5611d8e440930be0427ba95da70886d6390db0661f0a2f7ee62c7f014c5b30  TriBox1C7.lean
+d84155e32aab9ec8f6f88f165428d74da89168a03c8a2d2cf30dd7ead00c3fb0  TriBox1C8.lean
+38dd8632ac4b54b3a118974a665750cbead2f4cdc180e86958cc3afe3554a996  TriBox2C0.lean
+b60396b3d41e8fba02bc3d415993e3b4f6751f4ae6442cf9ba84ed964e8c5e51  TriBox2C1.lean
+96d78ffd9482805fab127a2e9d21a9e66b97b388119efe83f98171c727cb2ad9  TriBox2C2.lean
+3abc2355572820b84e49c47b469a413223930dc60dca920af1b2e95b9a2da99a  TriBox2C3.lean
+0c0d3879b22eb555614a97ca32d81d501f5f538150df66a6ee12f87bb582d6b2  TriBox2C4.lean
+de99c8a601ebd4b4bee9018197b98e2aac2b96ea6b3712d76ae9b7d9fa55a4e2  TriBox2C5.lean
+92293834032e1a9685e18c2f40bd9395adc67c537aaea8d2bfea99cefb98ecf6  TriBox2C6.lean
+86f100a6452d4358a662bfa21c928a79c86c95c6dc2d7535806e12acefed659b  TriBox2C7.lean
+f968d2962b95c321c9ef254481e6399b4506d77fb45d44a7f8432a8a8637e4c6  TriBox2C8.lean
+9057a1fbcfef1f952740184a41b876d555778e9477dced9b34085598f0e12a5d  TriBox3C0.lean
+681f739656035ea464e029578ac1afd44aabae69c20b4b88fd378e5dc003b812  TriBox3C1.lean
+96121949080258dee7f2c95e580e41ad204ce99c883c5f34fcbe1ed714cb5063  TriBox3C2.lean
+f3490c8f07f3e11b98b10cb6366fc96f0589ead0ff74ec5aae282a7951cd1ed8  TriBox3C3.lean
+21f40ffa9c4598330326674c1fd27cd62617726b074681954605f5657349279c  TriBox3C4.lean
+e591d76935541bb7deb3b080115b4e11eee20eb1b72aab1c1e3727a53ef4cf5a  TriBox3C5.lean
+739e6eafc2cee20ac31ee8cb079fc430355121d068376c4ca5c056ee4839f6e8  TriBox3C6.lean
+947584c4d923a3f13f8d90dd2d5fc20d03b99e0111e01216f53873d159b36841  TriBox3C7.lean
+31a9bbc6afe8bd680c516f2126157cc16441450eeb33d7a9177a7fc70e962743  TriBox3C8.lean
+d2188171272703eef42f8712699e0ed25701b7c21b26527530f67cd05950ed8d  TriJ0C0.lean
+1a80c5f817664400141c4e88e649264dee884200e6e744c1bffa981fea126407  TriJ0C1.lean
+4c05a17275200ea3c98be1c4c88a2e56dc323e145a55c640dc6211e04c534c42  TriJ0C10.lean
+1b4c5b1871d31ee397f38b8a0c2768132e88626e3d081c897584007477691e8d  TriJ0C11.lean
+298c7e0225f8968ea3e8c21499cf5d7b8448f200474566ff51acac898ba37d16  TriJ0C12.lean
+10495402d5dca3b9d119ac1e366e6bac0193a38061573a97fa9aaba502690fcb  TriJ0C13.lean
+8e192f3360d9d8afdc03df8bebbf7caab71a5765b77f8f514853f5aa670f4c17  TriJ0C14.lean
+327fae062bcbac17942413103bc36769858bc39ff6e4426058bb172b4464de06  TriJ0C15.lean
+1fce872fed4496cf1cc4bf93e4ecf608c92f47cc275cac26400132682a92796a  TriJ0C16.lean
+7a1e9cea05ea98a78ca88f0e6515d85302167181e4bb8a8c93997dcebf418b38  TriJ0C17.lean
+6762d828df48f0a2fa3fda7fccd38686079ef210e3e7c18231ec9602167ed55d  TriJ0C2.lean
+2eb29cb7289a9915a7c5d82a6d551d70c2fa1b8b9a91515a354a7e2d2c80bc57  TriJ0C3.lean
+ae2ee2de96a159d421e914f83f96c1580f56e827e30516551891000ebc21c3b5  TriJ0C4.lean
+330421cbf9d961d1cd29b0a59e4cb4fff5176871be2c32c29c324f55c5769c79  TriJ0C5.lean
+0fd591eb37cd53926f24d76c1f2d5ac0a070d7b257f054710d3f747c911b30ab  TriJ0C6.lean
+4ca9ec3a3da852601f6b3537fac7f83baa168d321430cff9bb67bb378f774cf7  TriJ0C7.lean
+549cddc1af8f9d92dbb4bdcce6e7315a740d6ed51b5aa5a5329d096bdc6cc46b  TriJ0C8.lean
+51f07450c77e293e05b0a0383afdaba003951a366e8943c6de56593163f13ee2  TriJ0C9.lean
+5081fcdbc7a535d1d4341474938044e2a621b2c76419845510c504b4b7c18b66  TriJ1C0.lean
+76857fa7980968389526906f5bca33634e37516f9dde182724cc723db8c0c3af  TriJ1C1.lean
+f7ec1f4124c9b40bd5b15316bf503e658a179699eab12ac6a2d9773aafeee0b9  TriJ1C10.lean
+2e6a034e0b168d0392aa3f145d5c6f8ec7a3c3610b1b4dbab3aed9df1769872a  TriJ1C11.lean
+e3d7b2e698b1f0e2838989dd3e3b2bfffb9bd6dcb8c2b0aa85e202f1efb97100  TriJ1C12.lean
+8f06cc5ece324f5771216fb56e7789db261eabbb803ffb3b4d0b7e9e0827779f  TriJ1C13.lean
+402c83e297057a26eccff132f6b83b6025cdda9b64131e5f57de714bf2df0aa4  TriJ1C14.lean
+f2d1c3df7df6c59179e4b38457a966aaf1c3f6a5741c5c6d622e35dc4bf5bcfa  TriJ1C15.lean
+b86fe0e44c27fb7d3a5b9405fd20e056d8949d1790138f8a71ec03541ef5bb93  TriJ1C16.lean
+782ae4ab3cbf6e8343da4ae90bf44b2ff76944af1f9a6365d5ec0b73598f5084  TriJ1C2.lean
+e265fca6901aabfe2d1de9a885b743f0b1d74d02deb0f53f65497776fb8c9aab  TriJ1C3.lean
+37a22ff499433c6239b72cf3998c0be6965116084216c162e6f7ac98b25f9ec8  TriJ1C4.lean
+46c6511755838910d625ddac73f768267eddc5c73453eb645ba75cdef9717db3  TriJ1C5.lean
+5d743585a235b39fba19600c6685d4a3416b06ff736bfde5035ed75dea1f2ac9  TriJ1C6.lean
+ea688d8c0e73aac1aee007c6ff027787a906ea507404282b0eb504684254820c  TriJ1C7.lean
+c021ba7c583f3ad38fcb8cbc95b519a05b8e439a62efea60f5e4b56683b83fff  TriJ1C8.lean
+c5102a05116b560908a419804e14cfc45ec4f254345685fc19f2f74448a3bccd  TriJ1C9.lean
+50cc8415666d1c88115929688ae689c4bc0183897a7ec533143ce209cd82e11e  TriJ0.lean
+73aecb50efb3215f803bde980fec3ab422189a2987616f74210a4a7c1a5abaf6  TriJ1.lean
+205d60dbd48c57cd845751ed8401d45fe156684a4202302f3660e897a2281b27  TriBox1.lean
+386a10ef470ef436c27dbebe489c0e3234a15a3d85e60efbb291173c78b8e7e5  TriBox2.lean
+07826ef9d851dec1c727dbdf1d4375034d8c202af48d143d935d7e561ca1ed24  TriBox3.lean
+2325711b6728a406e1cb69605260fac213cfb025f68b3ba9f1ad067c0cbb3b39  SkewThree.lean
+d5368874fc47f77f643ea1a7404f2053b34d7f3590ef06b1041a0079fbdac249  SkewThreeAudit.lean
+509c25bfde7054c104e01af7e38c04574312caedcb1e83a0c7d192aee3f9e192  BiFast.lean
+4e06e711a6a35714096c5af0f30b6d72503a428fcbb7830e6db2d12778ac3f13  SkewOutCore.lean
+d35306f9d14408b0603f1ea705d60e54f7a81ebc6121b87cd37bc4b107fdd833  BirkhoffDual.lean
+2e94966c35ea154c4c21f1e22b7eb12a6eae7e6b0d304f792091c2b68c600299  BirkhoffBi.lean
+0bd8be1554b777b3254f1b039b4bc419830cea53d1f14f2931531d34973f2c90  BirkhoffShared.lean
+75e617accac5bdae8135086448a82ac274c6659408204553d61e449e8da3e14e  SkewOutChart.lean
+fb54a1208dbcff9f0c71f6a55afbfd48128b2067ad0a9111de6757cb29abd21f  SkewOutHiData.lean
+ddaf6f13fc547df233d2f448c556b8e1b8b711225bb6595ad04d09ca7b0979c9  SkewOutHi.lean
+45cb7c0a6080ce8508f42477e529887c5b551ddea9e03d85ec65e70376d57cae  SkewOutHiAudit.lean
+47a7546e1f84ac0e196e9b8ba53f3f6c457f289aa7ac5582bb124a65fdd0ef14  SkewThreeWide.lean
+490fd3111ed7e45709027fb82632d2ae26493c2548e0f45f6190316a18341832  SkewThreeWideAudit.lean
+PentMix.Table.Param.Skew3.open_band_lower {u v : ℝ} (hu : 0 < u) (hu1 : u < 1) (hband : u < v * (1 + u)) (hvu : v < u) :
+  Published (beveled 1 u v) 3
+PentMix.Table.Param.Skew3.closed_band_lower {u v : ℝ} (hu : 0 < u) (hu1 : u < 1) (hband : u ≤ v * (1 + u))
+  (hvu : v ≤ u) : Published (beveled 1 u v) 3
+PentMix.Table.Param.Skew3.band_three {u v : ℝ} (hu : u ∈ Set.Ioo 0 1) (hv : v ∈ Set.Ioo 0 1) (h₁ : u ≤ v * (1 + u))
+  (h₂ : v ≤ u * (1 + v)) : Published (beveled 1 u v) 3
+PentMix.Table.Param.Skew3.affine_three_band {u v : ℝ} (hu : u ∈ Set.Ioo 0 1) (hv : v ∈ Set.Ioo 0 1)
+  (h₁ : u ≤ v * (1 + u)) (h₂ : v ≤ u * (1 + v)) (o r s : E) (hd : Table.det 0 r s ≠ 0) :
+  Published (Table.hull5 o (o + r) (o + r + u • s) (o + v • r + s) (o + s)) 3
+PentMix.Table.Param.Skew3.parallel_three_band {P : Set E} {a b c d e : E} (hp : IsPentagon P)
+  (h : Table.Cycle P a b c d e) (hs : Pairs a b c d e)
+  (h₁ : Table.det a b c * Table.det a b e ≤ Table.det a d e * (Table.det a b e + Table.det a b c))
+  (h₂ : Table.det a d e * Table.det a b e ≤ Table.det a b c * (Table.det a b e + Table.det a d e)) :
+  OMA.S_finance_convex_body_complete_mixability.CompletelyMixable 3
+    (OMA.S_finance_convex_body_complete_mixability.uniformOn P)
+PentMix.Table.Param.Skew3.remaining_counts_band {P : Set E} {a b c d e : E} (hp : IsPentagon P)
+  (h : Table.Cycle P a b c d e) (hs : Pairs a b c d e)
+  (h₁ : Table.det a b c * Table.det a b e ≤ Table.det a d e * (Table.det a b e + Table.det a b c))
+  (h₂ : Table.det a d e * Table.det a b e ≤ Table.det a b c * (Table.det a b e + Table.det a d e)) :
+  (∀ (n : ℕ), 3 ≤ n → Published P n) ↔ Published P 5
+'PentMix.Table.Param.Skew3.open_band_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew3.closed_band_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew3.band_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew3.affine_three_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew3.parallel_three_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew3.remaining_counts_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+PentMix.Table.Param.SkewOutHi.st_sge1 {x y : ℝ} (hx : 0 ≤ x) (hy : 0 < y) :
+  Published
+    (Table.Param.Skew.beveled (Table.Param.SkewOut.scaleST (1 + x) y) (Table.Param.SkewOut.cutUST (1 + x) y)
+      (Table.Param.SkewOut.cutVST (1 + x) y))
+    3
+PentMix.Table.Param.SkewOutHi.out_band_hi {u v : ℝ} (hu : 0 < u) (hu_half : u ≤ 1 / 2) (hv : 0 < v)
+  (hout : v * (1 + u) < u) : Published (Table.Param.Skew.beveled 1 u v) 3
+'PentMix.Table.Param.SkewOutHi.st_sge1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewOutHi.out_band_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+PentMix.Table.Param.SkewThreeWide.out_band_hi_sym {u v : ℝ} (hu : 0 < u) (hv : 0 < v) (hv_half : v ≤ 1 / 2)
+  (hout : u * (1 + v) < v) : Published (Table.Param.Skew.beveled 1 u v) 3
+PentMix.Table.Param.SkewThreeWide.wide_three {u v : ℝ} (hu : u ∈ Set.Ioo 0 1) (hv : v ∈ Set.Ioo 0 1)
+  (h₁ : u ≤ 1 / 2 ∨ u ≤ v * (1 + u)) (h₂ : v ≤ 1 / 2 ∨ v ≤ u * (1 + v)) : Published (Table.Param.Skew.beveled 1 u v) 3
+PentMix.Table.Param.SkewThreeWide.half_square_three {u v : ℝ} (hu : 0 < u) (hu_half : u ≤ 1 / 2) (hv : 0 < v)
+  (hv_half : v ≤ 1 / 2) : Published (Table.Param.Skew.beveled 1 u v) 3
+PentMix.Table.Param.SkewThreeWide.affine_three_wide {u v : ℝ} (hu : u ∈ Set.Ioo 0 1) (hv : v ∈ Set.Ioo 0 1)
+  (h₁ : u ≤ 1 / 2 ∨ u ≤ v * (1 + u)) (h₂ : v ≤ 1 / 2 ∨ v ≤ u * (1 + v)) (o r s : E) (hd : Table.det 0 r s ≠ 0) :
+  Published (Table.hull5 o (o + r) (o + r + u • s) (o + v • r + s) (o + s)) 3
+PentMix.Table.Param.SkewThreeWide.parallel_three_wide {P : Set E} {a b c d e : E} (hp : IsPentagon P)
+  (h : Table.Cycle P a b c d e) (hs : Table.Param.Skew.Pairs a b c d e)
+  (h₁ :
+    2 * Table.det a b c ≤ Table.det a b e ∨
+      Table.det a b c * Table.det a b e ≤ Table.det a d e * (Table.det a b e + Table.det a b c))
+  (h₂ :
+    2 * Table.det a d e ≤ Table.det a b e ∨
+      Table.det a d e * Table.det a b e ≤ Table.det a b c * (Table.det a b e + Table.det a d e)) :
+  OMA.S_finance_convex_body_complete_mixability.CompletelyMixable 3
+    (OMA.S_finance_convex_body_complete_mixability.uniformOn P)
+PentMix.Table.Param.SkewThreeWide.remaining_counts_wide {P : Set E} {a b c d e : E} (hp : IsPentagon P)
+  (h : Table.Cycle P a b c d e) (hs : Table.Param.Skew.Pairs a b c d e)
+  (h₁ :
+    2 * Table.det a b c ≤ Table.det a b e ∨
+      Table.det a b c * Table.det a b e ≤ Table.det a d e * (Table.det a b e + Table.det a b c))
+  (h₂ :
+    2 * Table.det a d e ≤ Table.det a b e ∨
+      Table.det a d e * Table.det a b e ≤ Table.det a b c * (Table.det a b e + Table.det a d e)) :
+  (∀ (n : ℕ), 3 ≤ n → Published P n) ↔ Published P 5
+'PentMix.Table.Param.SkewThreeWide.out_band_hi_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewThreeWide.wide_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewThreeWide.half_square_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewThreeWide.affine_three_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewThreeWide.parallel_three_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewThreeWide.remaining_counts_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
