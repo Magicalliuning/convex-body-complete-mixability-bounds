@@ -137,3 +137,10 @@ SupportCap
 StripCap
 PairLimit
 LimitAudit
+TriPack
+CornerBudget
+OutsideMean
+AreaWeights
+AreaCeiling
+AreaResidual
+AreaAudit
