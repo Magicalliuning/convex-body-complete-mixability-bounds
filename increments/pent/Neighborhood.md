@@ -10,7 +10,7 @@ Let p₀ be the ordered vector of five points (0,2), (−4,1), (0,0), (3,0), (2,
 
 the hull K(p) is a compact convex set with nonempty interior and precisely five extreme points, and for every integer n ≥ 3 there is a probability measure on n planar points with all marginals equal to normalized area on K(p) and almost surely constant sum. The sum is n times the area centroid of K(p).
 
-This is [Local.open_family](OpenFamily.lean) in the original Left to Solve predicate. The metric in Lean is the product sup metric on five copies of the Euclidean plane. All ten real coordinates can vary. The proof gives no numerical radius. The result concerns vertex perturbations of pentagons. It does not assert stability under general perturbations of the measure or of the number of extreme points.
+This is [Local.open_family](OpenFamily.lean) in the original Left to Solve predicate. The metric in Lean is the product sup metric on five copies of the Euclidean plane. All ten real coordinates can vary. This first proof gives no numerical radius. See [the quantitative extension](Explicit.md) for an explicit bound. The result concerns vertex perturbations of pentagons. It does not assert stability under general perturbations of the measure or of the number of extreme points.
 
 ## From tables to strict linear inequalities
 

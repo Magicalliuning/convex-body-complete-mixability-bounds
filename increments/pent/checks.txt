@@ -270,4 +270,51 @@ PentMix.Table.Local.failure_at_same_body {P : Set E} (hp : IsPentagon P) :
 'PentMix.Table.Local.Pass.every' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Local.failure_at_same_body' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Local.via_four_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+a8b910a7e9efa3e7a6e80abf181434f89d9aafab4701b80bb49cc2a692902bba  lib/Coordinates.lean
+ee5a3cb2dc21fd0446ef1974f4edb7272a2d63798f115e7f6700733e71eb7c4b  ExplicitCore.lean
+fca4f9b5d40d61ee3472b35ec5590f11771aefc3cd9385930aec127e06e30389  VertexControl.lean
+99ac068651e1562f880a246bf8b723728080caa431f07cdf57d5d757b5536ed4  PivotControl.lean
+fd59eaee0f830b0e7f5c260840ba094e14aa3bc0bfa8a0660f9b7ec3562b3b99  Bound3.lean
+7eef21ba55b4b46b56a42e42206105c4b259ba702afc67935c3132a235175f32  Bound4.lean
+058e433503f0f689619162519c2ef40d56af8989608a12d58166d80191b6b7eb  Bound5.lean
+4cdc3c6670979119621382851dd967ae0ed5203a1905909dbff51d548ebb1a64  Estimate3.lean
+72d186dd0f5ca11308da8c3d0de3660906c984dc2795513caeb0daa32936eae2  Estimate4.lean
+72de4b41358dba49284affa7c398c9ecbfab6cbcc918071314be8a59c556ba5e  Estimate5.lean
+3bf2fd454dc08ad65654a74374e167a4101e73f7a12311f0fbae0cab97e0fbe0  ExplicitFamily.lean
+2895ba0dc84f2f67ef82b98a81bd95745b8860f3ddb988ba918941a76f199558  ExplicitAudit.lean
+def PentMix.Table.Local.Tight : Verts → Prop :=
+fun p => ∀ (j : Fin 5), Near (p j) (point j) (1 / 10 ^ 10)
+def PentMix.Table.Local.Box : Verts → Prop :=
+fun p => (∀ (i : Fin 5), Near (p i) (point i) (1 / 10 ^ 8)) ∧ Near (centroid (region p)) fixedG (1 / 10 ^ 8)
+def PentMix.Table.Local.Check : Verts → Prop :=
+fun p => Tight p ∨ (∀ (i : Fin 5), Near (p i) (point i) (1 / 10 ^ 8)) ∧ Near (meanData p) fixedG (1 / 10 ^ 8)
+def PentMix.Table.Local.chart : E → E → E → E → E → Verts :=
+fun a b c d e => ![Normalize.xy 0 2, coords a c d b, Normalize.xy 0 0, Normalize.xy 3 0, coords a c d e]
+def PentMix.Table.Local.coords : E → E → E → E → E :=
+fun a c d x => Normalize.xy (3 * det c x a / det c d a) (2 * det c d x / det c d a)
+PentMix.Table.Local.explicit_box (p : Verts)
+  (ht : ∀ (i : Fin 5) (j : Fin 2), |(p i).ofLp j - (point i).ofLp j| ≤ 1 / 10 ^ 10) :
+  IsPentagon (region p) ∧ ∀ (n : ℕ), 3 ≤ n → Published (region p) n
+PentMix.Table.Local.Check.image {p : Verts} {r s : E} {n : ℕ} (h : Check p) (hr : det 0 r s ≠ 0) (o : E) (hn : 3 ≤ n) :
+  Published (Normalize.frame o r s '' region p) n
+PentMix.Table.Local.chart_every {a b c d e : E} {n : ℕ} (ht : det c d a ≠ 0) (h : Check (chart a b c d e))
+  (hn : 3 ≤ n) : Published (hull5 a b c d e) n
+PentMix.Table.Local.outside :
+  AllPentagons ↔
+    ∀ (p : Verts),
+      positive p →
+        ¬Covered (region p) →
+          (¬Pass p 3 → Mix (region p) 3) ∧
+            (¬Pass p 4 → ¬Level.HasCuts (region p) → Mix (region p) 4) ∧
+              (¬Pass p 5 → UncoveredFive (region p) → Mix (region p) 5)
+'PentMix.Table.Local.row_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.P3.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.P4.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.P5.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.Tight.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.Box.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.explicit_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.Check.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.chart_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0
