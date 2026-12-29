@@ -790,4 +790,87 @@ PentMix.Table.Chord.bounded_counts :
 'PentMix.Table.Chord.forces_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Chord.five_of_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Chord.bounded_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+a50d1b1745ba521f1a103057c65c4800f64c89e8f35c280c63b9aa52baec34e2  BoxAreas.lean
+534cd6f461a48a1403c66cc316e4d6e664458b19ba6024931340a736e77a6c65  CutSquare.lean
+d42a3f6dd726000eb85192800baa99a32edb915031f5b65d64e6c16435553361  SameAreas.lean
+866c553dd671f1b6802f4f9b6bf31effcdd7b8badf74a0081d557fdbf47e4207  PointWeights.lean
+77e741847828746c4cc1acf9ef21cf2ecc5bf347fe2a733491c72e1f456549d2  JointBudget.lean
+7f936e291b62a178f39e03ef34fc31b174295d73597034163bfd2149d39b891e  WeightsAudit.lean
+structure PentMix.Table.LocalAreas.Routing {k l : ℕ} (P : Set E) (A : Finset E) (p : Fin l → Fin k → E)
+  (w : Fin l → E → ℝ) : Prop
+number of parameters: 6
+fields:
+  PentMix.Table.LocalAreas.Routing.terms : ∀ (i : Fin l) (j : Fin k), p i j ∈ A
+  PentMix.Table.LocalAreas.Routing.meas : ∀ (i : Fin l), Measurable (w i)
+  PentMix.Table.LocalAreas.Routing.nn : ∀ (i : Fin l) (x : E), 0 ≤ w i x
+  PentMix.Table.LocalAreas.Routing.top : ∀ (i : Fin l) (x : E), w i x ≤ 2
+  PentMix.Table.LocalAreas.Routing.off : ∀ (i : Fin l), ∀ x ∉ Pair.lens P (Pair.sumFor P (p i)), w i x = 0
+  PentMix.Table.LocalAreas.Routing.capacity : ∀ᵐ (x : E) ∂MeasureTheory.volume.restrict P,
+      ∑ i, load (Pair.sumFor P (p i)) (w i) x ≤ 2
+constructor:
+  PentMix.Table.LocalAreas.Routing.mk {k l : ℕ} {P : Set E} {A : Finset E} {p : Fin l → Fin k → E} {w : Fin l → E → ℝ}
+    (terms : ∀ (i : Fin l) (j : Fin k), p i j ∈ A) (meas : ∀ (i : Fin l), Measurable (w i))
+    (nn : ∀ (i : Fin l) (x : E), 0 ≤ w i x) (top : ∀ (i : Fin l) (x : E), w i x ≤ 2)
+    (off : ∀ (i : Fin l), ∀ x ∉ Pair.lens P (Pair.sumFor P (p i)), w i x = 0)
+    (capacity : ∀ᵐ (x : E) ∂MeasureTheory.volume.restrict P, ∑ i, load (Pair.sumFor P (p i)) (w i) x ≤ 2) :
+    Routing P A p w
+def PentMix.Table.LocalAreas.Good : Set E → ℕ → Prop :=
+fun P k =>
+  ∀ (A : Finset E),
+    Pair.Contacts P A → ∃ l p w, Routing P A p w ∧ 2 * MeasureTheory.volume.real P ≤ ↑(k + 2) * weight P w
+def PentMix.Table.LocalAreas.Insufficient : Set E → ℕ → Finset E → Prop :=
+fun P k A =>
+  ∃ B,
+    ↑(k + 2) * B < 2 * MeasureTheory.volume.real P ∧
+      ∀ (l : ℕ) (p : Fin l → Fin k → E) (w : Fin l → E → ℝ), Routing P A p w → weight P w ≤ B
+def PentMix.Table.LocalAreas.Pending : Set E → ℕ → Prop :=
+fun P k =>
+  (∃ A, Pair.Contacts P A ∧ Insufficient P k A ∧ Pair.Thin P k A ∧ (k = 3 → A.card = 3)) ∧
+    (k = 3 → Table.Chord.Restricted P)
+PentMix.Table.LocalAreas.weighted_budget {P : Set E} {k l : ℕ} {A : Finset E} {F : E → ℝ} {M : ℝ}
+  {p : Fin l → Fin k → E} {w : Fin l → E → ℝ} (hg : Pair.Gap P (k + 2) A F M) (h : Routing P A p w) :
+  M * weight P w ≤ 2 * ∫ (x : E) in P, F x
+PentMix.Table.LocalAreas.joint_reduction :
+  AllPentagons ↔ ∀ (P : Set E), IsPentagon P → ∀ k ∈ Set.Icc 1 3, Pending P k → Published P (k + 2)
+PentMix.Table.LocalAreas.Example.coverage_test :
+  IsPentagon Example.P ∧
+    Pair.Contacts Example.P Example.A ∧
+      Pair.Aligned Example.P Example.a Example.b Example.c (8 / 63) (21 / 63) (34 / 63) ∧
+        Pair.Available Example.P Example.A Example.X ∧
+          Pair.Available Example.P Example.A Example.Y' ∧
+            Pair.Available Example.P Example.A Example.Z ∧
+              MeasureTheory.volume.real (Pair.lens Example.P Example.X) = 1 / 4 ∧
+                MeasureTheory.volume.real (Pair.lens Example.P Example.Y') = 1 / 4 ∧
+                  MeasureTheory.volume.real (Pair.lens Example.P Example.Z) = 1 / 4 ∧
+                    MeasureTheory.volume.real Example.P -
+                          MeasureTheory.volume.real (Pair.residue Example.P [Example.X, Example.Y']) =
+                        1 / 4 ∧
+                      MeasureTheory.volume.real Example.P -
+                            MeasureTheory.volume.real (Pair.residue Example.P [Example.X, Example.Z]) =
+                          3 / 8 ∧
+                        5 * Pair.paired Example.P Example.X Example.Y' < 2 * MeasureTheory.volume.real Example.P ∧
+                          2 * MeasureTheory.volume.real Example.P < 5 * Pair.paired Example.P Example.X Example.Z
+PentMix.Table.LocalAreas.Example.no_local_rule :
+  ¬∃ test,
+      ∀ (s t : E),
+        Pair.Available Example.P Example.A s →
+          Pair.Available Example.P Example.A t →
+            (test (MeasureTheory.volume.real (Pair.lens Example.P s))
+                (MeasureTheory.volume.real (Pair.lens Example.P t)) ↔
+              2 * MeasureTheory.volume.real Example.P ≤ 5 * Pair.paired Example.P s t)
+'PentMix.Table.LocalAreas.Example.pent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.LocalAreas.Example.meanP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.LocalAreas.Example.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.LocalAreas.Example.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.LocalAreas.Example.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.LocalAreas.Example.no_local_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.LocalAreas.Example.coverage_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.LocalAreas.weighted_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.LocalAreas.scarce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.LocalAreas.recover_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.LocalAreas.Good.published' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.LocalAreas.from_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.LocalAreas.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.LocalAreas.joint_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.LocalAreas.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0

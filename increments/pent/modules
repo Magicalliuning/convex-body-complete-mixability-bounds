@@ -127,3 +127,9 @@ ContactRatio
 InnerTriangle
 ContactBounds
 RatioAudit
+BoxAreas
+CutSquare
+SameAreas
+PointWeights
+JointBudget
+WeightsAudit
