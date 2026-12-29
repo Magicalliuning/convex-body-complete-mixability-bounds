@@ -894,8 +894,6 @@ PentMix.Table.Five.Sample.PairLimit.strict_limit :
 'PentMix.Table.Five.Sample.PairLimit.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Five.Sample.PairLimit.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Five.Sample.PairLimit.strict_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-First stage exited successfully. Second stage with matching dependency hashes follows.
-Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 8ed9bf314d9d46ca516a289129d2d6e04d0df19e48a64f42519283f4f3f94b57  TriPack.lean
 425a09a9bd68b5de404383623908b1b11daa8ce475c16c518ed09c9f6804ebff  CornerBudget.lean
 7d76f9158e3c52513c439c85363cf832a90c9af4980f1ccdbae48b64f8045afb  OutsideMean.lean
@@ -1092,4 +1090,49 @@ PentMix.Table.Param.after_bevels :
 'PentMix.Table.Param.parallel_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Param.trimmed_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Param.after_bevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+64b448bb5292057b429930c8d2e8431fe4ee6c4befd0d454f14724dc1a0bfd6e  TwinDual.lean
+3ec189c27beb4704cdad28a56abaea14fcc74c52579d269edc269f109e78236b  TwinRows.lean
+1cc4f969e9f2d28a7654968f8745098fe14cf3f3ec998dcb955ca8b3de6f932b  BiEval.lean
+b798c3f3e4969e640c614c96d9a29cd2a59e24263261b4397f0a7977ce720001  TwinBalance.lean
+836db3195b525b700fbd0f33673dc41d214a02c4fec2d6175ebf5984bdd2b299  BivariateData.lean
+c64012fb4809ada823ffaf3349cf53beedcb14919c25390c9e5e4713677b9804  BiRows.lean
+82e775494bc5eaa34fc8f268e9869c4fec0d5336cca83a450c7e4dc51d7be6e7  SkewBody.lean
+1806e90614555ad0a4c99f8a6562c5af832df54466480c3157dca8178d746d34  BiGeometry.lean
+8469eec4be795e3c3d612e3fee148731a0b2c1534f39ab07a886df9b6d5bae9b  BiMatch.lean
+1d599d326ad8ed9894dfcbb1f8f0587e59a0294eb3a71aa01be95c7c5032071d  BiIdentity.lean
+844026340839e1965e3d0861fc758c45210418ac8c001a0c268c9dfcc6d9bf1c  SkewFour.lean
+e293f2f4eae46987c3028561528df04d75f7b46cfba160f70002842022d13025  SkewAudit.lean
+def PentMix.Table.Param.Skew.Pairs : E → E → E → E → E → Prop :=
+fun a b c d e => Table.det 0 (b - a) (d - e) = 0 ∧ Table.det 0 (e - a) (c - b) = 0
+def PentMix.Table.Param.Skew.beveled : ℝ → ℝ → ℝ → Set E :=
+fun R P Q => Table.hull5 O (B R) (C R P) (D R Q) (E₀ R)
+PentMix.Table.Param.Skew.positive_quadrant {x y : ℝ} (hx : 0 < x) (hy : 0 < y) : Published (body x y) 4
+PentMix.Table.Param.Skew.all_cuts {p q : ℝ} (hp : p ∈ Set.Ioo 0 1) (hq : q ∈ Set.Ioo 0 1) : Published (beveled 1 p q) 4
+PentMix.Table.Param.Skew.affine_four {p q : ℝ} (hp : p ∈ Set.Ioo 0 1) (hq : q ∈ Set.Ioo 0 1) (o r s : E)
+  (hd : Table.det 0 r s ≠ 0) : Published (Table.hull5 o (o + r) (o + r + p • s) (o + q • r + s) (o + s)) 4
+PentMix.Table.Param.Skew.parallel_four {P : Set E} {a b c d e : E} (hp : IsPentagon P) (h : Table.Cycle P a b c d e)
+  (hs : Pairs a b c d e) :
+  OMA.S_finance_convex_body_complete_mixability.CompletelyMixable 4
+    (OMA.S_finance_convex_body_complete_mixability.uniformOn P)
+PentMix.Table.Param.Skew.remaining_counts {P : Set E} {a b c d e : E} (hp : IsPentagon P) (h : Table.Cycle P a b c d e)
+  (hs : Pairs a b c d e) : (∀ (n : ℕ), 3 ≤ n → Published P n) ↔ Published P 3 ∧ Published P 5
+'PentMix.Table.Twin.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Twin.Frame.can_allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Bi.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Bi.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew.Data.positive_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew.allocate0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew.allocate1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew.match0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew.match1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew.balanced_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew.positive_quadrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew.lower_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew.all_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew.affine_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew.parallel_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Skew.remaining_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0
