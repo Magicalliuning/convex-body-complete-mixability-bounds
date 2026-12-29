@@ -84,3 +84,7 @@ MeshGap
 MeshGrid
 MeshInteger
 MeshAudit
+MeshHeight
+MeshBounded
+DyadicWitness
+HeightAudit

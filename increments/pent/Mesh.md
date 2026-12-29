@@ -24,7 +24,7 @@ and, for every ordered n-tuple of labels (with repetitions),
 
     ‖Σⱼ Dᵢⱼ − ng‖₂² ≤ (2nr)²    implies    Σⱼ hᵢⱼ ≥ 0.
 
-The distance comparison is determined before solving for h. The test uses rational data at grid points, with coordinates and comparisons represented over the reals in Lean. There are at most (3N)ⁿ tuple constraints. Real feasibility and integer feasibility agree. Scaling and componentwise rounding up preserve the tuple inequalities, and sufficiently large scaling pays for the rounding error in the weighted sum. No bound on the absolute integer values is needed for that equivalence.
+The distance comparison is determined before solving for h. The test uses rational data at grid points, with coordinates and comparisons represented over the reals in Lean. There are at most (3N)ⁿ tuple constraints. Real feasibility and integer feasibility agree. Scaling and componentwise rounding up preserve the tuple inequalities, and sufficiently large scaling pays for the rounding error in the weighted sum. No bound on the absolute integer values is needed for that equivalence. The [bounded version](Height.md) uses a different normalization of the strict negative sum.
 
 ## Exact conclusions
 

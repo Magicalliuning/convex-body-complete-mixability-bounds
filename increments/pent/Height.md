@@ -1,0 +1,11 @@
+# A single integer level with bounded weights
+
+Liuning Peng (Magicalliuning) with OpenAI Codex assistance. This sharpens the [linear system reduction](Mesh.md). All the geometry and the rule for subdividing the three fan triangles are the same.
+
+At a level m ≥ 0, use N = 4ᵐ and n in {3,4,5}. Select one of the N⁴ grid tuples and require the strict shape conditions from [Grid.md](Grid.md). Give every one of its 3·4ᵐ triangle labels an integer in the interval [−m,m]. Use the same near-sum tuple constraints as in [Mesh.md](Mesh.md). Require **strictly negative weighted sum**, with no fixed gap of one.
+
+Theorem `one_level` in [DyadicWitness.lean](DyadicWitness.lean) states that the existence of even one such certificate is equivalent to failure of the original arbitrary-pentagon claim. Theorem `persistent_failure` gives the stronger quantifiers. If there is any failure then one fixed copy count has a certificate at every sufficiently large level. The shapes at those levels can vary. At every fixed level this is a finite search, with no bound given on how far the levels must run.
+
+The key step is [height_patch](MeshHeight.lean). Start with a strict continuous separator f and choose ε > 0 small enough that the integral remains negative after adding ε. Keep a fixed neighborhood where this holds and the tuple condition has slack. With t = 2/ε use the integers ⌈t f(Dᵢ)⌉, where Dᵢ is the chosen representative of each triangle. At a sufficiently fine depth the variation in f on a triangle is below ε/2. Thus its increase under rounding is covered by the rest of the ε margin. The tuple inequalities are preserved by rounding up. Since f is bounded on a common compact ball, one integer bound B works for all the shapes in this neighborhood and all sufficiently fine depths. Taking m ≥ B makes the test alphabet large enough.
+
+For arbitrary positive denominators N the [bounded density equivalence](MeshBounded.lean) uses both depth and integer bound ⌊log₄ N⌋. Any true failure forces a positive lower fraction of rejected shapes at every sufficiently large N for one fixed n. The proof certifies the finite mathematical test. It includes no claim about the practical running time of exhaustive search. No rejecting certificate has been found.

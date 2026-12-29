@@ -426,4 +426,37 @@ PentMix.Table.Mesh.integer_threshold :
 'PentMix.Table.Mesh.failure_iff_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Mesh.integer_density' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Mesh.integer_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+First 86 modules passed. Additional modules from fresh output, base sources checked.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+d179fc28a002233b0d65f08c47e6f7fc8e544dde60ff82fd2188795623bf8d92  MeshHeight.lean
+f121d5c7b2491e2ef6a589158d73516670652905b560e12613e10c45ca20b76d  MeshBounded.lean
+1f0ad756a85564927d29d9e83b26ebc9bc57ab5ef6bbfcac439e895b4c78b4c9  DyadicWitness.lean
+6b5c849c14ef0f676a5952c3e9fb2a9123011a470e48155b11fcd2e84891963b  HeightAudit.lean
+def PentMix.Table.Mesh.SmallWitness : Skip.Par → ℕ → ℕ → ℕ → Prop :=
+fun z n m B =>
+  ∃ w,
+    (∀ (i : Label m), |w i| ≤ ↑B) ∧
+      (total z fun i => ↑(w i)) < 0 ∧
+        ∀ (j : Fin n → Label m),
+          closeEnough (∑ i, rep z m (j i)) (n • Skip.mean z) (2 * ↑n * rad m) → 0 ≤ ∑ i, ↑(w (j i))
+def PentMix.Table.Mesh.hits : ℕ → ℕ → Set Skip.Par :=
+fun n N => {z | z ∈ Skip.strict ∧ SmallWitness z n (Nat.log 4 N) (Nat.log 4 N)}
+PentMix.Table.Mesh.height_patch {z : Skip.Par} {n : ℕ} {f : C(E, ℝ)} (hz : z ∈ Skip.excludes n f) :
+  ∃ U, IsOpen U ∧ z ∈ U ∧ U ⊆ Skip.strict ∧ ∃ B M, ∀ (m : ℕ), M ≤ m → ∀ w ∈ U, SmallWitness w n m B
+PentMix.Table.Mesh.bounded_single : ¬AllPentagons ↔ ∃ n N, 3 ≤ n ∧ n ≤ 5 ∧ 0 < N ∧ ∃ j, Skip.site j ∈ hits n N
+PentMix.Table.Mesh.bounded_density :
+  ¬AllPentagons ↔ ∃ n K, 3 ≤ n ∧ n ≤ 5 ∧ 0 < K ∧ ∀ (N : ℕ), K ≤ N → (N / K) ^ 4 ≤ hitsCount n N
+PentMix.Table.Mesh.bounded_threshold :
+  AllPentagons ↔ ∀ (n : ℕ), 3 ≤ n → n ≤ 5 → ∀ (K : ℕ), 0 < K → ∃ N, K ≤ N ∧ hitsCount n N < (N / K) ^ 4
+'PentMix.Table.Mesh.SmallWitness.refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.height_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.bounded_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.bounded_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.bounded_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PentMix.Table.Mesh.atLevel : ℕ → ℕ → Prop :=
+fun n m => ∃ j, Skip.site j ∈ Skip.strict ∧ SmallWitness (Skip.site j) n m m
+PentMix.Table.Mesh.persistent_failure : ¬AllPentagons ↔ ∃ n m₀, 3 ≤ n ∧ n ≤ 5 ∧ ∀ (m : ℕ), m₀ ≤ m → atLevel n m
+PentMix.Table.Mesh.one_level : ¬AllPentagons ↔ ∃ n m, 3 ≤ n ∧ n ≤ 5 ∧ atLevel n m
+'PentMix.Table.Mesh.persistent_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.one_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0
