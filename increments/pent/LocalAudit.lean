@@ -13,4 +13,4 @@ open PentMix PentMix.Table PentMix.Table.Local
 #print axioms P4.local_result
 #print axioms P5.local_result
 #print axioms open_family
-#print axioms residual
+#print axioms PentMix.Table.Local.residual

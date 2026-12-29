@@ -4,6 +4,8 @@ Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical expl
 
 Let K be a compact convex subset of the Euclidean plane with nonempty interior and exactly five extreme points. List them in counterclockwise order as a, b, c, d, e. Write g for the integral of the identity with respect to normalized area on K.
 
+**Fixed-size sufficient condition.** [Four selected columns](Finite.md) gives a finite linear infeasibility test with at most 25 labels for each count from 3 to 5. [FiniteResidual.lean](FiniteResidual.lean) proves the reduction. Universal existence of suitable columns remains unproved.
+
 **All counts on an open family.** [OpenFamily.lean](OpenFamily.lean) proves the existence of a single positive radius around the ordered five vertices (0,2), (−4,1), (0,0), (3,0), (2,1). Under independent Euclidean displacements of every vertex smaller than that radius, the convex hull is still a full-dimensional pentagon and its normalized area law is n-completely mixable for every n ≥ 3. See [the proof and its limits](Neighborhood.md). The radius is existential.
 
 **Reference pentagon.** Let K be the convex hull of (0,2), (−4,1), (0,0), (3,0), (2,1). For every integer n ≥ 3 the uniform area law on this K admits a constant-sum coupling. The sum is n times (−1/5,13/15). The theorem [Sample.every](ThreeExample.lean) uses the original Left to Solve predicate. This is a specific pentagon with unequal centroids. The arbitrary-pentagon problem remains open in this project.
@@ -36,7 +38,7 @@ Use Lean 4.33.1 and [Mathlib at 0df444a3](https://github.com/leanprover-communit
 lake env bash "$PENT/verify.sh"
 ```
 
-The script builds the modules in [dependency order](modules) in a fresh directory. Only Mathlib and its dependencies are required. [Audit.lean](Audit.lean), [ExtraAudit.lean](ExtraAudit.lean), [FourAudit.lean](FourAudit.lean), [ThreeAudit.lean](ThreeAudit.lean) and [LocalAudit.lean](LocalAudit.lean) print types and transitive axioms. The [author-side replay](checks.txt) used an empty output directory and the prebuilt dependencies. The transcript retains project declarations only. The unqualified axiom command for residual also prints an unrelated library declaration. No independent review or platform acceptance is claimed. The hashes in SHA256SUMS can be checked from this directory with `shasum -a 256 -c SHA256SUMS`.
+The script builds the modules in [dependency order](modules) in a fresh directory. Only Mathlib and its dependencies are required. [Audit.lean](Audit.lean), [ExtraAudit.lean](ExtraAudit.lean), [FourAudit.lean](FourAudit.lean), [ThreeAudit.lean](ThreeAudit.lean), [LocalAudit.lean](LocalAudit.lean) and [FiniteAudit.lean](FiniteAudit.lean) print types and transitive axioms. The [author-side replay](checks.txt) used an empty output directory and the prebuilt dependencies. No independent review or platform acceptance is claimed. The hashes in SHA256SUMS can be checked from this directory with `shasum -a 256 -c SHA256SUMS`.
 
 ## Sources
 

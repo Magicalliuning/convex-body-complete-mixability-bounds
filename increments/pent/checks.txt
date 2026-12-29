@@ -179,7 +179,7 @@ PentMix.Table.Five.Sample.every (n : ℕ) (hn : 3 ≤ n) : Published K n
 0db7e96bd48cfacaf3d2b4694495d28d7a33f72af725808c5cbfb775913eb188  Join4.lean
 c78e14eef5c6aeb59710eb535134211ede5150a11c4cb072eb6481be33daa0a1  Join5.lean
 d7d8d37a7f0e7c5f1b00e199de2312d18d52a9a1abc779484ed8801e0dedf065  OpenFamily.lean
-d0eaaae840dd738fab4eb9480e2cfacf0dd04d3e437e32b34c8cd3057351e288  LocalAudit.lean
+f3834931c4ed32bb627b4b56829a16141d78b5c773d6cccab09182830d33df89  LocalAudit.lean
 def PentMix.Table.Local.point : Verts :=
 ![Five.Sample.a, Five.Sample.b, Five.Sample.c, Five.Sample.d, Five.Sample.x]
 def PentMix.Table.Local.region : Verts → Set E :=
@@ -205,4 +205,69 @@ PentMix.Table.Local.residual :
 'PentMix.Table.Local.P5.local_result' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Local.open_family' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Local.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+c6d61c5e70e57f7b740668605459a5a36557489b99789e258c69fdb0e3b2431a  Force.lean
+5f12bd52011357f7e4be409b5b1afcdde26bdd45e0f1cfba09348f71524ada44  FiniteCuts.lean
+7290332497c64a8581537b8eda10bc51497eac406d7ebf69b8beff2c18fa7f4c  FiniteResidual.lean
+38a930b2c02fbc34d22c9de903899792aaa318fe33f815c6b265fcdc6ac51eb8  FiniteAudit.lean
+def PentMix.Table.Local.permitted : Verts → {n : ℕ} → (Fin 4 → Fin n → E) → Prop :=
+fun p {n} C => ∀ (j : Fin 4), (∀ (i : Fin n), inside p (C j i)) ∧ ∑ i, C j i = n • meanData p
+def PentMix.Table.Local.Pass : Verts → ℕ → Prop :=
+fun p n =>
+  ∃ j k,
+    det (p 0) (p 1) (p j) ≠ 0 ∧
+      det (p 0) (p 1) (p k) ≠ 0 ∧
+        det (meanData p) (pivot (meanData p) (p 0) (p 1) (p j)) (pivot (meanData p) (p 0) (p 1) (p k)) ≠ 0 ∧
+          ∃ C, permitted p C ∧ ∀ (A : Idx n → Idx n → ℝ), ¬Rejection p C j k A
+structure PentMix.Table.Local.Rejection (p : Verts) {n : ℕ} (C : Fin 4 → Fin n → E) (j k : Fin 5)
+  (A : Idx n → Idx n → ℝ) : Prop
+number of parameters: 6
+fields:
+  PentMix.Table.Local.Rejection.skew : ∀ (i h : Idx n), A i h = -A h i
+  PentMix.Table.Local.Rejection.root : ∀ (i : Idx n), A (vertex 0) i = 0
+  PentMix.Table.Local.Rejection.pin1 : A (vertex 1) (vertex j) = 0
+  PentMix.Table.Local.Rejection.pin2 : A (vertex 1) (vertex k) = 0
+  PentMix.Table.Local.Rejection.boundary : A (vertex 1) (vertex 2) + A (vertex 2) (vertex 3) + A (vertex 3) (vertex 4) =
+      -1
+  PentMix.Table.Local.Rejection.flat : ∀ (i h l : Idx n),
+      det (letter p C i) (letter p C h) (letter p C l) = 0 → A i h + A h l + A l i = 0
+  PentMix.Table.Local.Rejection.test : ∀ (X Y Z : Fin n → Idx n),
+      ∑ t, letter p C (X t) = n • meanData p →
+        ∑ t, letter p C (Y t) = n • meanData p →
+          ∑ t, letter p C (Z t) = n • meanData p →
+            (∀ (t : Fin n), det (letter p C (X t)) (letter p C (Y t)) (letter p C (Z t)) ≠ 0) →
+              0 ≤ ∑ t, score (letter p C) A (X t) (Y t) (Z t)
+constructor:
+  PentMix.Table.Local.Rejection.mk {p : Verts} {n : ℕ} {C : Fin 4 → Fin n → E} {j k : Fin 5} {A : Idx n → Idx n → ℝ}
+    (skew : ∀ (i h : Idx n), A i h = -A h i) (root : ∀ (i : Idx n), A (vertex 0) i = 0)
+    (pin1 : A (vertex 1) (vertex j) = 0) (pin2 : A (vertex 1) (vertex k) = 0)
+    (boundary : A (vertex 1) (vertex 2) + A (vertex 2) (vertex 3) + A (vertex 3) (vertex 4) = -1)
+    (flat : ∀ (i h l : Idx n), det (letter p C i) (letter p C h) (letter p C l) = 0 → A i h + A h l + A l i = 0)
+    (test :
+      ∀ (X Y Z : Fin n → Idx n),
+        ∑ t, letter p C (X t) = n • meanData p →
+          ∑ t, letter p C (Y t) = n • meanData p →
+            ∑ t, letter p C (Z t) = n • meanData p →
+              (∀ (t : Fin n), det (letter p C (X t)) (letter p C (Y t)) (letter p C (Z t)) ≠ 0) →
+                0 ≤ ∑ t, score (letter p C) A (X t) (Y t) (Z t)) :
+    Rejection p C j k A
+PentMix.Table.Local.via_four_words (h : ∀ (p : Verts), positive p → Pass p 3 ∧ Pass p 4 ∧ Pass p 5) : AllPentagons
+PentMix.Table.Local.failure_at_same_body {P : Set E} (hp : IsPentagon P) :
+  (∃ n, 3 ≤ n ∧ ¬Published P n) →
+    ∃ p,
+      region p = P ∧
+        positive p ∧
+          ∃ n,
+            3 ≤ n ∧
+              n ≤ 5 ∧
+                Fintype.card (Idx n) ≤ 25 ∧
+                  (n = 4 → ¬Level.HasCuts P) ∧ (n = 5 → UncoveredFive P) ∧ Obstruction p n ∧ ¬Pass p n ∧ ¬Published P n
+'PentMix.Table.Local.choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.force_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.four_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.letters_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.Pass.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.Pass.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.failure_at_same_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Local.via_four_words' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0
