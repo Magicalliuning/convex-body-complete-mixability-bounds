@@ -133,3 +133,7 @@ SameAreas
 PointWeights
 JointBudget
 WeightsAudit
+SupportCap
+StripCap
+PairLimit
+LimitAudit

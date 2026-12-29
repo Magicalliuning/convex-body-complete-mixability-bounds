@@ -873,4 +873,27 @@ PentMix.Table.LocalAreas.Example.no_local_rule :
 'PentMix.Table.LocalAreas.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.LocalAreas.joint_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.LocalAreas.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+750ac148b3fdcdd15bdd30dd45dc123e24e6d1a53d2216282a36c5f0bb4a2e10  SupportCap.lean
+e78f820b1732c6ddf724b13b775c7b79d308a7444673384951fe72212b3b7ce1  StripCap.lean
+252123d9114e19827cafc625a7fdac2418cd32091628885516376e608dad5fc2  PairLimit.lean
+4087ed84886a9b77d5ca82c59a906c941270a541fa97c135618109c1ec0e2fc3  LimitAudit.lean
+PentMix.Table.LocalAreas.universal_cap {P U : Set E} {A : Finset E} {k l : ℕ} {p : Fin l → Fin k → E}
+  {w : Fin l → E → ℝ} (hp : IsPentagon P) (h : Routing P A p w) (hm : MeasurableSet U) (hu : U ⊆ P)
+  (hh : Contains P k A U) : weight P w ≤ MeasureTheory.volume.real U
+PentMix.Table.Five.Sample.PairLimit.bound (l : ℕ) (p : Fin l → Fin 1 → E) (w : Fin l → E → ℝ)
+  (h : Routing Table.Five.Sample.K sites p w) : weight Table.Five.Sample.K w ≤ 209 / 50
+PentMix.Table.Five.Sample.PairLimit.strict_limit :
+  IsPentagon Table.Five.Sample.K ∧
+    (∀ (n : ℕ), 3 ≤ n → Published Table.Five.Sample.K n) ∧ ¬Good Table.Five.Sample.K 1 ∧ ¬Pair.Two Table.Five.Sample.K 1
+'PentMix.Table.LocalAreas.Routing.total_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.LocalAreas.universal_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.LocalAreas.not_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.LocalAreas.strip_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Five.Sample.PairLimit.legitimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Five.Sample.PairLimit.three_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Five.Sample.PairLimit.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Five.Sample.PairLimit.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Five.Sample.PairLimit.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Five.Sample.PairLimit.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Five.Sample.PairLimit.strict_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0
