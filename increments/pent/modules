@@ -88,3 +88,10 @@ MeshHeight
 MeshBounded
 DyadicWitness
 HeightAudit
+PContact
+PGap
+PLens
+PCompute
+PRound
+PThree
+PAudit

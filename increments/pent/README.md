@@ -4,6 +4,8 @@ Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical expl
 
 Let K be a compact convex subset of the Euclidean plane with nonempty interior and exactly five extreme points. List them in counterclockwise order as a, b, c, d, e. Write g for the integral of the identity with respect to normalized area on K.
 
+**Two successive reflections.** [The area test](Reflections.md) restricts five-copy failures to configurations where nine ordered comparisons are all strict. It can be used together with the earlier geometric and density reductions. [PThree.lean](PThree.lean) includes the residual equivalence. No uniform lower bound on the covered area has been established.
+
 **Single-level reduction with bounded integers.** [DyadicWitness.lean](DyadicWitness.lean) reduces failure to the existence of a certificate at some integer level m with denominator 4ᵐ and all 3·4ᵐ integer weights between −m and m. An actual failure would produce a certificate at every sufficiently large level for one fixed count. See [the bounded test](Height.md). The unrestricted assertion remains open.
 
 **A single resolution and an integer certificate.** [MeshInteger.lean](MeshInteger.lean) shows that an actual failure is equivalent to one integer vector satisfying an explicit finite linear system for one strict grid shape. Each shape of denominator N uses at most 3N entries. The positive direction is an asymptotic count of rejected shapes. See [the test and proof](Mesh.md). The count bound remains unproved.
@@ -46,7 +48,7 @@ Use Lean 4.33.1 and [Mathlib at 0df444a3](https://github.com/leanprover-communit
 lake env bash "$PENT/verify.sh"
 ```
 
-The script builds the modules in [dependency order](modules) in a fresh directory. Only Mathlib and its dependencies are required. [Audit.lean](Audit.lean), [ExtraAudit.lean](ExtraAudit.lean), [FourAudit.lean](FourAudit.lean), [ThreeAudit.lean](ThreeAudit.lean), [LocalAudit.lean](LocalAudit.lean), [FiniteAudit.lean](FiniteAudit.lean), [ExplicitAudit.lean](ExplicitAudit.lean), [GridAudit.lean](GridAudit.lean), [MeshAudit.lean](MeshAudit.lean) and [HeightAudit.lean](HeightAudit.lean) print types and transitive axioms. The [author-side replay](checks.txt) used an empty output directory and prebuilt Mathlib dependencies. The last four modules were built in a second empty output directory against the first 86 clean modules after all their source hashes were rechecked. No independent review or platform acceptance is claimed. The hashes in SHA256SUMS can be checked from this directory with `shasum -a 256 -c SHA256SUMS`.
+The script builds the modules in [dependency order](modules) in a fresh directory. Only Mathlib and its dependencies are required. [Audit.lean](Audit.lean), [ExtraAudit.lean](ExtraAudit.lean), [FourAudit.lean](FourAudit.lean), [ThreeAudit.lean](ThreeAudit.lean), [LocalAudit.lean](LocalAudit.lean), [FiniteAudit.lean](FiniteAudit.lean), [ExplicitAudit.lean](ExplicitAudit.lean), [GridAudit.lean](GridAudit.lean), [MeshAudit.lean](MeshAudit.lean), [HeightAudit.lean](HeightAudit.lean) and [PAudit.lean](PAudit.lean) print types and transitive axioms. The [author-side replay](checks.txt) used an empty output directory and prebuilt Mathlib dependencies. No independent review or platform acceptance is claimed. The hashes in SHA256SUMS can be checked from this directory with `shasum -a 256 -c SHA256SUMS`.
 
 ## Sources
 

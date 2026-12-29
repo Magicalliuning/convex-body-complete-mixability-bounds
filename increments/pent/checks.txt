@@ -426,8 +426,6 @@ PentMix.Table.Mesh.integer_threshold :
 'PentMix.Table.Mesh.failure_iff_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Mesh.integer_density' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Mesh.integer_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
-First 86 modules passed. Additional modules from fresh output, base sources checked.
-Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 d179fc28a002233b0d65f08c47e6f7fc8e544dde60ff82fd2188795623bf8d92  MeshHeight.lean
 f121d5c7b2491e2ef6a589158d73516670652905b560e12613e10c45ca20b76d  MeshBounded.lean
 1f0ad756a85564927d29d9e83b26ebc9bc57ab5ef6bbfcac439e895b4c78b4c9  DyadicWitness.lean
@@ -459,4 +457,57 @@ PentMix.Table.Mesh.persistent_failure : ¬AllPentagons ↔ ∃ n m₀, 3 ≤ n �
 PentMix.Table.Mesh.one_level : ¬AllPentagons ↔ ∃ n m, 3 ≤ n ∧ n ≤ 5 ∧ atLevel n m
 'PentMix.Table.Mesh.persistent_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Mesh.one_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+4cc9985af3201a1b70ca552e7a7b4122b7ed12dfad14a55db4129e3e25bb86d9  PContact.lean
+ae8f01392d8f10148035f3a4d655c09390a030bcdc1bfdfd871ea3b03527eb69  PGap.lean
+578ab32bef8362a9dacefdfe1537a2e67d4f2b6e9838c8bf4e9e3aec2691559c  PLens.lean
+7d77a12f3b47a62ab3b3e8d21143eb98a46309b893f8e2a40a27ffcd9a2b62d4  PCompute.lean
+2c2854ff01972a8af12f258495e26b77086d5ab1d8e86fa03865a84f074a0e6a  PRound.lean
+befc24b3b2fbfb1c446b224b67786843630b61e4ffb5aa2247cd5e5ccbf25dd7  PThree.lean
+f26f2d26b94acf9a63e20b1d4c25d374dbf8ee9c07c0053a139f1d559f0c0d2f  PAudit.lean
+structure PentMix.Pair.Aligned (P : Set E) (a b c : E) (u v w : ℝ) : Prop
+number of parameters: 7
+fields:
+  PentMix.Pair.Aligned.va : a ∈ P
+  PentMix.Pair.Aligned.vb : b ∈ P
+  PentMix.Pair.Aligned.vc : c ∈ P
+  PentMix.Pair.Aligned.nonneg : 0 ≤ u
+  PentMix.Pair.Aligned.left : u ≤ v
+  PentMix.Pair.Aligned.right : v ≤ w
+  PentMix.Pair.Aligned.unit : u + v + w = 1
+  PentMix.Pair.Aligned.avg : u • a + v • b + w • c = centroid P
+constructor:
+  PentMix.Pair.Aligned.mk {P : Set E} {a b c : E} {u v w : ℝ} (va : a ∈ P) (vb : b ∈ P) (vc : c ∈ P) (nonneg : 0 ≤ u)
+    (left : u ≤ v) (right : v ≤ w) (unit : u + v + w = 1) (avg : u • a + v • b + w • c = centroid P) :
+    Aligned P a b c u v w
+def PentMix.Pair.Trio : Set E → E → E → E → E → E → E → Prop :=
+fun P a b c s t r =>
+  s = triple P a b c ∧ t = triple P b b c ∧ r = triple P c b c ∨
+    s = triple P a c c ∧ t = triple P b c c ∧ r = triple P c c c ∨
+      s = triple P b c c ∧ t = triple P a c c ∧ r = triple P a b c
+def PentMix.Pair.Encloses : Set E → E → E → E → Prop :=
+fun P s t r => ∃ l j k, 0 ≤ l ∧ 0 ≤ j ∧ 0 ≤ k ∧ l + j + k = 1 ∧ l • s + j • t + k • r = 2 • centroid P
+def PentMix.Pair.paired : Set E → E → E → ℝ :=
+fun P s t =>
+  MeasureTheory.volume.real (lens P s) + MeasureTheory.volume.real (lens P t) -
+      2 * MeasureTheory.volume.real (shared P s t) +
+    MeasureTheory.volume.real (lens (shared P s t) t)
+def PentMix.Pair.Config : Set E → Prop :=
+fun P => ∃ a b c u v w, Aligned P a b c u v w ∧ ∃ s t r, Trio P a b c s t r ∧ Encloses P s t r ∧ Crowded P s t r
+PentMix.Pair.five_forces {P : Set E} (hp : IsPentagon P) (hf : ¬Published P 5) : Config P
+PentMix.Pair.no_config {P : Set E} (hp : IsPentagon P) (h : ¬Config P) : Published P 5
+PentMix.Pair.all_iff_candidates :
+  AllPentagons ↔ ∀ (n : ℕ), 3 ≤ n → n ≤ 5 → ∀ (z : Table.Skip.Par), candidate n z → Published (Table.Skip.body z) n
+PentMix.Pair.sparse_candidates (h : ∀ (n : ℕ), 3 ≤ n → n ≤ 5 → Table.Skip.Sparse {z | candidate n z}) : AllPentagons
+'PentMix.Pair.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Pair.Gap.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Pair.pair_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Pair.Thin.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Pair.paired_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Pair.Two.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Pair.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Pair.Aligned.trio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Pair.five_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Pair.no_config' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Pair.all_iff_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Pair.sparse_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0
