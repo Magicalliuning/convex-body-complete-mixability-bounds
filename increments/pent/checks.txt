@@ -974,4 +974,32 @@ PentMix.Table.LocalAreas.all_iff_residue :
 'PentMix.Table.LocalAreas.forces_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.LocalAreas.same_pentagon' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.LocalAreas.all_iff_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+312bb677ca2ff43b7071555006badba67d9b4edb88234b82436cba813d03082e  HitBound.lean
+d986fc3a7b42bbed291687f1571496853153ddc3e4b19331ea76f9e5f55bfcbb  TrimShape.lean
+c3c76c74d7d52d8af9ea38fe1778892264c8a0ef110a2a6323cdea1555915a01  TrimPositive.lean
+ad24fc57690a3161b3537848abffc09ea57ba70722fb146c4643c159c99ce45a  TrimMask.lean
+b932e992b2a039de1fde784d13a5781e92a25ff95a9518555bc76bc849cb7c32  TrimAudit.lean
+def PentMix.Table.LocalAreas.Hits : Set E → ℕ → Finset E → Set E → Prop :=
+fun P k A U => ∀ (q : Fin k → E), (∀ (j : Fin k), q j ∈ A) → ∀ x ∈ P, ∀ y ∈ P, x + y = Pair.sumFor P q → x ∈ U ∨ y ∈ U
+def PentMix.Table.Trim.mask : Set E :=
+B ∪ T ∪ L
+PentMix.Table.LocalAreas.hit_bound {P U : Set E} {A : Finset E} {k l : ℕ} {p : Fin l → Fin k → E} {w : Fin l → E → ℝ}
+  (hp : IsPentagon P) (h : Routing P A p w) (hm : MeasurableSet U) (hh : Hits P k A U)
+  (hu : MeasureTheory.volume U ≠ ⊤) : weight P w ≤ 2 * MeasureTheory.volume.real U
+PentMix.Table.Trim.bounded (l : ℕ) (p : Fin l → Fin 2 → E) (w : Fin l → E → ℝ) (h : Routing K A p w) :
+  4 * weight K w < 2 * MeasureTheory.volume.real K
+PentMix.Table.Trim.strict_limit : IsPentagon K ∧ Published K 4 ∧ ¬Good K 2 ∧ ¬Pair.Two K 2
+PentMix.Table.Trim.two_counts (k : ℕ) : k ∈ Set.Icc 1 2 → ∃ P, IsPentagon P ∧ Published P (k + 2) ∧ ¬Good P k
+'PentMix.Table.LocalAreas.hit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Trim.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Trim.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Trim.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Trim.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Trim.mask_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Trim.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Trim.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Trim.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Trim.not_good_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Trim.strict_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Trim.two_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0

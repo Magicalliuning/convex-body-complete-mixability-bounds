@@ -144,3 +144,8 @@ AreaWeights
 AreaCeiling
 AreaResidual
 AreaAudit
+HitBound
+TrimShape
+TrimPositive
+TrimMask
+TrimAudit
