@@ -1461,3 +1461,108 @@ PentMix.Table.Reserve.at_least_ten : ∀ (K : Set (EuclideanSpace ℝ (Fin 2))) 
 'PentMix.Table.Reserve.at_least_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Reserve.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.SymmetricTest.compact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+84d901d643fa2be726d0b543c1ad3a5c3625677ff2d642ee5a5f21c6e58cec5b  SkewThreeRim.lean
+8c8c7ef9c543cf7b8ef9061924982f77c6dd194201cd9a8841a7cdabe0a911a5  SkewThreeRimAudit.lean
+bff74b8ccc63984ad8cdd24e290b85490ec5d7b67f5bb0951396ba63a31a2c8e  SkewRimCut.lean
+8f50e7697a67ac587816556642f1490942d6514d451159a031f689e498b9783d  SkewRimCutAudit.lean
+@PentMix.Table.Param.SkewThreeRim.height_identity : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      PentMix.Table.Param.SkewOut.denUV u v * (1 - v) * (u - PentMix.Table.Param.SkewThreeRim.level u v) =
+        (1 - u) * v ^ 2 + u ^ 2 * (1 - v)
+@PentMix.Table.Param.SkewThreeRim.order : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      v * (1 + u) < u →
+        PentMix.Table.Param.SkewThreeRim.ratio u v ∈ Set.Ioo 0 1 ∧
+          0 < PentMix.Table.Param.SkewOut.gy u v ∧
+            PentMix.Table.Param.SkewOut.gy u v < PentMix.Table.Param.SkewThreeRim.level u v ∧
+              PentMix.Table.Param.SkewThreeRim.level u v < u ∧
+                PentMix.Table.Param.SkewThreeRim.level u v < 1 + PentMix.Table.Param.SkewOut.gy u v - u ∧
+                  1 + PentMix.Table.Param.SkewOut.gy u v - u < 1
+@PentMix.Table.Param.SkewThreeRim.top_eq : ∀ {u v : ℝ},
+  v < 1 →
+    PentMix.Table.Param.SkewThreeRim.top u v =
+      PentMix.Table.blend (PentMix.Table.Param.C 1 u) (PentMix.Table.Param.D 1 v)
+        (PentMix.Table.Param.SkewThreeRim.ratio u v)
+@PentMix.Table.Param.SkewThreeRim.five_columns : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      v * (1 + u) < u →
+        ![PentMix.Table.Param.O, PentMix.Table.Param.SkewThreeRim.top u v,
+              PentMix.Table.Normalize.xy 1 (PentMix.Table.Param.SkewThreeRim.level u v)] ∈
+            PentMix.Table.Param.SkewThreeRim.column u v ∧
+          ![PentMix.Table.Param.B 1, PentMix.Table.Normalize.xy 0 (PentMix.Table.Param.SkewThreeRim.level u v),
+                PentMix.Table.Param.SkewThreeRim.top u v] ∈
+              PentMix.Table.Param.SkewThreeRim.column u v ∧
+            ![PentMix.Table.Param.C 1 u, PentMix.Table.Normalize.xy (PentMix.Table.Param.SkewOut.fx u v) 0,
+                  PentMix.Table.Normalize.xy 0 (1 + PentMix.Table.Param.SkewOut.gy u v - u)] ∈
+                PentMix.Table.Param.SkewThreeRim.column u v ∧
+              ![PentMix.Table.Param.D 1 v, PentMix.Table.Normalize.xy (PentMix.Table.Param.SkewOut.fx u v - v) 0,
+                    PentMix.Table.Normalize.xy 1 (PentMix.Table.Param.SkewOut.gy u v)] ∈
+                  PentMix.Table.Param.SkewThreeRim.column u v ∧
+                ![PentMix.Table.Param.E₀ 1, PentMix.Table.Normalize.xy (PentMix.Table.Param.SkewOut.fx u v) 0,
+                    PentMix.Table.Normalize.xy 1 (PentMix.Table.Param.SkewOut.gy u v)] ∈
+                  PentMix.Table.Param.SkewThreeRim.column u v
+'PentMix.Table.Param.SkewThreeRim.height_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewThreeRim.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewThreeRim.top_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewThreeRim.five_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PentMix.Table.Param.SkewRimCut.member : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      v * (1 + u) < u →
+        ∀ (p : Fin 5),
+          PentMix.Table.Param.SkewRimCut.site u v ∘ PentMix.Table.Param.SkewRimCut.col p ∈
+            PentMix.Table.Param.SkewThreeRim.column u v
+@PentMix.Table.Param.SkewRimCut.reordered : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      v * (1 + u) < u →
+        ∀ (p : Fin 5) (σ : Equiv.Perm (Fin 3)),
+          (PentMix.Table.Param.SkewRimCut.site u v ∘ PentMix.Table.Param.SkewRimCut.col p) ∘ ⇑σ ∈
+            PentMix.Table.Param.SkewThreeRim.column u v
+@PentMix.Table.Param.SkewRimCut.pivot_value : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      have g := PentMix.centroid (PentMix.Table.Param.Skew.beveled 1 u v);
+      PentMix.Table.det g
+          (PentMix.Table.Local.pivot g PentMix.Table.Param.O (PentMix.Table.Param.B 1) (PentMix.Table.Param.C 1 u))
+          (PentMix.Table.Local.pivot g PentMix.Table.Param.O (PentMix.Table.Param.B 1) (PentMix.Table.Param.E₀ 1)) =
+        -(PentMix.Table.Param.SkewOut.gy u v + (1 - u) * PentMix.Table.Param.SkewOut.fx u v)
+@PentMix.Table.Param.SkewRimCut.forced : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      v * (1 + u) < u →
+        ¬PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 3 → ∃ A, PentMix.Table.Param.SkewRimCut.Cut u v A
+@PentMix.Table.Param.SkewRimCut.sufficient : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      v * (1 + u) < u →
+        (∀ (A : Fin 12 → Fin 12 → ℝ), ¬PentMix.Table.Param.SkewRimCut.Cut u v A) →
+          PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 3
+@PentMix.Table.Param.SkewRimCut.same_cuts : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      ¬PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 3 →
+        PentMix.Table.Param.SkewRimCut.CornerWitness u v ∨ PentMix.Table.Param.SkewRimCut.CornerWitness v u
+@PentMix.Table.Param.SkewRimCut.of_no_corner_cut : ∀ {u v : ℝ},
+  PentMix.Table.Param.SkewRimCut.NoCornerCut →
+    u ∈ Set.Ioo 0 1 → v ∈ Set.Ioo 0 1 → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 3
+PentMix.Table.Param.SkewRimCut.parallel_three : PentMix.Table.Param.SkewRimCut.NoCornerCut →
+  ∀ {P : Set PentMix.E} {a b c d e : PentMix.E},
+    PentMix.IsPentagon P →
+      PentMix.Table.Cycle P a b c d e →
+        PentMix.Table.Param.Skew.Pairs a b c d e →
+          OMA.S_finance_convex_body_complete_mixability.CompletelyMixable 3
+            (OMA.S_finance_convex_body_complete_mixability.uniformOn P)
+'PentMix.Table.Param.SkewRimCut.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewRimCut.reordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewRimCut.pivot_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewRimCut.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewRimCut.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewRimCut.same_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewRimCut.of_no_corner_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewRimCut.parallel_three' depends on axioms: [propext, Classical.choice, Quot.sound]
