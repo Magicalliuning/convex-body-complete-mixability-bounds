@@ -4,6 +4,8 @@ Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical expl
 
 Let K be a compact convex subset of the Euclidean plane with nonempty interior and exactly five extreme points. List them in counterclockwise order as a, b, c, d, e. Write g for the integral of the identity with respect to normalized area on K.
 
+**Two explicit parameter families for arbitrary pentagons.** [The diagonal sign cover](SignCover.md) replaces an implicit shape domain by two families of independent half-line parameters. For three copies each family has three fixed balanced columns. A separate four-positive-parameter chart uses an opposite supporting vertex.
+
 **Every n ≥ 3 for all convex pentagons with two pairs of parallel sides.** [One polynomial certificate for the entire remaining three-copy corner](AllCorners.md) closes the two-parameter family and its invertible affine images. See [the joint-law theorem](CornerAll.lean) and [the exact predicate and remaining cases](CornerConclusion.lean).
 
 [Finite side and segment tests](SideTests.md) reduce the search to the values of two scalar functions at each internal knot. The common linear motion criterion proves complete mixability on the original input. The test with ten free side weights applies when excluding a counterexample chosen by global minimization.

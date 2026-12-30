@@ -4394,3 +4394,259 @@ PentMix.Table.Param.Corner.leftover : PentMix.AllPentagons ↔
 'PentMix.Table.Param.Corner.affine_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Param.Corner.original' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Param.Corner.leftover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+289b0d1c07b6a8132719e6f85c564b9f51be88eb8d3a80ee634c9758425e07ce  DiagonalSigns.lean
+7e7a20afc4d34923866c7ce64dd3a0a7412ff3e382faf7fd9e640ab540ce79a5  SignCover.lean
+cd4702164338f5517bcb4bf3dc401ac8d80ad09de39e720794fa72db249a021c  IsolatedChart.lean
+6809a238b038a14f33ccca9c3d4c32440aa01ae2178c45724b228820bdc7f575  TripleChart.lean
+cf872c11304155f5a5d3652761020669c939fa6978439873d2d47fa3105dc450  IndependentSigns.lean
+43f6e3f1c7a56e83d2cd80c3aeab7a2923085cd31c8bd5a0f24b9cb25860e0e5  IndependentSignsAudit.lean
+200bf9605f5dfb121d7cd9b75dc181aa5bb6aeb263ae51ee2b390568f9a6f734  ApexFrame.lean
+225ed06fbb795f20890f32f3a06177ad207b4613c841606b989799a024fef19f  ApexPositive.lean
+422716a298316c4070d1a8009329f8f799ead2c995472430b2c8536491327c19  ApexPositiveAudit.lean
+68f236bb123a7fd423f012cf348a2ca0b9f08d36416d9942c617315c5bd7db4c  SignWords.lean
+af26a4b6e0fb5ff203a62f42e7fbbe8388bc1eec6d055bf9842c1d7157085cbd  SignTables.lean
+22b1c1b055469a44ddaf5d3411ccbe1d69ce51c89f8f4b7216d8af443d51f636  SignTablesAudit.lean
+@PentMix.Table.Signs.rotate : ∀ {P : Set PentMix.E},
+  PentMix.IsPentagon P →
+    ∃ o a b c d,
+      PentMix.Table.Cycle P o a b c d ∧ (PentMix.Table.Signs.isolated o a b c d ∨ PentMix.Table.Signs.triple o a b c d)
+@PentMix.Table.Signs.Strict.ordered : ∀ {u v p q : ℝ},
+  PentMix.Table.Signs.Strict u v p q → PentMix.Table.Local.positive (PentMix.Table.Skip.model u v p q)
+PentMix.Table.Signs.difference : ∀ (u v p q : ℝ),
+  PentMix.Table.Signs.left u v p q - PentMix.Table.Signs.right u v p q =
+    (p - q) * (1 + p + q - PentMix.Table.Signs.z u v p q)
+@PentMix.Table.Signs.Strict.comp : ∀ {u v p q : ℝ},
+  PentMix.Table.Signs.Strict u v p q → q ≤ p → PentMix.Table.Signs.right u v p q ≤ PentMix.Table.Signs.left u v p q
+@PentMix.Table.Signs.Domain.pattern : ∀ {u v p q : ℝ},
+  PentMix.Table.Signs.Domain u v p q → PentMix.Table.Signs.Pattern u v p q
+@PentMix.Table.Signs.factors : ∀ {P : Set PentMix.E} {o a b c d : PentMix.E} {u v p q T : ℝ},
+  PentMix.Table.Cycle P o a b c d →
+    PentMix.Table.Signs.Units o a b c d T u v p q →
+      T * PentMix.Table.Signs.z u v p q = PentMix.Table.det o a d ∧
+        T * (1 + p - u) = PentMix.Table.det a b c ∧
+          T * (1 + q - v) = PentMix.Table.det b c d ∧
+            T * (q + u - PentMix.Table.Signs.z u v p q) = PentMix.Table.det a c d ∧
+              T * (p + v - PentMix.Table.Signs.z u v p q) = PentMix.Table.det a b d
+@PentMix.Table.Signs.units_strict : ∀ {P : Set PentMix.E} {o a b c d : PentMix.E} {u v p q T : ℝ},
+  PentMix.Table.Cycle P o a b c d → PentMix.Table.Signs.Units o a b c d T u v p q → PentMix.Table.Signs.Strict u v p q
+@PentMix.Table.Signs.tests : ∀ {P : Set PentMix.E} {o a b c d : PentMix.E} {u v p q T : ℝ},
+  PentMix.Table.Cycle P o a b c d →
+    PentMix.Table.Signs.Units o a b c d T u v p q →
+      (PentMix.Table.Diagonal.safe o a b c d ↔ 0 < PentMix.Table.Signs.left u v p q) ∧
+        (PentMix.Table.Diagonal.safe c d o a b ↔ 0 < PentMix.Table.Signs.right u v p q) ∧
+          (PentMix.Table.Diagonal.safe d o a b c ↔ 0 < PentMix.Table.Signs.middle u v p q)
+@PentMix.Table.Signs.normalize : ∀ {P : Set PentMix.E},
+  PentMix.IsPentagon P →
+    ∃ u v p q,
+      PentMix.Table.Signs.Domain u v p q ∧
+        ∃ o r s,
+          PentMix.Table.det 0 r s ≠ 0 ∧ PentMix.Table.Normalize.frame o r s '' PentMix.Table.Skip.core u v p q = P
+PentMix.Table.Signs.covers_iff : ∀ (n : ℕ),
+  (∀ (P : Set PentMix.E), PentMix.IsPentagon P → PentMix.Published P n) ↔ PentMix.Table.Signs.Covers n
+PentMix.Table.Signs.all_iff : PentMix.AllPentagons ↔
+  PentMix.Table.Signs.Covers 3 ∧ PentMix.Table.Signs.Covers 4 ∧ PentMix.Table.Signs.Covers 5
+@PentMix.Table.Signs.first_sign : ∀ {p q u v : ℝ},
+  PentMix.Table.Signs.Strict u v p q → q ≤ p → PentMix.Table.Signs.left u v p q ≤ 0 → u < 1 ∧ v < 1 ∧ p * u < q
+PentMix.Table.Signs.first_formula : ∀ (k t p w : ℝ),
+  0 < t →
+    t * PentMix.Table.Signs.left (p * k / t) (w + p * t) p (p * k) =
+      p * k * ((t - p) * w - (t - p * PentMix.Table.Signs.spanD k t))
+@PentMix.Table.Signs.isolated_to_range : ∀ {p q u v : ℝ},
+  PentMix.Table.Signs.Strict u v p q →
+    q ≤ p →
+      PentMix.Table.Signs.left u v p q ≤ 0 →
+        ∃ k t w, PentMix.Table.Signs.RangeI k t p w ∧ u = p * k / t ∧ v = w + p * t ∧ q = p * k
+@PentMix.Table.Signs.range_to_isolated : ∀ {p k t w : ℝ},
+  PentMix.Table.Signs.RangeI k t p w →
+    PentMix.Table.Signs.Domain (p * k / t) (w + p * t) p (p * k) ∧
+      PentMix.Table.Signs.left (p * k / t) (w + p * t) p (p * k) ≤ 0
+@PentMix.Table.Signs.caps_iff : ∀ {p q t b : ℝ},
+  0 < p →
+    0 < q →
+      0 < t →
+        0 < b →
+          (b < PentMix.Table.Signs.cap p q t ↔
+            0 < PentMix.Table.Signs.right (1 + p - t * b) (1 + q - b) p q ∧
+              0 < PentMix.Table.Signs.middle (1 + p - t * b) (1 + q - b) p q)
+@PentMix.Table.Signs.triple_to_range : ∀ {p q u v : ℝ},
+  PentMix.Table.Signs.Strict u v p q →
+    q ≤ p →
+      0 < PentMix.Table.Signs.right u v p q →
+        0 < PentMix.Table.Signs.middle u v p q →
+          ∃ t b, PentMix.Table.Signs.RangeT p q t b ∧ u = 1 + p - t * b ∧ v = 1 + q - b
+@PentMix.Table.Signs.range_to_triple : ∀ {p q t b : ℝ},
+  PentMix.Table.Signs.RangeT p q t b →
+    PentMix.Table.Signs.Domain (1 + p - t * b) (1 + q - b) p q ∧
+      0 < PentMix.Table.Signs.right (1 + p - t * b) (1 + q - b) p q ∧
+        0 < PentMix.Table.Signs.middle (1 + p - t * b) (1 + q - b) p q
+PentMix.Table.Signs.two_families : ∀ (n : ℕ),
+  PentMix.Table.Signs.Covers n ↔ PentMix.Table.Signs.FirstFamily n ∧ PentMix.Table.Signs.SecondFamily n
+PentMix.Table.Signs.short_cases : PentMix.AllPentagons ↔
+  (PentMix.Table.Signs.FirstFamily 3 ∧ PentMix.Table.Signs.SecondFamily 3) ∧
+    (PentMix.Table.Signs.FirstFamily 4 ∧ PentMix.Table.Signs.SecondFamily 4) ∧
+      PentMix.Table.Signs.FirstFamily 5 ∧ PentMix.Table.Signs.SecondFamily 5
+@PentMix.Table.Signs.isolated_inputs : ∀ {k t x y : ℝ},
+  0 < k →
+    k ≤ 1 →
+      0 < t →
+        0 < x →
+          0 ≤ y →
+            have p := PentMix.Table.Signs.between (t / PentMix.Table.Signs.spanD k t) x;
+            PentMix.Table.Signs.RangeI k t p (PentMix.Table.Signs.between (PentMix.Table.Signs.top k t p) y)
+@PentMix.Table.Signs.triple_inputs : ∀ {p q x y : ℝ},
+  0 < q →
+    q ≤ p →
+      0 < x →
+        0 < y →
+          have t := p / (x + PentMix.Table.Signs.bottom p q);
+          PentMix.Table.Signs.RangeT p q t (PentMix.Table.Signs.between (PentMix.Table.Signs.cap p q t) y)
+PentMix.Table.Signs.first_iff : ∀ (n : ℕ), PentMix.Table.Signs.FirstFamily n ↔ PentMix.Table.Signs.IndependentI n
+PentMix.Table.Signs.second_iff : ∀ (n : ℕ), PentMix.Table.Signs.SecondFamily n ↔ PentMix.Table.Signs.IndependentT n
+PentMix.Table.Signs.independent : ∀ (n : ℕ),
+  (∀ (P : Set PentMix.E), PentMix.IsPentagon P → PentMix.Published P n) ↔
+    PentMix.Table.Signs.IndependentI n ∧ PentMix.Table.Signs.IndependentT n
+PentMix.Table.Signs.all_independent : PentMix.AllPentagons ↔
+  (PentMix.Table.Signs.IndependentI 3 ∧ PentMix.Table.Signs.IndependentT 3) ∧
+    (PentMix.Table.Signs.IndependentI 4 ∧ PentMix.Table.Signs.IndependentT 4) ∧
+      PentMix.Table.Signs.IndependentI 5 ∧ PentMix.Table.Signs.IndependentT 5
+'PentMix.Table.Signs.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.Strict.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.Strict.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.Domain.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.units_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.covers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.first_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.first_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.isolated_to_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.range_to_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.caps_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.triple_to_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.range_to_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.two_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.short_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.isolated_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.triple_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.first_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.second_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.all_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PentMix.Table.Apex.either_side : ∀ {P : Set PentMix.E} {o a b c d : PentMix.E},
+  PentMix.Table.Cycle P o a b c d →
+    PentMix.Table.det a b c < PentMix.Table.det o b c ∨ PentMix.Table.det b c d < PentMix.Table.det o b c
+@PentMix.Table.Apex.alternate : ∀ {P : Set PentMix.E} {o a b c d : PentMix.E},
+  (∀ (o a b c d : PentMix.E), PentMix.Table.Cycle P o a b c d → ¬PentMix.Table.Apex.peak o a b c d) →
+    PentMix.Table.Cycle P o a b c d →
+      (PentMix.Table.det o b c ≤ PentMix.Table.det a b c ↔ ¬PentMix.Table.det c o a ≤ PentMix.Table.det d o a)
+@PentMix.Table.Apex.apex : ∀ {P : Set PentMix.E},
+  PentMix.IsPentagon P → ∃ o a b c d, PentMix.Table.Cycle P o a b c d ∧ PentMix.Table.Apex.peak o a b c d
+@PentMix.Table.Apex.convex : ∀ {r s p q : ℝ},
+  r ∈ Set.Ioo 0 1 →
+    s ∈ Set.Ioo 0 1 → 0 < p → 0 < q → PentMix.Table.Local.positive (PentMix.Table.Skip.model (r + p) (s + q) p q)
+@PentMix.Table.Apex.normalize : ∀ {P : Set PentMix.E},
+  PentMix.IsPentagon P →
+    ∃ r ∈ Set.Ioo 0 1,
+      ∃ s ∈ Set.Ioo 0 1,
+        ∃ p > 0,
+          ∃ q > 0,
+            ∃ x u v,
+              PentMix.Table.det 0 u v ≠ 0 ∧ PentMix.Table.Normalize.frame x u v '' PentMix.Table.Apex.body r s p q = P
+@PentMix.Table.Apex.through_closure : ∀ {n : ℕ} [NeZero n] {X : Type} [inst : TopologicalSpace X] {A : Set X} {z : X}
+  {f : X → PentMix.Table.Vary.Corners},
+  ContinuousAt f z →
+    z ∈ closure A →
+      PentMix.Table.Vary.ordered (f z) →
+        (∀ x ∈ A, PentMix.Table.Vary.ordered (f x) ∧ PentMix.Published (PentMix.Table.Vary.polygon (f x)) n) →
+          PentMix.Published (PentMix.Table.Vary.polygon (f z)) n
+@PentMix.Table.Apex.chart_valid : ∀ {x y q z : ℝ},
+  0 < x → 0 < y → 0 < q → 0 ≤ z → PentMix.IsPentagon (PentMix.Table.Apex.chart x y q z)
+@PentMix.Table.Apex.normalize_ordered : ∀ {P : Set PentMix.E},
+  PentMix.IsPentagon P →
+    ∃ x > 0,
+      ∃ y > 0,
+        ∃ q > 0,
+          ∃ z ≥ 0,
+            ∃ o u v,
+              PentMix.Table.det 0 u v ≠ 0 ∧ PentMix.Table.Normalize.frame o u v '' PentMix.Table.Apex.chart x y q z = P
+@PentMix.Table.Apex.cone_iff : ∀ {n : ℕ} [NeZero n],
+  (∀ (P : Set PentMix.E), PentMix.IsPentagon P → PentMix.Published P n) ↔ PentMix.Table.Apex.OnCone n
+PentMix.Table.Apex.all_iff_cone : PentMix.AllPentagons ↔
+  PentMix.Table.Apex.OnCone 3 ∧ PentMix.Table.Apex.OnCone 4 ∧ PentMix.Table.Apex.OnCone 5
+'PentMix.Table.Apex.either_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Apex.alternate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Apex.apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Apex.convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Apex.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Apex.through_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Apex.chart_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Apex.normalize_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Apex.cone_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Apex.all_iff_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PentMix.Table.Signs.Strict.sum : ∀ {u v p q : ℝ},
+  PentMix.Table.Signs.Strict u v p q →
+    3 • PentMix.centroid (PentMix.Table.Skip.core u v p q) = PentMix.Table.Signs.target u v p q
+@PentMix.Table.Signs.strictly_transverse : ∀ {u v p q : ℝ},
+  PentMix.Table.Signs.Domain u v p q →
+    PentMix.Table.Signs.left u v p q ≤ 0 →
+      p ≠ q → 0 < PentMix.Table.Signs.parallel u v p q ∧ (p - q) * (1 + p - u) < PentMix.Table.Signs.parallel u v p q
+@PentMix.Table.Signs.fractions : ∀ {u v p q : ℝ},
+  PentMix.Table.Signs.Domain u v p q →
+    PentMix.Table.Signs.left u v p q ≤ 0 →
+      PentMix.Table.Signs.firstFrac u v p q ∈ Set.Icc 0 1 ∧ PentMix.Table.Signs.lastFrac u v p q ∈ Set.Icc 0 1
+@PentMix.Table.Signs.third_word_sum : ∀ {u v p q : ℝ},
+  PentMix.Table.Signs.Domain u v p q →
+    PentMix.Table.Signs.left u v p q ≤ 0 →
+      PentMix.Table.Normalize.xy 0 0 + PentMix.Table.Signs.rightPoint u v p q + PentMix.Table.Signs.leftPoint u v p q =
+        3 • PentMix.centroid (PentMix.Table.Skip.core u v p q)
+@PentMix.Table.Signs.Strict.signs : ∀ {u v p q : ℝ},
+  PentMix.Table.Signs.Strict u v p q →
+    (PentMix.Table.Diagonal.safe (PentMix.Table.Normalize.xy 0 0) (PentMix.Table.Normalize.xy u (-p))
+          (PentMix.Table.Normalize.xy 1 0) (PentMix.Table.Normalize.xy 0 1) (PentMix.Table.Normalize.xy (-q) v) ↔
+        0 < PentMix.Table.Signs.left u v p q) ∧
+      (PentMix.Table.Diagonal.safe (PentMix.Table.Normalize.xy 0 1) (PentMix.Table.Normalize.xy (-q) v)
+            (PentMix.Table.Normalize.xy 0 0) (PentMix.Table.Normalize.xy u (-p)) (PentMix.Table.Normalize.xy 1 0) ↔
+          0 < PentMix.Table.Signs.right u v p q) ∧
+        (PentMix.Table.Diagonal.safe (PentMix.Table.Normalize.xy (-q) v) (PentMix.Table.Normalize.xy 0 0)
+            (PentMix.Table.Normalize.xy u (-p)) (PentMix.Table.Normalize.xy 1 0) (PentMix.Table.Normalize.xy 0 1) ↔
+          0 < PentMix.Table.Signs.middle u v p q)
+@PentMix.Table.Signs.word_ok : ∀ {u v p q : ℝ},
+  PentMix.Table.Signs.Strict u v p q →
+    ∀ {o a b c d : PentMix.E},
+      PentMix.Table.Cycle (PentMix.Table.Skip.core u v p q) o a b c d →
+        PentMix.Table.Diagonal.safe o a b c d →
+          PentMix.Table.Signs.word u v p q o b ∈
+            PentMix.Dual.slice 3 (PentMix.Table.Skip.core u v p q)
+              (3 • PentMix.centroid (PentMix.Table.Skip.core u v p q))
+@PentMix.Table.Signs.cover_X : ∀ {u v p q : ℝ},
+  PentMix.Table.Signs.Domain u v p q →
+    PentMix.Table.Signs.left u v p q ≤ 0 →
+      PentMix.Table.Diagonal.Cover (PentMix.Table.Skip.core u v p q) (PentMix.Table.Skip.model u v p q)
+        (PentMix.Table.Signs.X u v p q) PentMix.Table.Signs.locX
+@PentMix.Table.Signs.cover_Y : ∀ {u v p q : ℝ},
+  PentMix.Table.Signs.Domain u v p q →
+    0 < PentMix.Table.Signs.right u v p q →
+      0 < PentMix.Table.Signs.middle u v p q →
+        PentMix.Table.Diagonal.Cover (PentMix.Table.Skip.core u v p q) (PentMix.Table.Skip.model u v p q)
+          (PentMix.Table.Signs.Y u v p q) PentMix.Table.Signs.locY
+@PentMix.Table.Signs.three : ∀ {u v p q : ℝ},
+  PentMix.Table.Signs.Domain u v p q →
+    PentMix.Table.Signs.Check u v p q → PentMix.Published (PentMix.Table.Skip.core u v p q) 3
+PentMix.Table.Signs.solve_three : (∀ (u v p q : ℝ),
+    PentMix.Table.Signs.Domain u v p q → PentMix.Table.Signs.Check u v p q) →
+  ∀ (P : Set PentMix.E), PentMix.IsPentagon P → PentMix.Published P 3
+'PentMix.Table.Signs.Strict.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.strictly_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.fractions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.third_word_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.Strict.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.word_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.cover_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.cover_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Signs.solve_three' depends on axioms: [propext, Classical.choice, Quot.sound]

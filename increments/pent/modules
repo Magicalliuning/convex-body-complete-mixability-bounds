@@ -457,3 +457,15 @@ CornerAllAmounts
 CornerAll
 CornerConclusion
 CornerConclusionAudit
+DiagonalSigns
+SignCover
+IsolatedChart
+TripleChart
+IndependentSigns
+IndependentSignsAudit
+ApexFrame
+ApexPositive
+ApexPositiveAudit
+SignWords
+SignTables
+SignTablesAudit
