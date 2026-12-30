@@ -377,3 +377,9 @@ PentOct
 PentOctAudit
 SkewFiveAlmost
 SkewFiveAlmostAudit
+GlobalFloor
+GlobalBound
+GlobalMinimum
+GlobalMinimumAudit
+AreaFlux
+AreaFluxAudit

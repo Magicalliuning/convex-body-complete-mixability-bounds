@@ -4,6 +4,8 @@ Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical expl
 
 Let K be a compact convex subset of the Euclidean plane with nonempty interior and exactly five extreme points. List them in counterclockwise order as a, b, c, d, e. Write g for the integral of the identity with respect to normalized area on K.
 
+[An attained minimum over centered shapes](Extremum.md) converts a counterexample into a single globally valid Lipschitz test with linear growth, minimized over all centered vertex lists and their limits. Every neighborhood of a negative minimizing list contains a genuine failing pentagon at the same short count. An exact formula describes the change of its signed integral under vertex motion.
+
 [Two disjoint open regions](TwoRegions.md) now isolate all possible failures for two parallel pairs. The three-copy case is confined to one corner after ordering the parameters. Five copies are left on a narrow strip. All counts hold outside these two regions.
 
 **Every n ≥ 8 for every convex pentagon.** [The two possible three-entry sums](AllEight.md) give a larger reflection overlap in the remaining rounding case. The theorem also covers any probability law with the same centroid and support in P that dominates (8/n) times normalized area. At n = 9 this allows a 1/9 component of arbitrary same-centroid mass.
