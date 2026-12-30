@@ -3406,3 +3406,165 @@ PentMix.Table.Vary.solve_of_finite : (∀ (n : ℕ),
 'PentMix.Table.Vary.Obstruction.no_rejection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Vary.adverse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Vary.solve_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+a6e1b704a95671f3e257f8fa720c27d09aad01e9afa14d95c7931527d159d3c4  DiagonalPrice.lean
+81754174d8bb1681652ec521185759814a83e0f51230d9b7daa9f980067b3dc6  TwoDiagonals.lean
+0ac837e381022cff4df062eac4135e03508db2638454a0ae7679c08e9dc0bbf8  ThreeColumns.lean
+b7dc41d7b46029a79d6cb373d8d3f4e4ae677810eff0b84d3c8d0e3bb0ccb65c  DiagonalArrays.lean
+49779b6216fa9207e23da3931578bb2ac0cc4a051c11d4940ec351a7533d5069  DiagonalCriterion.lean
+6420b920ece6f3ff7589ed344051bd2ea9553a7dd6052c9f6dd32bdc3eb3cba9  DiagonalCriterionAudit.lean
+@PentMix.Table.Diagonal.distance : ∀ {P : Set PentMix.E} {a b c d e : PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Cycle P a b c d e →
+      ∀ (x y : PentMix.E),
+        PentMix.Table.twice a b c d e * PentMix.Table.det x y (PentMix.Table.Diagonal.third P a c) =
+          PentMix.Table.det a b c * PentMix.Table.det x y b +
+              (PentMix.Table.det a c d + PentMix.Table.det a d e) * PentMix.Table.det x y d +
+            PentMix.Table.det a d e * (PentMix.Table.det x y e - PentMix.Table.det x y c)
+@PentMix.Table.Diagonal.first : ∀ {P : Set PentMix.E} {a b c d e : PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Cycle P a b c d e → 0 < PentMix.Table.det a b (PentMix.Table.Diagonal.third P a c)
+@PentMix.Table.Diagonal.second : ∀ {P : Set PentMix.E} {a b c d e : PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Cycle P a b c d e → 0 < PentMix.Table.det b c (PentMix.Table.Diagonal.third P a c)
+@PentMix.Table.Diagonal.next_side : ∀ {P : Set PentMix.E} {a b c d e : PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Cycle P a b c d e → 0 < PentMix.Table.det c d (PentMix.Table.Diagonal.third P a c)
+@PentMix.Table.Diagonal.last : ∀ {P : Set PentMix.E} {a b c d e : PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Cycle P a b c d e → 0 < PentMix.Table.det e a (PentMix.Table.Diagonal.third P a c)
+@PentMix.Table.Diagonal.opposite : ∀ {P : Set PentMix.E} {a b c d e : PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Cycle P a b c d e →
+      PentMix.Table.twice a b c d e * PentMix.Table.det d e (PentMix.Table.Diagonal.third P a c) =
+        PentMix.Table.det a b c * PentMix.Table.det b d e - PentMix.Table.det a d e * PentMix.Table.det c d e
+@PentMix.Table.Diagonal.good_iff : ∀ {P : Set PentMix.E} {a b c d e : PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Cycle P a b c d e → (PentMix.Table.Diagonal.good a b c d e ↔ PentMix.Table.Diagonal.third P a c ∈ P)
+@PentMix.Table.Diagonal.inside : ∀ {P : Set PentMix.E} {a b c d e : PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Cycle P a b c d e →
+      PentMix.Table.Diagonal.safe a b c d e → PentMix.Table.Diagonal.third P a c ∈ interior P
+@PentMix.Table.Diagonal.upper : ∀ {P : Set PentMix.E} {a b c d e : PentMix.E},
+  PentMix.Table.Cycle P a b c d e →
+    PentMix.Table.det a d e < PentMix.Table.det b d e ∨ PentMix.Table.det c d e < PentMix.Table.det b d e
+@PentMix.Table.Diagonal.three_choices : ∀ {P : Set PentMix.E} {a b c d e : PentMix.E},
+  PentMix.Table.Cycle P a b c d e →
+    PentMix.Table.Diagonal.safe a b c d e ∨
+      PentMix.Table.Diagonal.safe c d e a b ∨ PentMix.Table.Diagonal.safe d e a b c
+PentMix.Table.Diagonal.neighbors : ∀ (A B C D E : Prop),
+  A ∨ C ∨ D → B ∨ D ∨ E → C ∨ E ∨ A → D ∨ A ∨ B → E ∨ B ∨ C → A ∧ B ∨ B ∧ C ∨ C ∧ D ∨ D ∧ E ∨ E ∧ A
+@PentMix.Table.Diagonal.choose_pair : ∀ {P : Set PentMix.E},
+  PentMix.IsPentagon P →
+    ∃ a b c d e,
+      PentMix.Table.Cycle P a b c d e ∧ PentMix.Table.Diagonal.safe a b c d e ∧ PentMix.Table.Diagonal.safe b c d e a
+@PentMix.Table.Diagonal.two_diagonals : ∀ {P : Set PentMix.E},
+  PentMix.IsPentagon P →
+    ∃ a b c d e,
+      PentMix.Table.Cycle P a b c d e ∧
+        ∃ x ∈ interior P, ∃ y ∈ interior P, a + c + x = 3 • PentMix.centroid P ∧ b + d + y = 3 • PentMix.centroid P
+@PentMix.Table.Diagonal.forced : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      ∀ [NeZero n],
+        ¬PentMix.Published P n →
+          ∀ {j k : Fin 5},
+            PentMix.Table.Rim.legal P p j k →
+              ∀ {X : Fin 3 → Fin n → PentMix.E} {l : Fin 5 → PentMix.Table.Diagonal.Index n},
+                PentMix.Table.Diagonal.Cover P p X l → ∃ G, PentMix.Table.Diagonal.Bad X l j k G
+@PentMix.Table.Diagonal.Cover.published : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      ∀ [NeZero n] {X : Fin 3 → Fin n → PentMix.E} {l : Fin 5 → PentMix.Table.Diagonal.Index n},
+        PentMix.Table.Diagonal.Cover P p X l → PentMix.Table.Diagonal.Pass p X l → PentMix.Published P n
+PentMix.Table.Diagonal.sizes : Fintype.card (PentMix.Table.Diagonal.Index 3) = 9 ∧
+  Fintype.card (PentMix.Table.Diagonal.Index 4) = 12 ∧ Fintype.card (PentMix.Table.Diagonal.Index 5) = 15
+@PentMix.Table.Diagonal.select : ∀ {P : Set PentMix.E},
+  PentMix.IsPentagon P → ∃ p, PentMix.Table.Rim.ordered P p ∧ PentMix.Table.Diagonal.selected p
+@PentMix.Table.Diagonal.aim_ok : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E} {m : ℕ},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      ∀ (i j : Fin 5),
+        PentMix.Table.Diagonal.third P (p i) (p j) ∈ P →
+          1 ≤ m →
+            PentMix.Table.Diagonal.aim p i j m ∈ P ∧
+              p i + (p j + m • PentMix.Table.Diagonal.aim p i j m) = (m + 2) • PentMix.centroid P
+@PentMix.Table.Diagonal.has_codes : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E} {m : ℕ} {ι κ : Type},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      PentMix.Table.Diagonal.selected p →
+        1 ≤ m →
+          ∀ (r : PentMix.Table.Diagonal.Scheme P m ι) (s : PentMix.Table.Diagonal.Scheme P (m + 1) κ),
+            ∃ c, PentMix.Table.Diagonal.usable p m r.ok s.ok c
+@PentMix.Table.Diagonal.fill_cover : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E} {m : ℕ} {ι κ : Type},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      PentMix.Table.Diagonal.selected p →
+        1 ≤ m →
+          ∀ (r : PentMix.Table.Diagonal.Scheme P m ι) (s : PentMix.Table.Diagonal.Scheme P (m + 1) κ) (c : ι × ι × κ),
+            PentMix.Table.Diagonal.usable p m r.ok s.ok c →
+              PentMix.Table.Diagonal.Cover P p (PentMix.Table.Diagonal.fill p r.rows s.rows c)
+                (PentMix.Table.Diagonal.locations m)
+PentMix.Table.Diagonal.lengths : Fintype.card (Unit × Unit × PentMix.Table.Rim.Code3) = 10 ∧
+  Fintype.card (PentMix.Table.Rim.Code3 × PentMix.Table.Rim.Code3 × PentMix.Table.Rim.Code4) = 20000 ∧
+    Fintype.card (PentMix.Table.Rim.Code4 × PentMix.Table.Rim.Code4 × PentMix.Table.Rim.Code5) = 160000000
+@PentMix.Table.Diagonal.nonempty : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      PentMix.Table.Diagonal.selected p →
+        (∃ c, PentMix.Table.Diagonal.usable p 1 PentMix.Table.Diagonal.oneCode (PentMix.Table.Rim.usable2 p) c) ∧
+          (∃ c, PentMix.Table.Diagonal.usable p 2 (PentMix.Table.Rim.usable2 p) (PentMix.Table.Rim.usable3 p) c) ∧
+            ∃ c, PentMix.Table.Diagonal.usable p 3 (PentMix.Table.Rim.usable3 p) (PentMix.Table.Rim.usable4 p) c
+@PentMix.Table.Diagonal.three : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      PentMix.Table.Diagonal.selected p → PentMix.Table.Diagonal.Three p → PentMix.Published P 3
+@PentMix.Table.Diagonal.four : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      PentMix.Table.Diagonal.selected p → PentMix.Table.Diagonal.Four p → PentMix.Published P 4
+@PentMix.Table.Diagonal.five : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      PentMix.Table.Diagonal.selected p → PentMix.Table.Diagonal.Five p → PentMix.Published P 5
+@PentMix.Table.Diagonal.same_shape : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      PentMix.Table.Diagonal.selected p →
+        ((∃ n, 3 ≤ n ∧ ¬PentMix.Published P n) ↔
+          ¬PentMix.Table.Diagonal.Three p ∧ ¬PentMix.Published P 3 ∨
+            ¬PentMix.Table.Diagonal.Four p ∧ ¬PentMix.Published P 4 ∨
+              ¬PentMix.Table.Diagonal.Five p ∧ ¬PentMix.Published P 5)
+PentMix.Table.Diagonal.solve : (∀ (p : Fin 5 → PentMix.E),
+    PentMix.Table.CCW (p 0) (p 1) (p 2) (p 3) (p 4) →
+      PentMix.Table.Diagonal.selected p →
+        PentMix.Table.Diagonal.Three p ∧ PentMix.Table.Diagonal.Four p ∧ PentMix.Table.Diagonal.Five p) →
+  PentMix.AllPentagons
+'PentMix.Table.Diagonal.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.next_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.good_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.three_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.choose_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.two_diagonals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.Cover.published' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.aim_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.has_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.fill_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.same_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Diagonal.solve' depends on axioms: [propext, Classical.choice, Quot.sound]

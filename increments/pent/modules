@@ -405,3 +405,9 @@ TriSubdivision
 SimplexValues
 StrictTables
 StrictTablesAudit
+DiagonalPrice
+TwoDiagonals
+ThreeColumns
+DiagonalArrays
+DiagonalCriterion
+DiagonalCriterionAudit
