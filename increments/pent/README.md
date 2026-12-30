@@ -4,6 +4,8 @@ Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical expl
 
 Let K be a compact convex subset of the Euclidean plane with nonempty interior and exactly five extreme points. List them in counterclockwise order as a, b, c, d, e. Write g for the integral of the identity with respect to normalized area on K.
 
+[Quadratic-size verification of grid witnesses](Buckets.md) removes the enumeration of triples, quadruples and quintuples. Round each tile representative to the nearest lattice point, then use bounded integer tables on pair sums and sums of pairs. The criterion retains the one-level, eventual and positive-density equivalences, with no uniform cutoff on the search level.
+
 [One pair inequality for all three short counts](TwoSites.md) gives an exact failure test with two continuous functions. Each inequality uses at most two free planar points. Separately, an auxiliary coupling with X+Y=Z+g raises any positive copy count by one. Two finite systems on triples now suffice for every count, with no separate search over four- or five-entry columns.
 
 [Five copies on the closed square 1/5 ≤ u,v ≤ 1/4](SmallSquare.md) covers unequal cuts below the prior 7/27 threshold with a 21-block, 43-triangle certificate.

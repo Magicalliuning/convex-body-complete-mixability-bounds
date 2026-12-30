@@ -2438,3 +2438,102 @@ PentMix.Replace.three_variables : (∀ (p : Fin 5 → PentMix.E),
 'PentMix.Replace.Signed.law' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Replace.two_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Replace.three_variables' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+45f6daaf5e0bf3cebbdb27c1b91557a9bddffbf791acb2a45a6d5197ae055f2c  BucketBound.lean
+1996bdf1c8e7868095a62f86d8818799bf81b82bfac945c129f27f037a3a9b1e  BucketRound.lean
+269e07bf1a02610741d39bd4ec2901dab98c2126d7cb95bd951157e0818ea93b  BucketPairs.lean
+b95782eb885f6dee2be4fcfc27a9cbadc9d074dd5466ca3748e790963ed94f60  BucketSizes.lean
+826b148d5b62ba49b648427dfcc72b3478bf0409df54b15ae652691b631b277a  BucketExact.lean
+085592a57d66fb804ce5b399716dfd06a82a0a47ec5e183a611604795f0e9b77  BucketExactAudit.lean
+@PentMix.Table.Mesh.small_mesh : ∀ {z : PentMix.Table.Skip.Par} {m : ℕ},
+  z ∈ PentMix.Table.Skip.strict → ∀ (i : PentMix.Table.Mesh.Label m), (PentMix.Table.Mesh.mesh z m i).radius (3 / 2 ^ m)
+@PentMix.Table.Mesh.small_necessary : ∀ {z : PentMix.Table.Skip.Par} {n : ℕ} [NeZero n],
+  z ∈ PentMix.Table.Skip.strict →
+    PentMix.Mix (PentMix.Table.Skip.body z) n →
+      ∀ (m : ℕ) (h : PentMix.Table.Mesh.Label m → ℝ),
+        PentMix.Table.Mesh.Accept (PentMix.Table.Mesh.rep z m) (3 / 2 ^ m) n (n • PentMix.Table.Skip.mean z) h →
+          0 ≤ PentMix.Table.Mesh.total z h
+PentMix.Table.Mesh.coordinate_error : ∀ (m : ℕ) (x : ℝ), |↑(PentMix.Table.Mesh.nearest m x) / 2 ^ m - x| ≤ 1 / 2 / 2 ^ m
+PentMix.Table.Mesh.point_error : ∀ (m : ℕ) (x : PentMix.E),
+  dist ((PentMix.Table.Mesh.decode m) (PentMix.Table.Mesh.encode m x)) x ≤ 1 / 2 ^ m
+@PentMix.Table.Mesh.sum_error : ∀ {n : ℕ} (m : ℕ) (x : Fin n → PentMix.E),
+  dist ((PentMix.Table.Mesh.decode m) (∑ i, PentMix.Table.Mesh.encode m (x i))) (∑ i, x i) ≤ ↑n / 2 ^ m
+@PentMix.Table.Mesh.SmallWitness.round : ∀ {z : PentMix.Table.Skip.Par} {m n B : ℕ},
+  PentMix.Table.Mesh.SmallWitness z n m B → PentMix.Table.Mesh.rounded z n m B
+@PentMix.Table.Mesh.rounded.refutes : ∀ {z : PentMix.Table.Skip.Par} {m n B : ℕ} [NeZero n],
+  z ∈ PentMix.Table.Skip.strict →
+    PentMix.Table.Mesh.rounded z n m B →
+      PentMix.IsPentagon (PentMix.Table.Skip.body z) ∧ ¬PentMix.Published (PentMix.Table.Skip.body z) n
+@PentMix.Table.Mesh.minimize : ∀ {ι : Type} [Finite ι] (A : ι → PentMix.Table.Mesh.Bin) (w : ι → ℤ),
+  ∃ p, PentMix.Table.Mesh.Under A w p ∧ PentMix.Table.Mesh.Tight A w p
+@PentMix.Table.Mesh.Tight.bound : ∀ {ι : Type} {A : ι → PentMix.Table.Mesh.Bin} {w : ι → ℤ} {B : ℤ}
+  {p : ↑(PentMix.Table.Mesh.sums A) → ℤ},
+  PentMix.Table.Mesh.Tight A w p → (∀ (i : ι), |w i| ≤ B) → ∀ (u : ↑(PentMix.Table.Mesh.sums A)), |p u| ≤ 2 * B
+@PentMix.Table.Mesh.Tables.full : ∀ {ι : Type} {n : ℕ} {A : ι → PentMix.Table.Mesh.Bin} {w : ι → ℤ} {B : ℤ}
+  {near : PentMix.Table.Mesh.Bin → Prop}, PentMix.Table.Mesh.Tables A w B n near → PentMix.Table.Mesh.Full A w n near
+@PentMix.Table.Mesh.Full.tables : ∀ {ι : Type} {n : ℕ} {A : ι → PentMix.Table.Mesh.Bin} {w : ι → ℤ} {B : ℤ}
+  {near : PentMix.Table.Mesh.Bin → Prop} [Finite ι],
+  3 ≤ n → n ≤ 5 → (∀ (i : ι), |w i| ≤ B) → PentMix.Table.Mesh.Full A w n near → PentMix.Table.Mesh.Tables A w B n near
+@PentMix.Table.Mesh.bin_boxed : ∀ {z : PentMix.Table.Skip.Par},
+  z ∈ PentMix.Table.Skip.strict → ∀ (m : ℕ), PentMix.Table.Mesh.Boxed (PentMix.Table.Mesh.bin z m) (2 ^ m)
+@PentMix.Table.Mesh.table_sizes : ∀ {z : PentMix.Table.Skip.Par},
+  z ∈ PentMix.Table.Skip.strict →
+    ∀ (m : ℕ),
+      Fintype.card (PentMix.Table.Mesh.Label m) = 3 * 4 ^ m ∧
+        (PentMix.Table.Mesh.sums (PentMix.Table.Mesh.bin z m)).ncard ≤ (4 * 2 ^ m + 1) ^ 2 ∧
+          (PentMix.Table.Mesh.sums (PentMix.Table.Mesh.level (PentMix.Table.Mesh.bin z m))).ncard ≤ (8 * 2 ^ m + 1) ^ 2
+@PentMix.Table.Mesh.short_iff : ∀ {n m B : ℕ} {z : PentMix.Table.Skip.Par},
+  3 ≤ n → n ≤ 5 → (PentMix.Table.Mesh.ShortCost z n m B ↔ PentMix.Table.Mesh.rounded z n m B)
+@PentMix.Table.Mesh.SmallWitness.compress : ∀ {n m B : ℕ} {z : PentMix.Table.Skip.Par},
+  PentMix.Table.Mesh.SmallWitness z n m B → 3 ≤ n → n ≤ 5 → PentMix.Table.Mesh.ShortCost z n m B
+@PentMix.Table.Mesh.ShortCost.refutes : ∀ {n m B : ℕ} {z : PentMix.Table.Skip.Par},
+  z ∈ PentMix.Table.Skip.strict →
+    PentMix.Table.Mesh.ShortCost z n m B →
+      3 ≤ n → n ≤ 5 → PentMix.IsPentagon (PentMix.Table.Skip.body z) ∧ ¬PentMix.Published (PentMix.Table.Skip.body z) n
+@PentMix.Table.Mesh.ShortCost.retained : ∀ {n m B : ℕ} {z : PentMix.Table.Skip.Par},
+  z ∈ PentMix.Table.Skip.strict → PentMix.Table.Mesh.ShortCost z n m B → 3 ≤ n → n ≤ 5 → ¬PentMix.Table.Rim.passes n z
+@PentMix.Table.Mesh.fixed_failure : ∀ {n : ℕ} {z : PentMix.Table.Skip.Par},
+  z ∈ PentMix.Table.Skip.strict →
+    3 ≤ n →
+      n ≤ 5 →
+        (¬PentMix.Published (PentMix.Table.Skip.body z) n ↔
+          ∃ B M, ∀ (m : ℕ), M ≤ m → PentMix.Table.Mesh.ShortCost z n m B)
+PentMix.Table.Mesh.short_level : ¬PentMix.AllPentagons ↔ ∃ n m, 3 ≤ n ∧ n ≤ 5 ∧ PentMix.Table.Mesh.shortAt n m
+PentMix.Table.Mesh.short_eventually : ¬PentMix.AllPentagons ↔
+  ∃ n K, 3 ≤ n ∧ n ≤ 5 ∧ ∀ (m : ℕ), K ≤ m → PentMix.Table.Mesh.shortAt n m
+PentMix.Table.Mesh.short_density : ¬PentMix.AllPentagons ↔
+  ∃ n K,
+    3 ≤ n ∧
+      n ≤ 5 ∧ 0 < K ∧ ∀ (N : ℕ), K ≤ N → (N / K) ^ 4 ≤ PentMix.Table.Skip.count N (PentMix.Table.Mesh.shortHits n N)
+@PentMix.Table.Mesh.original_refutation : ∀ {n m B : ℕ} {z : PentMix.Table.Skip.Par},
+  z ∈ PentMix.Table.Skip.strict →
+    PentMix.Table.Mesh.ShortCost z n m B →
+      3 ≤ n →
+        n ≤ 5 →
+          OMA.S_finance_convex_body_complete_mixability.IsConvexBody (PentMix.Table.Skip.body z) ∧
+            (Set.extremePoints ℝ (PentMix.Table.Skip.body z)).ncard = 5 ∧
+              ¬OMA.S_finance_convex_body_complete_mixability.CompletelyMixable n
+                  (OMA.S_finance_convex_body_complete_mixability.uniformOn (PentMix.Table.Skip.body z))
+'PentMix.Table.Mesh.small_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.small_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.coordinate_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.point_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.sum_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.SmallWitness.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.rounded.refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.minimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.Tight.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.Tables.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.Full.tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.bin_boxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.table_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.short_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.SmallWitness.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.ShortCost.refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.ShortCost.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.fixed_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.short_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.short_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.short_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Mesh.original_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]

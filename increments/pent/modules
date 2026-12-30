@@ -348,3 +348,9 @@ TwoSiteAudit
 TripleRows
 TriplePick
 TriplePickAudit
+BucketBound
+BucketRound
+BucketPairs
+BucketSizes
+BucketExact
+BucketExactAudit
