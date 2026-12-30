@@ -2537,3 +2537,13 @@ PentMix.Table.Mesh.short_density : ¬PentMix.AllPentagons ↔
 'PentMix.Table.Mesh.short_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Mesh.short_density' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Mesh.original_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+38fa2826b9b0670d0f86bc672fcacea9ad632b095536f9113f22ba72f1ecfca8  NineMixture.lean
+@one_in_thirty_six : ∀ {P : Set E},
+  IsPentagon P →
+    ∀ {ν : Measure E} [IsProbabilityMeasure ν],
+      (∀ᵐ (x : E) ∂ν, x ∈ P) →
+        ∫ (x : E), x ∂ν = centroid P →
+          CompletelyMixable 9 (ENNReal.ofReal (35 / 36) • uniformOn P + ENNReal.ofReal (1 / 36) • ν)
+'PentMix.Table.Nine.one_in_thirty_six' depends on axioms: [propext, Classical.choice, Quot.sound]

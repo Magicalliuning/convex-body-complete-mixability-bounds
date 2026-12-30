@@ -4,6 +4,8 @@ Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical expl
 
 Let K be a compact convex subset of the Euclidean plane with nonempty interior and exactly five extreme points. List them in counterclockwise order as a, b, c, d, e. Write g for the integral of the identity with respect to normalized area on K.
 
+[A nine-copy mixture with a 1/36 arbitrary component](Mixture.md) records an explicit application of the earlier measure bound. The second law may have atoms and must have the same mean and be supported on the pentagon.
+
 [Quadratic-size verification of grid witnesses](Buckets.md) removes the enumeration of triples, quadruples and quintuples. Round each tile representative to the nearest lattice point, then use bounded integer tables on pair sums and sums of pairs. The criterion retains the one-level, eventual and positive-density equivalences, with no uniform cutoff on the search level.
 
 [One pair inequality for all three short counts](TwoSites.md) gives an exact failure test with two continuous functions. Each inequality uses at most two free planar points. Separately, an auxiliary coupling with X+Y=Z+g raises any positive copy count by one. Two finite systems on triples now suffice for every count, with no separate search over four- or five-entry columns.
