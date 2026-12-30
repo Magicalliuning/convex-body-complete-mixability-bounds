@@ -4,6 +4,8 @@ Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical expl
 
 Let K be a compact convex subset of the Euclidean plane with nonempty interior and exactly five extreme points. List them in counterclockwise order as a, b, c, d, e. Write g for the integral of the identity with respect to normalized area on K.
 
+**Nine copies and a quantitative margin.** [The first-moment argument](Nine.md) allows any probability law on P with the area centroid as mean and with at least 35/(4n) of normalized area, for n ≥ 9. This includes every convex pentagon with its uniform law.
+
 **Every count from eight on with two parallel pairs.** [Three five-copy regions](Eight.md) cover the entire remaining three-copy corner. Thus on each such pentagon at least one of 3 or 5 holds. The overlap with the earlier three-copy region gives all n ≥ 3.
 
 **A fixed twelve-point test for three copies.** [Five explicit boundary columns](Rim.md) reduce the outstanding two-parallel-pair corner to linear feasibility with no auxiliary point search. The test is sufficient. A feasible array alone gives no counterexample.

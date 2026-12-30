@@ -1787,3 +1787,186 @@ PentMix.Table.Param.SkewEither.from_eight : ∀ (P : Set (EuclideanSpace ℝ (Fi
               OMA.S_finance_convex_body_complete_mixability.CompletelyMixable n
                 (OMA.S_finance_convex_body_complete_mixability.uniformOn P)
 'PentMix.Table.Param.SkewEither.from_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+bbc56b69d41ef6dd21cb8cbc8434bdfd36699c4ebfa633d18fbdfed59cb9a51d  PentNineBudget.lean
+d130f792c6467912fa8ea6d2b9c8004ba8430dd002d7221dd579ccd321d59e27  NineRound.lean
+4adadfccca9d6ec072d417d360dc48401dc4a6f22ca0eb4129d314a189deb720  NineSlice.lean
+2a133deb210ac5629a528c805a341e1cb0be9512bf95451a3963ba3404edb30e  NineTail.lean
+46cb4da921e071e3cd0c4b2c5690bcf0dafab96106e6653b281fab6574034711  NineMoment.lean
+21f7f32cc724879eedf67ec455d4ca964bcada2e08ffad007489022ad5eefe6f  NineGeometry.lean
+72f0f911c10658aca713e4520622669e33f878b581ec9f456a7f23aaa5687192  NineDual.lean
+d679ccd7bd5eb43430e2595aca79d9a497ab9cbd0805351d0a59692b4361d512  NineDeficit.lean
+67be5dd487a0bb84746916022282abbe1cc332b81f83b4e50a2270d1f8c277a7  NineCharge.lean
+92ed5b44fee764b5fc41137ca1b8cc0f38dcbc88f32f946c9bda9c3a58aa9c61  PentNine.lean
+04cacb13d2c524a67ddd8af4db14987dd721e2c77ac3c7c3a4c573d5b47c94f6  PentNineAudit.lean
+@PentMix.Table.Nine.Miss.independent : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q : ℝ},
+  PentMix.Table.Nine.Miss P a b p q → PentMix.Table.det 0 (a - b) (b - PentMix.centroid P) ≠ 0
+@PentMix.Table.Nine.Miss.base_width : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q x z t : ℝ},
+  PentMix.Table.Nine.Miss P a b p q →
+    0 ≤ t → x ∈ PentMix.Table.Nine.sec P a b (-t) → z ∈ PentMix.Table.Nine.sec P a b (-t) → z - x ≤ 13 / 15 - 2 / 15 * t
+@PentMix.Table.Nine.Miss.tail_width : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q t x z : ℝ},
+  PentMix.Table.Nine.Miss P a b p q →
+    177 / 200 ≤ t →
+      x ∈ PentMix.Table.Nine.sec P a b (-t) →
+        z ∈ PentMix.Table.Nine.sec P a b (-t) → x ≤ z → z - x ≤ 31 / 25 - 22 / 25 * t
+@PentMix.Table.Nine.Miss.positive_side : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q : ℝ},
+  PentMix.Table.Nine.Miss P a b p q → 4 / 9 ≤ PentMix.Table.Chord.moment (PentMix.Table.Nine.Miss.profile P a b)
+@PentMix.Table.Nine.Miss.negative_side : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q : ℝ},
+  PentMix.Table.Nine.Miss P a b p q →
+    (PentMix.Table.Chord.moment fun t => PentMix.Table.Nine.Miss.profile P a b (-t)) < 4 / 9
+@PentMix.Table.Nine.Miss.impossible : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q : ℝ},
+  PentMix.Table.Nine.Miss P a b p q → False
+@PentMix.Table.Nine.strict_round : ∀ {u v w : ℝ} {n r : ℕ} {d : ℝ},
+  r + 2 ≤ n →
+    d < 1 →
+      0 ≤ u →
+        0 ≤ v →
+          0 ≤ w →
+            u + v + w = ↑n - ↑r - d →
+              (∃ i j k, i + j + k + r + 2 = n ∧ ↑i ≤ u ∧ ↑j ≤ v ∧ ↑k ≤ w) ∨
+                ∃ i j k, i + j + k + r = n ∧ 0 < i ∧ 0 < j ∧ 0 < k ∧ u ≤ ↑i ∧ v ≤ ↑j ∧ w ≤ ↑k
+@PentMix.Table.Nine.choose_pivot : ∀ {u v w : ℝ} {n i j k : ℕ},
+  0 ≤ u →
+    u ≤ v →
+      v ≤ w →
+        u + v + w = 1 →
+          i + j + k + 2 = n →
+            (↑n - 2 - 87 / 100) * u ≤ ↑i →
+              (↑n - 2 - 87 / 100) * v ≤ ↑j →
+                (↑n - 2 - 87 / 100) * w ≤ ↑k →
+                  PentMix.Table.Nine.Excess n u v w i j k ∨
+                    PentMix.Table.Nine.Excess n v w u j k i ∨ PentMix.Table.Nine.Excess n w u v k i j
+@PentMix.Table.Nine.no_round_down : ∀ {P : Set PentMix.E} {A : Finset PentMix.E} {u v w : ℝ} {a b c : PentMix.E}
+  {n i j k : ℕ},
+  PentMix.Table.Nine.Scarce P n A →
+    a ∈ A →
+      b ∈ A →
+        c ∈ A →
+          PentMix.Pair.Aligned P a b c u v w →
+            i + j + k + 4 = n →
+              ↑i ≤ (↑n - 2 - 87 / 100) * u → ↑j ≤ (↑n - 2 - 87 / 100) * v → ↑k ≤ (↑n - 2 - 87 / 100) * w → False
+@PentMix.Table.Nine.excluded : ∀ {P : Set PentMix.E} {A : Finset PentMix.E} {a b c : PentMix.E} {n i j k : ℕ},
+  PentMix.Table.Nine.Scarce P n A →
+    a ∈ A →
+      b ∈ A →
+        c ∈ A →
+          ∀ {r : ℕ} {x y t : ℝ},
+            2 ≤ r →
+              r ≤ 4 →
+                i + j + k + r = n →
+                  t ∈ Set.Icc (1 / 2) 2 →
+                    9 * ↑r ≤ 2 * (35 / 4) * (2 - t) ^ 2 →
+                      i • a + j • b + k • c +
+                            (↑r / 2) • PentMix.Table.Slide.ray P t (PentMix.Table.Nine.point P a b x y) =
+                          n • PentMix.centroid P →
+                        x ∉ PentMix.Table.Nine.sec P a b y
+@PentMix.Table.Nine.refute : ∀ {P : Set PentMix.E} {A : Finset PentMix.E} {a b c : PentMix.E} {u v w : ℝ} {n i j k : ℕ},
+  PentMix.Table.Nine.Scarce P n A →
+    a ∈ A →
+      b ∈ A →
+        c ∈ A →
+          u + v + w = 1 →
+            (∀ (l : Fin 2), u * a.ofLp l + v * b.ofLp l + w * c.ofLp l = (PentMix.centroid P).ofLp l) →
+              0 < i → 0 < j → PentMix.Table.Nine.Excess n u v w i j k → False
+@PentMix.Table.Nine.area_alternative : ∀ {P : Set PentMix.E} {A : Finset PentMix.E} {n : ℕ},
+  9 ≤ n → PentMix.Table.Nine.Scarce P n A → False
+@PentMix.Table.Nine.reserve_exists : ∀ {P : Set PentMix.E} {A : Finset PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P →
+    9 ≤ n →
+      PentMix.Pair.Contacts P A →
+        ∃ a ∈ A,
+          ∃ b ∈ A,
+            ∃ c ∈ A,
+              ∃ i j k r,
+                2 ≤ r ∧
+                  r ≤ 4 ∧
+                    i + j + k + r = n ∧
+                      ∃ s,
+                        i • a + j • b + k • c + (↑r / 2) • s = n • PentMix.centroid P ∧
+                          ↑r * MeasureTheory.volume.real P ≤ 35 / 4 * MeasureTheory.volume.real (PentMix.Pair.lens P s)
+@PentMix.Table.Nine.joint_of_pass : ∀ {P : Set PentMix.E} {ν : MeasureTheory.Measure PentMix.E} {s : PentMix.E} {n : ℕ}
+  [NeZero n] [MeasureTheory.IsProbabilityMeasure ν],
+  PentMix.IsPentagon P →
+    PentMix.Table.Nine.Pass ν n P s →
+      (∀ (f : C(PentMix.E, ℝ)), MeasureTheory.Integrable (⇑f) ν) →
+        ∃ μ,
+          MeasureTheory.IsProbabilityMeasure μ ∧
+            (∀ (i : Fin n), MeasureTheory.Measure.map (fun x => x i) μ = ν) ∧
+              ∀ᵐ (x : Fin n → PentMix.E) ∂μ, ∑ i, x i = s
+@PentMix.Table.Nine.deficit : ∀ {P : Set PentMix.E} {n : ℕ} [NeZero n] {ν : MeasureTheory.Measure PentMix.E}
+  [MeasureTheory.IsProbabilityMeasure ν],
+  PentMix.IsPentagon P →
+    (∀ᵐ (x : PentMix.E) ∂ν, x ∈ P) →
+      ∫ (x : PentMix.E), x ∂ν = PentMix.centroid P →
+        ENNReal.ofReal (35 / (4 * ↑n)) • PentMix.uniformOn P ≤ ν →
+          ¬PentMix.Table.Nine.Pass ν n P (n • PentMix.centroid P) → ∃ A f M, PentMix.Table.Nine.Deficit P n A f M
+@PentMix.Table.Nine.cost_bound : ∀ {P : Set PentMix.E} {f : PentMix.E → ℝ} {A : Finset PentMix.E} {M : ℝ}
+  {n i j k r : ℕ} {a b c s : PentMix.E},
+  PentMix.Table.Nine.Deficit P n A f M →
+    a ∈ A →
+      b ∈ A →
+        c ∈ A →
+          2 ≤ r →
+            i + j + k + r = n →
+              i • a + j • b + k • c + (↑r / 2) • s = n • PentMix.centroid P →
+                35 / 4 * MeasureTheory.volume.real (PentMix.Pair.lens P s) < ↑r * MeasureTheory.volume.real P
+@PentMix.Table.Nine.robust_joint : ∀ {P : Set PentMix.E} {ν : MeasureTheory.Measure PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P →
+    9 ≤ n →
+      ∀ [MeasureTheory.IsProbabilityMeasure ν],
+        (∀ᵐ (x : PentMix.E) ∂ν, x ∈ P) →
+          ∫ (x : PentMix.E), x ∂ν = PentMix.centroid P →
+            ENNReal.ofReal (35 / (4 * ↑n)) • PentMix.uniformOn P ≤ ν →
+              ∃ μ,
+                MeasureTheory.IsProbabilityMeasure μ ∧
+                  (∀ (i : Fin n), MeasureTheory.Measure.map (fun x => x i) μ = ν) ∧
+                    ∀ᵐ (x : Fin n → PentMix.E) ∂μ, ∑ i, x i = n • PentMix.centroid P
+@PentMix.Table.Nine.robust : ∀ {P : Set PentMix.E} {ν : MeasureTheory.Measure PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P →
+    9 ≤ n →
+      ∀ [MeasureTheory.IsProbabilityMeasure ν],
+        (∀ᵐ (x : PentMix.E) ∂ν, x ∈ P) →
+          ∫ (x : PentMix.E), x ∂ν = PentMix.centroid P →
+            ENNReal.ofReal (35 / (4 * ↑n)) • PentMix.uniformOn P ≤ ν →
+              OMA.S_finance_convex_body_complete_mixability.CompletelyMixable n ν
+@PentMix.Table.Nine.uniform_joint : ∀ {P : Set PentMix.E} {n : ℕ}, PentMix.IsPentagon P → 9 ≤ n → PentMix.Mix P n
+@PentMix.Table.Nine.nine : ∀ {P : Set PentMix.E}, PentMix.IsPentagon P → PentMix.Published P 9
+PentMix.Table.Nine.from_nine : ∀ (K : Set (EuclideanSpace ℝ (Fin 2))) (n : ℕ),
+  OMA.S_finance_convex_body_complete_mixability.IsConvexBody K →
+    (Set.extremePoints ℝ K).ncard = 5 →
+      9 ≤ n →
+        OMA.S_finance_convex_body_complete_mixability.CompletelyMixable n
+          (OMA.S_finance_convex_body_complete_mixability.uniformOn K)
+PentMix.Table.Nine.joint_nine : ∀ (K : Set PentMix.E) (n : ℕ),
+  PentMix.IsPentagon K →
+    9 ≤ n →
+      ∃ μ,
+        MeasureTheory.IsProbabilityMeasure μ ∧
+          (∀ (i : Fin n),
+              MeasureTheory.Measure.map (fun x => x i) μ =
+                (MeasureTheory.volume K)⁻¹ • MeasureTheory.volume.restrict K) ∧
+            ∀ᵐ (x : Fin n → PentMix.E) ∂μ,
+              ∑ i, x i = n • ∫ (y : PentMix.E), y ∂(MeasureTheory.volume K)⁻¹ • MeasureTheory.volume.restrict K
+'PentMix.Table.Nine.Miss.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.Miss.base_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.Miss.tail_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.Miss.positive_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.Miss.negative_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.Miss.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.strict_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.choose_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.no_round_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.refute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.area_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.reserve_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.joint_of_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.robust_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.uniform_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.from_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Nine.joint_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
