@@ -1297,3 +1297,55 @@ PentMix.Table.Param.SkewThreeWide.remaining_counts_wide {P : Set E} {a b c d e :
 'PentMix.Table.Param.SkewThreeWide.parallel_three_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Param.SkewThreeWide.remaining_counts_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2927f3915877244870d92310d8db9293e673e7b75e5479448a5747fd42c7b5d8  PentReserve.lean
+998431a7ec120e68ac2a076a2b5f2a1d28d6ddf53a26802f72e4c78632bbf80f  PentTwelve.lean
+66faa27ee71419d0d494ad60a78259d82d8690f8095e550f1931469401378951  PentTwelveAudit.lean
+@PentMix.Table.Reserve.copies : ∀ {P : Set PentMix.E} {a : PentMix.E} (f : PentMix.E → ℝ),
+  a ∈ P → ∀ (i : ℕ), PentMix.Table.Reserve.Packet P f i (i • a) (↑i * f a)
+@PentMix.Table.Reserve.append_packet : ∀ {P : Set PentMix.E} {f : PentMix.E → ℝ} {i j : ℕ} {x y : PentMix.E} {p q : ℝ},
+  PentMix.Table.Reserve.Packet P f i x p →
+    PentMix.Table.Reserve.Packet P f j y q → PentMix.Table.Reserve.Packet P f (i + j) (x + y) (p + q)
+@PentMix.Table.Reserve.pair_cost : ∀ {P : Set PentMix.E} {f : PentMix.E → ℝ} {A : Finset PentMix.E} {M : ℝ}
+  {n i j k r : ℕ} {a b c s : PentMix.E},
+  PentMix.Pair.Gap P n A f M →
+    a ∈ A →
+      b ∈ A →
+        c ∈ A →
+          i + j + k + r + r = n →
+            i • a + j • b + k • c + r • s = n • PentMix.centroid P →
+              ∀ x ∈ PentMix.Pair.lens P s, M ≤ ↑r * (f x + f (s - x))
+@PentMix.Table.Reserve.repeat_bound : ∀ {P : Set PentMix.E} {f : PentMix.E → ℝ} {A : Finset PentMix.E} {M : ℝ}
+  {n i j k r : ℕ} {a b c s : PentMix.E},
+  PentMix.Pair.Gap P n A f M →
+    a ∈ A →
+      b ∈ A →
+        c ∈ A →
+          0 < r →
+            i + j + k + r + r = n →
+              i • a + j • b + k • c + r • s = n • PentMix.centroid P →
+                ↑n * MeasureTheory.volume.real (PentMix.Pair.lens P s) < 2 * ↑r * MeasureTheory.volume.real P
+@PentMix.Table.Reserve.combo : ∀ {P : Set PentMix.E} {a b c : PentMix.E},
+  Convex ℝ P → a ∈ P → b ∈ P → c ∈ P → ∀ {u v w : ℝ}, 0 ≤ u → 0 ≤ v → 0 ≤ w → u + v + w = 1 → u • a + v • b + w • c ∈ P
+@PentMix.Table.Reserve.round : ∀ {n : ℕ} {u v w : ℝ} {r : ℕ} {d : ℝ},
+  r + 2 ≤ n →
+    d < 1 →
+      0 ≤ u →
+        0 ≤ v →
+          0 ≤ w →
+            u + v + w = ↑n - ↑r - d →
+              (∃ i j k, i + j + k + r + 2 = n ∧ ↑i ≤ u ∧ ↑j ≤ v ∧ ↑k ≤ w) ∨
+                ∃ i j k, i + j + k + r = n ∧ u ≤ ↑i ∧ v ≤ ↑j ∧ w ≤ ↑k
+@PentMix.Table.Reserve.at_least_twelve : ∀ {P : Set PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P → 12 ≤ n → PentMix.Published P n
+PentMix.Table.Reserve.twelve : ∀ (K : Set (EuclideanSpace ℝ (Fin 2))) (n : ℕ),
+  IsConvexBody K → (Set.extremePoints ℝ K).ncard = 5 → 12 ≤ n → CompletelyMixable n (uniformOn K)
+'PentMix.Table.Reserve.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Reserve.append_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Reserve.pair_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Reserve.repeat_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Reserve.combo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Reserve.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Reserve.at_least_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Reserve.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
