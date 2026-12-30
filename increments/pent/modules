@@ -393,3 +393,15 @@ CenterMotion
 CenterPrice
 StationaryEdges
 StationaryEdgesAudit
+Erase
+QuadFan
+QuadSupport
+QuadMeasure
+QuadPriorThree
+QuadPriorAll
+QuadBridge
+QuadBridgeAudit
+TriSubdivision
+SimplexValues
+StrictTables
+StrictTablesAudit

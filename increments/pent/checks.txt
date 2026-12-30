@@ -3268,3 +3268,141 @@ PentMix.Table.Vary.critical_iff : ¬PentMix.AllPentagons ↔ ∃ n, 3 ≤ n ∧ 
 'PentMix.Table.Vary.Worst.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Vary.Critical.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Vary.critical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+387b46870a9775120a948906e4e900c2471f0f26934f26e272f4a081c07833bc  Erase.lean
+10faf805ad368e4d4a86469c2ea27cc32b4ad3e6a96ac952342fcd75e85bc017  QuadFan.lean
+a733a6993542db05035bef67b4de1528e6aefe4911c577217207c766379d6a1d  QuadSupport.lean
+06c8c2191171410d58abe0dd482151d809504cf3aaea6529c7bd932e86be139b  QuadMeasure.lean
+60340de47d0eb4c97a4e37e9e8c8db699eba49c9a1f2095c6f66f3727a6ffa9b  QuadPriorThree.lean
+c67dbff5b7c23acbab8a5aac05f848ff845230493af3a9063f79335863712338  QuadPriorAll.lean
+f660418fb694eddeac166755d09095b58f48d1cf172167c92128d066cd7eff37  QuadBridge.lean
+9eaeed6b57744f07ad820e07fc5460c3757d0eeaa7025dba119fa1cdeb50c51e  QuadBridgeAudit.lean
+0001c7d4dc283838019390706ba8a133500bd4ba15957488f83a63f7aafdf89b  TriSubdivision.lean
+91642522ef1115b67fa5db53278899559b6134fa75ff7413222986dd3e0d730a  SimplexValues.lean
+385d84ef71646d3ae8aa7e2deac36597043416b2687d60ad7603f0dbb53b801e  StrictTables.lean
+12b0c349bea5ac0cbcca3f1d4359c1c661d8ceef0f4116b9ade9bf8cd0807a68  StrictTablesAudit.lean
+Wang.Quad.convex_quadrilateral_all : ∀ (A B C D : OMA.S_finance_convex_body_complete_mixability.V 2),
+  LinearIndependent ℝ ![C - A, D - B] →
+    (openSegment ℝ A C ∩ openSegment ℝ B D).Nonempty →
+      ∀ {n : ℕ},
+        3 ≤ n →
+          OMA.S_finance_convex_body_complete_mixability.CompletelyMixable n
+            (OMA.S_finance_convex_body_complete_mixability.uniformOn ((convexHull ℝ) {A, B, C, D}))
+'Wang.Quad.convex_quadrilateral_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PentMix.Table.Vary.erase_flat : ∀ {p : PentMix.Table.Vary.Corners},
+  PentMix.Table.det (p 0) (p 1) (p 2) = 0 →
+    ∀ (F : C(PentMix.E, ℝ)), PentMix.Table.Vary.score F (PentMix.Table.Vary.erase p) = PentMix.Table.Vary.score F p
+@PentMix.Table.Vary.LimitFailure.first : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ} {F : C(PentMix.E, ℝ)},
+  PentMix.Table.Vary.LimitFailure n F p → PentMix.Table.Vary.QuadTest n → 0 < PentMix.Table.det (p 0) (p 1) (p 2)
+@PentMix.Table.Vary.fifth_minor : ∀ {a b c d e : PentMix.E},
+  0 < PentMix.Table.det a b c →
+    0 < PentMix.Table.det b c d →
+      0 < PentMix.Table.det c d e →
+        0 < PentMix.Table.det d e a →
+          0 < PentMix.Table.det e a b →
+            0 ≤ PentMix.Table.det a c e →
+              0 ≤ PentMix.Table.det b c e → 0 ≤ PentMix.Table.det a b d → 0 < PentMix.Table.det a b d
+@PentMix.Table.Vary.LimitFailure.strict : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ} {F : C(PentMix.E, ℝ)},
+  PentMix.Table.Vary.LimitFailure n F p → PentMix.Table.Vary.QuadTest n → PentMix.Table.Vary.ordered p
+@PentMix.Table.Vary.Four.body : ∀ {a b c d : PentMix.E},
+  PentMix.Table.Vary.Four a b c d →
+    OMA.S_finance_convex_body_complete_mixability.IsConvexBody (PentMix.Table.Vary.region a b c d)
+@PentMix.Table.Vary.Four.integral : ∀ {a b c d : PentMix.E},
+  PentMix.Table.Vary.Four a b c d →
+    ∀ (F : C(PentMix.E, ℝ)),
+      ∫ (x : PentMix.E) in PentMix.Table.Vary.region a b c d, F x =
+        PentMix.Table.Vary.piece F a b c + PentMix.Table.Vary.piece F a c d
+@PentMix.Table.Vary.Four.independent : ∀ {a b c d : PentMix.E},
+  PentMix.Table.Vary.Four a b c d → LinearIndependent ℝ ![c - a, d - b]
+@PentMix.Table.Vary.Four.crossing : ∀ {a b c d : PentMix.E},
+  PentMix.Table.Vary.Four a b c d → (openSegment ℝ a c ∩ openSegment ℝ b d).Nonempty
+@PentMix.Table.Vary.exact_nonneg : ∀ {K : Set PentMix.E} {n : ℕ} {F : C(PentMix.E, ℝ)},
+  OMA.S_finance_convex_body_complete_mixability.IsConvexBody K →
+    0 < n →
+      Wang.Exact n K → PentMix.Table.Vary.Global n F → 0 ≤ ∫ (x : PentMix.E), F (x - Wang.center K) ∂PentMix.uniformOn K
+@PentMix.Table.Vary.delete_center : ∀ {p : PentMix.Table.Vary.Corners},
+  PentMix.Table.Vary.ordered p →
+    PentMix.Table.Vary.center (PentMix.Table.Vary.erase p) = Wang.center (PentMix.Table.Vary.deleted p)
+@PentMix.Table.Vary.quad_test : ∀ {n : ℕ}, 3 ≤ n → PentMix.Table.Vary.QuadTest n
+@PentMix.Table.Vary.Critical.obstruction : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ} {F : C(PentMix.E, ℝ)},
+  PentMix.Table.Vary.Critical n F p → 3 ≤ n → PentMix.Table.Vary.Obstruction n F p
+@PentMix.Table.Vary.Obstruction.returns : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ} {F : C(PentMix.E, ℝ)} [NeZero n],
+  PentMix.Table.Vary.Obstruction n F p →
+    OMA.S_finance_convex_body_complete_mixability.IsConvexBody (PentMix.Table.Vary.polygon p) ∧
+      (Set.extremePoints ℝ (PentMix.Table.Vary.polygon p)).ncard = 5 ∧
+        ¬OMA.S_finance_convex_body_complete_mixability.CompletelyMixable n
+            (OMA.S_finance_convex_body_complete_mixability.uniformOn (PentMix.Table.Vary.polygon p))
+PentMix.Table.Vary.strict_iff : ¬PentMix.AllPentagons ↔ ∃ n, 3 ≤ n ∧ n ≤ 5 ∧ ∃ F p, PentMix.Table.Vary.Obstruction n F p
+'PentMix.Table.Vary.erase_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.LimitFailure.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.fifth_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.LimitFailure.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Four.body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Four.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Four.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Four.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.exact_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.delete_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.quad_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Critical.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Obstruction.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PentMix.Table.Vary.transverse : ∀ {b c : PentMix.E}, b ≠ c → ∃ x, PentMix.Table.det x b c ≠ 0
+@PentMix.Table.Vary.by_transverse : ∀ {b c : PentMix.E} {T : Set PentMix.E},
+  b ≠ c → IsClosed T → (∀ (a : PentMix.E), PentMix.Table.det a b c ≠ 0 → a ∈ T) → ∀ (a : PentMix.E), a ∈ T
+PentMix.Table.Vary.cycle_all : ∀ (F : C(PentMix.E, ℝ)) (a b c : PentMix.E),
+  PentMix.Table.tri F b c a = PentMix.Table.tri F a b c ∧ PentMix.Table.tri F c a b = PentMix.Table.tri F a b c
+PentMix.Table.Vary.reverse_all : ∀ (F : C(PentMix.E, ℝ)) (a b c : PentMix.E),
+  PentMix.Table.tri F a c b = PentMix.Table.tri F a b c
+PentMix.Table.Vary.divide_side : ∀ (F : C(PentMix.E, ℝ)) (a b c : PentMix.E) (t : ℝ),
+  have z := (1 - t) • b + t • c;
+  PentMix.Table.tri F a b c = t * PentMix.Table.tri F a b z + (1 - t) * PentMix.Table.tri F a z c
+@PentMix.Table.Vary.split_coord : ∀ {b c z : PentMix.E} (F : C(PentMix.E, ℝ)),
+  PentMix.Table.det b c z = 0 →
+    ∀ (a : PentMix.E) (j : Fin 2),
+      (c.ofLp j - b.ofLp j) * PentMix.Table.tri F a b c =
+        (z.ofLp j - b.ofLp j) * PentMix.Table.tri F a b z + (c.ofLp j - z.ofLp j) * PentMix.Table.tri F a z c
+PentMix.Table.Vary.four_points : ∀ (F : C(PentMix.E, ℝ)) (a b c z : PentMix.E),
+  PentMix.Table.Vary.piece F a b c =
+    PentMix.Table.Vary.piece F z a b + PentMix.Table.Vary.piece F z b c + PentMix.Table.Vary.piece F z c a
+@PentMix.Table.Vary.Global.simplex : ∀ {F : C(PentMix.E, ℝ)} {n : ℕ} {ι : Type} {r : ι → PentMix.E},
+  PentMix.Table.Vary.Global n F →
+    ∀ {A B C : Fin n → ι},
+      PentMix.Table.Vary.word n r A →
+        PentMix.Table.Vary.word n r B →
+          PentMix.Table.Vary.word n r C → 0 ≤ ∑ i, PentMix.Table.Vary.record F r (A i) (B i) (C i)
+@PentMix.Table.Vary.force_values : ∀ {p : PentMix.Table.Vary.Corners} {F : C(PentMix.E, ℝ)} {n : ℕ} {ι : Type},
+  PentMix.Table.Vary.Global n F →
+    PentMix.Table.Vary.score F p < 0 →
+      PentMix.Table.Vary.AllEdges F p →
+        ∀ (r : ι → PentMix.E) (e : Fin 5 → ι),
+          (∀ (j : Fin 5), r (e j) = p j) → PentMix.Table.Vary.NegativeValues n r e (PentMix.Table.Vary.record F r)
+@PentMix.Table.Vary.Obstruction.no_rejection : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ} {F : C(PentMix.E, ℝ)},
+  PentMix.Table.Vary.Obstruction n F p → ¬PentMix.Table.Vary.Reject n p
+PentMix.Table.Vary.adverse_iff : ¬PentMix.AllPentagons ↔
+  ∃ n,
+    3 ≤ n ∧
+      n ≤ 5 ∧
+        ∃ p,
+          PentMix.Table.Vary.ordered p ∧
+            PentMix.Table.Vary.center p = 0 ∧
+              ¬PentMix.Table.Vary.Reject n p ∧ ¬PentMix.Published (PentMix.Table.Vary.polygon p) n
+PentMix.Table.Vary.solve_of_finite : (∀ (n : ℕ),
+    3 ≤ n →
+      n ≤ 5 →
+        ∀ (p : PentMix.Table.Vary.Corners),
+          PentMix.Table.Vary.ordered p → PentMix.Table.Vary.center p = 0 → PentMix.Table.Vary.Reject n p) →
+  PentMix.AllPentagons
+'PentMix.Table.Vary.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.by_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.cycle_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.reverse_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.divide_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.split_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.four_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Global.simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.force_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Obstruction.no_rejection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.adverse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.solve_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]

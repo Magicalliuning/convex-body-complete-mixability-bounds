@@ -4,6 +4,8 @@ Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical expl
 
 Let K be a compact convex subset of the Euclidean plane with nonempty interior and exactly five extreme points. List them in counterclockwise order as a, b, c, d, e. Write g for the integral of the identity with respect to normalized area on K.
 
+**The extremal list is a genuine pentagon.** [Excluding redundant vertices](StrictObstruction.md) makes all ten side equalities unconditional at a counterexample selected by minimization. For that same centered polygon, every finite choice of sites admits a feasible table of simplex averages.
+
 [Stationarity at a negative minimum](Stationarity.md) removes the centroid drift by a linear correction. Any failure produces a positive-area limiting list with zero first variation along every admissible two-sided motion. For a strictly convex list this gives ten exact simplex-average equalities, two at each side.
 
 **Five copies for every pentagon with two parallel pairs.** The [last strip and complete partition](PairedFive.md) remove all restrictions on the two cut parameters for five copies. Four copies already hold. All counts in this family are now equivalent to three copies on one explicit open corner.
