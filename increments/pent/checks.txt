@@ -4054,3 +4054,343 @@ PentMix.Table.Vary.Block.velocity_sum : ∀ (p : PentMix.Table.Vary.Corners) (F 
 'PentMix.Table.Vary.Block.sum_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Vary.Block.sum_triangles' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Vary.Block.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+636a050b9bc325d3052d8f28875a98640f8635b8ae7f178355ac1adb3cc536f1  CornerCover.lean
+339772a97bebb0a8ec6e1e0154f864775b13ac0dbd2debc6aa1b15008cf30ad3  CornerBasis.lean
+bff697ee236879783dc8ad19ebf3c7b11495b2fdc1fdc6f0fdcbb56a171b99e9  CornerBoundary.lean
+744b4c7165ead2a3525273327f52795535a9db58e4bf7a8a29146b0561ecce2b  CornerChart.lean
+815c675eea66836964532aec110bca84526169c65224dae46f4168e43743d6aa  CornerFarkas.lean
+d32d0e044036b6c9b29dbcb6e08f1a6ac8e0d637f8f734d9368099a620dc3ec2  CornerTiles.lean
+c72c10c5de0f4b132b7ab56a5eb104d54b83ca8737be5874351ecf8dbd267e8b  CornerTilesAudit.lean
+644d95a972735cf64c7445cb6ac5273f1f5c647bf70513ec004e243ecd81aa56  CornerAllData.lean
+c13cfcdb385aae91e0e7338094aeb2f50bee7731223a9d22a39a6921ce6abd15  CornerAllBase.lean
+7e005a31116846ed80ffcba09e0fffac49c9bc0052f1612f3bb99e47d5773d44  CornerAllEdges.lean
+66dd3f128818262e95b06fe32b22a598b8c04175af6a689b05b7d83f05e1a320  CornerRows0.lean
+05d68503674a38964fa8f842ecea45285f4ec4e3545b2829e0ff65a12f8202cf  CornerRows1.lean
+217efedf1d8d32b3dbc6cbc76d04dd3b8ab2e55e34baaef87dd4d787e5f4adac  CornerRows2.lean
+9341a606933bec0f3b7dad5e2c0f93243cc7c6f63c08c9bf19a7b30e7ffa20e5  CornerRows3.lean
+9ff64af72bc7d57aad121353ea7d67bc0215fee554f15cd256311b65bf39c07e  CornerRows4.lean
+a47ad95e24c430b7140b27cbf252bdef20f06f67482f8b432c999e39483aadd1  CornerRows5.lean
+614a68589785e47ca5d05e8d796ffc2b8b14ccc56cc23c534eb5628bd4af9edd  CornerRows6.lean
+44f69035f1941e633436327cc1e18779e58c75374341c1e909ba56df491339e0  CornerRows7.lean
+05ff17a73928af6b2e34129f7fada023b5f5985c951ada50b8128dc2753fc98b  CornerRows8.lean
+f736767aa2e7eeed3efea07f9a0982d95041a612a52d3f4b4d37e93ff430594f  CornerRows9.lean
+2c78586ce8554893615f5a61f31e4f4e9fb5814196ed10cdbf4b3a1e04a7e8fa  CornerAllAmounts.lean
+71b7eef7da493636064bee0e01aebbd413be80d3975656a40440753a21235063  CornerAll.lean
+a99205fb9fe36ed6bc794b043d2da946f443751bfc65b58ebf2f924b53be815a  CornerConclusion.lean
+bbf7a0bd76cc8fbddd14accc2afe47533ecf5ee61c948c2a84597a0fad7bf0ef  CornerConclusionAudit.lean
+@PentMix.Table.Param.Corner.Ready.mean : ∀ {s : PentMix.Table.Param.Corner.Shape},
+  PentMix.Table.Param.Corner.Ready s →
+    3 • PentMix.Table.Rim.mean (PentMix.Table.Param.Corner.corners s) = PentMix.Table.Param.Corner.sumPt s
+PentMix.Table.Param.Corner.prototype_sum : ∀ (s : PentMix.Table.Param.Corner.Shape) (j : Fin 4),
+  PentMix.Table.Param.Corner.nodes s (PentMix.Table.Param.Corner.prototype j).1 +
+        PentMix.Table.Param.Corner.nodes s (PentMix.Table.Param.Corner.prototype j).2.1 +
+      PentMix.Table.Param.Corner.nodes s (PentMix.Table.Param.Corner.prototype j).2.2 =
+    PentMix.Table.Param.Corner.sumPt s
+@PentMix.Table.Param.Corner.column_sum : ∀ {s : PentMix.Table.Param.Corner.Shape},
+  PentMix.Table.Param.Corner.Ready s →
+    ∀ {a : Fin 3 → Fin 10},
+      PentMix.Table.Param.Corner.goodColumn a = true →
+        ∑ i, PentMix.Table.Param.Corner.nodes s (a i) =
+          3 • PentMix.Table.Rim.mean (PentMix.Table.Param.Corner.corners s)
+PentMix.Table.Param.Corner.arrow_sum : ∀ (s : PentMix.Table.Param.Corner.Shape) {G : PentMix.E → PentMix.E → ℝ},
+  PentMix.Table.PathLaw G →
+    ∀ (a b : Fin 10),
+      ∑ e, ↑(PentMix.Table.Param.Corner.arrow a b e) * PentMix.Table.Param.Corner.fee s G e =
+        2 * G (PentMix.Table.Param.Corner.nodes s a) (PentMix.Table.Param.Corner.nodes s b)
+PentMix.Table.Param.Corner.outline_sum : ∀ (s : PentMix.Table.Param.Corner.Shape) {G : PentMix.E → PentMix.E → ℝ},
+  PentMix.Table.PathLaw G →
+    ∀ (q : PentMix.Table.Vary.Block.Face 10),
+      ∑ e, ↑(PentMix.Table.Param.Corner.outline q e) * PentMix.Table.Param.Corner.fee s G e =
+        2 * PentMix.Table.Vary.Block.cycleSum (PentMix.Table.Param.Corner.nodes s) q G
+PentMix.Table.Param.Corner.rim_sum : ∀ (s : PentMix.Table.Param.Corner.Shape) {G : PentMix.E → PentMix.E → ℝ},
+  PentMix.Table.PathLaw G →
+    ∑ e, ↑(PentMix.Table.Param.Corner.rim e) * PentMix.Table.Param.Corner.fee s G e =
+      2 *
+        PentMix.Table.boundary G (PentMix.Table.Param.Corner.corners s 0) (PentMix.Table.Param.Corner.corners s 1)
+          (PentMix.Table.Param.Corner.corners s 2) (PentMix.Table.Param.Corner.corners s 3)
+          (PentMix.Table.Param.Corner.corners s 4)
+PentMix.Table.Param.Corner.scaled_eval : ∀ (x y : ℝ) (z : ℤ) (p : PentMix.Table.Param.Bi.Poly),
+  PentMix.Table.Param.Bi.val x y (PentMix.Table.Param.Corner.scaledPoly z p) = ↑z * PentMix.Table.Param.Bi.val x y p
+@PentMix.Table.Param.Corner.balance_eval : ∀ {K : ℕ} (T : Fin K → PentMix.Table.Vary.Block.Face 10)
+  (c : Fin K → PentMix.Table.Param.Bi.Poly) (a : PentMix.Table.Param.Bi.Poly),
+  PentMix.Table.Param.Corner.Balanced T c a →
+    ∀ (x y : ℝ) (e : PentMix.Table.Param.Corner.Link),
+      ∑ k, ↑(PentMix.Table.Param.Corner.outline (T k) e) * PentMix.Table.Param.Bi.val x y (c k) =
+        ↑(PentMix.Table.Param.Corner.rim e) * PentMix.Table.Param.Bi.val x y a
+@PentMix.Table.Param.Corner.boundary_from_balance : ∀ {K : ℕ} (s : PentMix.Table.Param.Corner.Shape)
+  (T : Fin K → PentMix.Table.Vary.Block.Face 10) (c : Fin K → PentMix.Table.Param.Bi.Poly)
+  (a : PentMix.Table.Param.Bi.Poly),
+  PentMix.Table.Param.Corner.Balanced T c a →
+    ∀ (x y : ℝ) (G : PentMix.E → PentMix.E → ℝ),
+      PentMix.Table.PathLaw G →
+        ∑ k,
+            PentMix.Table.Param.Bi.val x y (c k) *
+              PentMix.Table.Vary.Block.cycleSum (PentMix.Table.Param.Corner.nodes s) (T k) G =
+          PentMix.Table.Param.Bi.val x y a *
+            PentMix.Table.boundary G (PentMix.Table.Param.Corner.corners s 0) (PentMix.Table.Param.Corner.corners s 1)
+              (PentMix.Table.Param.Corner.corners s 2) (PentMix.Table.Param.Corner.corners s 3)
+              (PentMix.Table.Param.Corner.corners s 4)
+@PentMix.Table.Param.Corner.Sound.ready : ∀ {C : PentMix.Table.Param.Corner.Chart},
+  PentMix.Table.Param.Corner.Sound C → ∀ {x y : ℝ}, 0 < x → 0 < y → PentMix.Table.Param.Corner.Ready (C.shape x y)
+PentMix.Table.Param.Corner.x_nodes : ∀ (C : PentMix.Table.Param.Corner.Chart) (x y : ℝ) (j : Fin 10),
+  PentMix.Table.Param.Bi.val x y (PentMix.Table.Param.Corner.xPoly C j) =
+    (PentMix.Table.Param.Corner.nodes (C.shape x y) j).ofLp 0
+PentMix.Table.Param.Corner.y_nodes : ∀ (C : PentMix.Table.Param.Corner.Chart) (x y : ℝ) (j : Fin 10),
+  PentMix.Table.Param.Bi.val x y (PentMix.Table.Param.Corner.yPoly C j) =
+    (PentMix.Table.Param.Corner.nodes (C.shape x y) j).ofLp 1
+PentMix.Table.Param.Corner.det_eval : ∀ (C : PentMix.Table.Param.Corner.Chart) (x y : ℝ)
+  (t : PentMix.Table.Vary.Block.Face 10),
+  PentMix.Table.Param.Bi.val x y (PentMix.Table.Param.Corner.detP C t) =
+    PentMix.Table.Vary.Block.oriented (PentMix.Table.Param.Corner.nodes (C.shape x y)) t
+@PentMix.Table.Param.Corner.no_sides : ∀ {m k : ℕ} (q : PentMix.Table.Param.Corner.Packet m k)
+  (s : PentMix.Table.Param.Corner.Shape) (w : Fin m → ℝ) (i : Fin 5) (j : Bool),
+  PentMix.Table.Vary.Block.total w q.key (Sum.inr (i, j)) =
+    PentMix.Table.Vary.Block.velocityAt (PentMix.Table.Param.Corner.corners s) 0 i j
+@PentMix.Table.Param.Corner.Farkas.result : ∀ {m k : ℕ} {C : PentMix.Table.Param.Corner.Chart}
+  {q : PentMix.Table.Param.Corner.Packet m k},
+  PentMix.Table.Param.Corner.Farkas C q →
+    ∀ {x y : ℝ},
+      0 < x →
+        0 < y →
+          PentMix.Published
+            (PentMix.Table.Param.Skew.beveled (PentMix.Table.Param.Bi.val x y C.r) (PentMix.Table.Param.Bi.val x y C.u)
+              (PentMix.Table.Param.Bi.val x y C.v))
+            3
+@PentMix.Table.Param.Corner.Farkas.unit : ∀ {m k : ℕ} {C : PentMix.Table.Param.Corner.Chart}
+  {q : PentMix.Table.Param.Corner.Packet m k},
+  PentMix.Table.Param.Corner.Farkas C q →
+    ∀ {x y : ℝ},
+      0 < x →
+        0 < y →
+          PentMix.Published
+            (PentMix.Table.Param.Skew.beveled 1 (PentMix.Table.Param.Corner.shapePoint C x y).1
+              (PentMix.Table.Param.Corner.shapePoint C x y).2)
+            3
+PentMix.Table.Param.Corner.cont_at_shape : Continuous fun z => PentMix.Table.Param.Corner.shapeAt z.1 z.2
+@PentMix.Table.Param.Corner.coords : ∀ {s r : ℝ},
+  0 < s →
+    r ∈ Set.Ioo 0 1 →
+      PentMix.Table.Param.Corner.uCoord s = 1 / (1 + s) ∧
+        PentMix.Table.Param.Corner.vCoord s r = 1 / (2 + s + r / (1 - r))
+@PentMix.Table.Param.Corner.inputs : ∀ {s r : ℝ},
+  0 < s →
+    r ∈ Set.Ioo 0 1 →
+      PentMix.Table.Param.Corner.uCoord s ∈ Set.Ioo 0 1 ∧ PentMix.Table.Param.Corner.vCoord s r ∈ Set.Ioo 0 1
+@PentMix.Table.Param.Corner.checked_iff : ∀ {s r : ℝ},
+  0 < s →
+    r ∈ Set.Ioo 0 1 →
+      (PentMix.Table.Param.Corner.Checked s r ↔
+        PentMix.Published
+          (PentMix.Table.Param.Skew.beveled 1 (PentMix.Table.Param.Corner.uCoord s)
+            (PentMix.Table.Param.Corner.vCoord s r))
+          3)
+@PentMix.Table.Param.Corner.Patch.glue_s : ∀ {a b l h t : ℝ},
+  l < t →
+    PentMix.Table.Param.Corner.Patch l t a b →
+      PentMix.Table.Param.Corner.Patch t h a b → PentMix.Table.Param.Corner.Patch l h a b
+@PentMix.Table.Param.Corner.Patch.glue_r : ∀ {a b l h t : ℝ},
+  a < t →
+    PentMix.Table.Param.Corner.Patch l h a t →
+      PentMix.Table.Param.Corner.Patch l h t b → PentMix.Table.Param.Corner.Patch l h a b
+@PentMix.Table.Param.Corner.axis_surjective : ∀ {s l h : ℝ},
+  s ∈ Set.Ioo l h → ∃ x, 0 < x ∧ PentMix.Table.Param.Corner.axis l h x = s
+@PentMix.Table.Param.Corner.axis_mem : ∀ {l h : ℝ},
+  l < h → ∀ {x : ℝ}, 0 < x → PentMix.Table.Param.Corner.axis l h x ∈ Set.Ioo l h
+@PentMix.Table.Param.Corner.patch_of_quadrant : ∀ {a b l h : ℝ},
+  0 ≤ l →
+    0 ≤ a →
+      b ≤ 1 →
+        (∀ (x y : ℝ),
+            0 < x →
+              0 < y →
+                PentMix.Published
+                  (PentMix.Table.Param.Skew.beveled 1
+                    (PentMix.Table.Param.Corner.uCoord (PentMix.Table.Param.Corner.axis l h x))
+                    (PentMix.Table.Param.Corner.vCoord (PentMix.Table.Param.Corner.axis l h x)
+                      (PentMix.Table.Param.Corner.axis a b y)))
+                  3) →
+          PentMix.Table.Param.Corner.Patch l h a b
+PentMix.Table.Param.Corner.whole : PentMix.Table.Param.Corner.Patch 0 1 0 1 → PentMix.Table.Param.SkewFiveGlobal.Corner
+PentMix.Table.Param.Corner.all_pairs : PentMix.Table.Param.Corner.Patch 0 1 0 1 →
+  ∀ {P : Set PentMix.E},
+    PentMix.IsPentagon P →
+      ∀ {a b c d e : PentMix.E},
+        PentMix.Table.Cycle P a b c d e →
+          PentMix.Table.Param.Skew.Pairs a b c d e → ∀ (n : ℕ), 3 ≤ n → PentMix.Published P n
+PentMix.Table.Param.Corner.Span.axis_in : ∀ (s : PentMix.Table.Param.Corner.Span) {x : ℝ},
+  0 < x → PentMix.Table.Param.Corner.axis s.low s.high x ∈ Set.Ioo 0 1
+PentMix.Table.Param.Corner.Span.sformula : ∀ (s : PentMix.Table.Param.Corner.Span) {x y : ℝ},
+  0 < x →
+    0 < PentMix.Table.Param.Bi.val x y s.sden ∧
+      PentMix.Table.Param.Corner.axis s.low s.high x =
+        PentMix.Table.Param.Bi.val x y s.snum / PentMix.Table.Param.Bi.val x y s.sden
+PentMix.Table.Param.Corner.Span.rformula : ∀ (s : PentMix.Table.Param.Corner.Span) {x y : ℝ},
+  0 < y →
+    0 < PentMix.Table.Param.Bi.val x y s.rden ∧
+      PentMix.Table.Param.Corner.axis s.low s.high y =
+        PentMix.Table.Param.Bi.val x y s.rnum / PentMix.Table.Param.Bi.val x y s.rden
+@PentMix.Table.Param.Corner.recover_axis : ∀ {s r t u d l a b : ℝ},
+  0 < s →
+    r ∈ Set.Ioo 0 1 →
+      0 < t →
+        0 < d →
+          0 < a →
+            s = l / d →
+              r = b / a →
+                u * (d + l) = t * d →
+                  u / t = PentMix.Table.Param.Corner.uCoord s ∧
+                    ∀ (v : ℝ),
+                      v * ((d + d + l) * (a - b) + d * b) = t * (d * (a - b)) →
+                        v / t = PentMix.Table.Param.Corner.vCoord s r
+@PentMix.Table.Param.Corner.Fits.coordinates : ∀ {C : PentMix.Table.Param.Corner.Chart},
+  PentMix.Table.Param.Corner.Sound C →
+    ∀ {s r : PentMix.Table.Param.Corner.Span},
+      PentMix.Table.Param.Corner.Fits C s r →
+        ∀ {x y : ℝ},
+          0 < x →
+            0 < y →
+              PentMix.Table.Param.Corner.shapePoint C x y =
+                (PentMix.Table.Param.Corner.uCoord (PentMix.Table.Param.Corner.axis s.low s.high x),
+                  PentMix.Table.Param.Corner.vCoord (PentMix.Table.Param.Corner.axis s.low s.high x)
+                    (PentMix.Table.Param.Corner.axis r.low r.high y))
+@PentMix.Table.Param.Corner.Farkas.patch : ∀ {m k : ℕ} {C : PentMix.Table.Param.Corner.Chart}
+  {q : PentMix.Table.Param.Corner.Packet m k} {s r : PentMix.Table.Param.Corner.Span},
+  PentMix.Table.Param.Corner.Farkas C q →
+    PentMix.Table.Param.Corner.Fits C s r → PentMix.Table.Param.Corner.Patch s.low s.high r.low r.high
+'PentMix.Table.Param.Corner.Ready.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.prototype_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.column_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.arrow_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.outline_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.rim_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.scaled_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.balance_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.boundary_from_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.Sound.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.x_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.y_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.det_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.no_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.Farkas.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.Farkas.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.cont_at_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.checked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.Patch.glue_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.Patch.glue_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.axis_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.axis_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.patch_of_quadrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.Span.axis_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.Span.sformula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.Span.rformula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.recover_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.Fits.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.Farkas.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+PentMix.Table.Param.Corner.CornerAll.sound : PentMix.Table.Param.Corner.Sound PentMix.Table.Param.Corner.CornerAll.geom
+PentMix.Table.Param.Corner.CornerAll.fits : PentMix.Table.Param.Corner.Fits PentMix.Table.Param.Corner.CornerAll.geom
+  PentMix.Table.Param.Corner.CornerAll.sRange PentMix.Table.Param.Corner.CornerAll.rRange
+PentMix.Table.Param.Corner.CornerAll.positive : PentMix.Table.Param.Bi.pp
+    (PentMix.Table.Param.Corner.CornerAll.packet.w PentMix.Table.Param.Corner.CornerAll.packet.witness) =
+  true
+PentMix.Table.Param.Corner.CornerAll.nonneg : ∀ (i : Fin 106),
+  PentMix.Table.Param.Bi.nn (PentMix.Table.Param.Corner.CornerAll.packet.w i) = true
+PentMix.Table.Param.Corner.CornerAll.okA : ∀ (i : Fin 106),
+  PentMix.Table.Param.Corner.goodColumn (PentMix.Table.Param.Corner.CornerAll.packet.A i) = true
+PentMix.Table.Param.Corner.CornerAll.okB : ∀ (i : Fin 106),
+  PentMix.Table.Param.Corner.goodColumn (PentMix.Table.Param.Corner.CornerAll.packet.B i) = true
+PentMix.Table.Param.Corner.CornerAll.okC : ∀ (i : Fin 106),
+  PentMix.Table.Param.Corner.goodColumn (PentMix.Table.Param.Corner.CornerAll.packet.C i) = true
+PentMix.Table.Param.Corner.CornerAll.rows : ∀ (i : Fin 106) (j : Fin 3),
+  PentMix.Table.Param.SkewFiveFast.isPerm3
+      (PentMix.Table.Param.Corner.CornerAll.packet.T (PentMix.Table.Param.Corner.CornerAll.packet.slot i j))
+      (PentMix.Table.Param.Corner.CornerAll.packet.A i j, PentMix.Table.Param.Corner.CornerAll.packet.B i j,
+        PentMix.Table.Param.Corner.CornerAll.packet.C i j) =
+    true
+PentMix.Table.Param.Corner.CornerAll.amounts : ∀ (t : Fin 92),
+  PentMix.Table.Param.Bi.eq
+      (PentMix.Table.Vary.Block.aggregate PentMix.Table.Param.Corner.CornerAll.packet.w
+        PentMix.Table.Param.Corner.CornerAll.packet.key (Sum.inl t))
+      (PentMix.Table.Param.Bi.times
+        (PentMix.Table.Param.Corner.detP PentMix.Table.Param.Corner.CornerAll.geom
+          (PentMix.Table.Param.Corner.CornerAll.packet.T t))
+        (PentMix.Table.Param.Corner.CornerAll.packet.charge t)) =
+    true
+PentMix.Table.Param.Corner.CornerAll.verify_edges : PentMix.Table.Param.Corner.Balanced
+  PentMix.Table.Param.Corner.CornerAll.packet.T PentMix.Table.Param.Corner.CornerAll.packet.charge
+  PentMix.Table.Param.Corner.CornerAll.packet.goal
+PentMix.Table.Param.Corner.CornerAll.witness : PentMix.Table.Param.Corner.Farkas
+  PentMix.Table.Param.Corner.CornerAll.geom PentMix.Table.Param.Corner.CornerAll.packet
+PentMix.Table.Param.Corner.CornerAll.rectangle : PentMix.Table.Param.Corner.Patch
+  PentMix.Table.Param.Corner.CornerAll.sRange.low PentMix.Table.Param.Corner.CornerAll.sRange.high
+  PentMix.Table.Param.Corner.CornerAll.rRange.low PentMix.Table.Param.Corner.CornerAll.rRange.high
+PentMix.Table.Param.Corner.CornerAll.full : PentMix.Table.Param.Corner.Patch 0 1 0 1
+PentMix.Table.Param.Corner.CornerAll.corner_three : PentMix.Table.Param.SkewFiveGlobal.Corner
+@PentMix.Table.Param.Corner.CornerAll.paired : ∀ {P : Set PentMix.E},
+  PentMix.IsPentagon P →
+    ∀ {a b c d e : PentMix.E},
+      PentMix.Table.Cycle P a b c d e →
+        PentMix.Table.Param.Skew.Pairs a b c d e →
+          ∀ (n : ℕ),
+            3 ≤ n →
+              OMA.S_finance_convex_body_complete_mixability.CompletelyMixable n
+                (OMA.S_finance_convex_body_complete_mixability.uniformOn P)
+@PentMix.Table.Param.Corner.CornerAll.paired_joint : ∀ {P : Set PentMix.E},
+  PentMix.IsPentagon P →
+    ∀ {a b c d e : PentMix.E},
+      PentMix.Table.Cycle P a b c d e →
+        PentMix.Table.Param.Skew.Pairs a b c d e →
+          ∀ (n : ℕ),
+            3 ≤ n →
+              ∃ μ,
+                MeasureTheory.IsProbabilityMeasure μ ∧
+                  (∀ (j : Fin n),
+                      MeasureTheory.Measure.map (fun x => x j) μ =
+                        (MeasureTheory.volume P)⁻¹ • MeasureTheory.volume.restrict P) ∧
+                    ∀ᵐ (x : Fin n → PentMix.E) ∂μ,
+                      ∑ j, x j = n • ∫ (y : PentMix.E), y ∂(MeasureTheory.volume P)⁻¹ • MeasureTheory.volume.restrict P
+@PentMix.Table.Param.Corner.unit_all : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 → v ∈ Set.Ioo 0 1 → ∀ (n : ℕ), 3 ≤ n → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) n
+@PentMix.Table.Param.Corner.affine_all : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      ∀ (o r s : PentMix.E),
+        PentMix.Table.det 0 r s ≠ 0 →
+          ∀ (n : ℕ), 3 ≤ n → PentMix.Published (PentMix.Table.hull5 o (o + r) (o + r + u • s) (o + v • r + s) (o + s)) n
+PentMix.Table.Param.Corner.original : ∀ (K : Set (EuclideanSpace ℝ (Fin 2))) (n : ℕ),
+  OMA.S_finance_convex_body_complete_mixability.IsConvexBody K →
+    (Set.extremePoints ℝ K).ncard = 5 →
+      PentMix.Table.Param.Corner.ParallelPairs K →
+        3 ≤ n →
+          OMA.S_finance_convex_body_complete_mixability.CompletelyMixable n
+            (OMA.S_finance_convex_body_complete_mixability.uniformOn K)
+PentMix.Table.Param.Corner.leftover : PentMix.AllPentagons ↔
+  ∀ (P : Set PentMix.E),
+    PentMix.IsPentagon P →
+      ¬PentMix.Table.Param.Corner.ParallelPairs P →
+        PentMix.Published P 3 ∧ PentMix.Published P 4 ∧ PentMix.Published P 5
+'PentMix.Table.Param.Corner.CornerAll.sound' does not depend on any axioms
+'PentMix.Table.Param.Corner.CornerAll.fits' does not depend on any axioms
+'PentMix.Table.Param.Corner.CornerAll.positive' depends on axioms: [propext]
+'PentMix.Table.Param.Corner.CornerAll.nonneg' depends on axioms: [propext]
+'PentMix.Table.Param.Corner.CornerAll.okA' depends on axioms: [propext]
+'PentMix.Table.Param.Corner.CornerAll.okB' depends on axioms: [propext]
+'PentMix.Table.Param.Corner.CornerAll.okC' depends on axioms: [propext]
+'PentMix.Table.Param.Corner.CornerAll.rows' depends on axioms: [propext]
+'PentMix.Table.Param.Corner.CornerAll.amounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.CornerAll.verify_edges' depends on axioms: [propext]
+'PentMix.Table.Param.Corner.CornerAll.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.CornerAll.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.CornerAll.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.CornerAll.corner_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.CornerAll.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.CornerAll.paired_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.unit_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.affine_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.Corner.leftover' depends on axioms: [propext, Classical.choice, Quot.sound]
