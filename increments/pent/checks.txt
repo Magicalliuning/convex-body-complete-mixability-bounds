@@ -1970,3 +1970,71 @@ PentMix.Table.Nine.joint_nine : ∀ (K : Set PentMix.E) (n : ℕ),
 'PentMix.Table.Nine.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Nine.from_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Nine.joint_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+d07d81b404346d8c22967a6bd5aa902b2ccb864b8e82f686b049b6fcf18cc214  RimPair.lean
+54a095f79206dd155c2511f78710c540f68b0106c130d2eb724703f9b92cec7f  RimWords.lean
+c983806460b48d79312a75514f223128dbc5e35f672577b66755cffab2bf1b44  RimCriterion.lean
+1da5400124fab0b172c7c6bb8f817459e9ef9ca8811862f6dd0677eb89b96ba7  RimCriterionAudit.lean
+@PentMix.Table.Rim.opposite : ∀ {P : Set PentMix.E},
+  IsCompact P → Convex ℝ P → P ∈ nhds 0 → ∃ x ∈ frontier P, -x ∈ frontier P
+@PentMix.Table.Rim.boundary_pair : ∀ {P : Set PentMix.E} {q : PentMix.E},
+  IsCompact P → Convex ℝ P → q ∈ P → ∃ x ∈ frontier P, ∃ y ∈ frontier P, x + y = q + q
+@PentMix.Table.Rim.boundary_average : ∀ {P : Set PentMix.E} {q : PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P → 2 ≤ n → q ∈ P → ∃ p, (∀ (i : Fin n), p i ∈ frontier P) ∧ ∑ i, p i = n • q
+@PentMix.Table.Rim.residual : ∀ {P : Set PentMix.E} {q : PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P → q ∈ P → 2 ≤ n → ∃ z ∈ P, q + n • z = (n + 1) • PentMix.centroid P
+@PentMix.Table.Rim.anchored : ∀ {P : Set PentMix.E} {q : PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P →
+    q ∈ P →
+      3 ≤ n →
+        ∃ p,
+          (∃ i, p i = q) ∧
+            (∀ (i : Fin n), p i = q ∨ p i ∈ frontier P) ∧ p ∈ PentMix.Dual.slice n P (n • PentMix.centroid P)
+@PentMix.Table.Rim.has_columns : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P → (∀ (j : Fin 5), p j ∈ P) → 3 ≤ n → ∃ X, PentMix.Table.Rim.Inscribed P p n X
+@PentMix.Table.Rim.pivots : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E},
+  PentMix.Table.Rim.ordered P p → ∃ j k, PentMix.Table.Rim.legal P p j k
+@PentMix.Table.Rim.forced : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      ∀ [NeZero n],
+        ¬PentMix.Published P n →
+          ∀ {j k : Fin 5},
+            PentMix.Table.Rim.legal P p j k →
+              ∀ {X : Fin 5 → Fin n → PentMix.E},
+                PentMix.Table.Rim.Inscribed P p n X →
+                  ∀ (l : Fin 5 → Fin n), (∀ (i : Fin 5), X i (l i) = p i) → ∃ G, PentMix.Table.Rim.Bad X l j k G
+@PentMix.Table.Rim.Test.published : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p → ∀ [NeZero n], PentMix.Table.Rim.Test P p n → PentMix.Published P n
+@PentMix.Table.Rim.all_three_tests : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      PentMix.Table.Rim.Test P p 3 →
+        PentMix.Table.Rim.Test P p 4 → PentMix.Table.Rim.Test P p 5 → ∀ (n : ℕ), 3 ≤ n → PentMix.Published P n
+@PentMix.Table.Rim.failure : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      (∃ n, 3 ≤ n ∧ ¬PentMix.Published P n) →
+        ∃ n ∈ Set.Icc 3 5,
+          ¬PentMix.Published P n ∧
+            Fintype.card (PentMix.Table.Rim.Index n) ≤ 25 ∧
+              (∃ X, PentMix.Table.Rim.Inscribed P p n X) ∧
+                (∃ j k, PentMix.Table.Rim.legal P p j k) ∧
+                  ∀ (j k : Fin 5),
+                    PentMix.Table.Rim.legal P p j k →
+                      ∀ (X : Fin 5 → Fin n → PentMix.E),
+                        PentMix.Table.Rim.Inscribed P p n X →
+                          ∀ (l : Fin 5 → Fin n), (∀ (i : Fin 5), X i (l i) = p i) → ∃ G, PentMix.Table.Rim.Bad X l j k G
+'PentMix.Table.Rim.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Rim.boundary_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Rim.boundary_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Rim.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Rim.anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Rim.has_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Rim.pivots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Rim.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Rim.Test.published' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Rim.all_three_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Rim.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
