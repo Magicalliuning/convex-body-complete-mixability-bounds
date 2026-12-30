@@ -4,4 +4,7 @@ Copyright 2026 Guillaume Baud and the Left to Solve contributors.
 The definitions of uniformOn, IsConvexBody and CompletelyMixable in Statement.lean
 come from the Lean statement contributed by @nlhoahiep to lefttosolve2/open-math-agents
 under Apache-2.0. The file retains the definitions, omits the problem's theorem and
-uses a smaller import. The other files in this directory follow the repository's MIT license.
+uses a smaller import. PentSymmetricTest.lean adapts the author's contribution in the Apache-2.0
+Open Math Agents project (PR #386539). The distribution of this adapted
+file retains the Apache-2.0 license. The remaining files in this directory
+follow the repository's MIT license.
