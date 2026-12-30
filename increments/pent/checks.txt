@@ -3765,3 +3765,292 @@ PentMix.Table.Vary.recenter_speed : ∀ (p v : PentMix.Table.Vary.Corners) (F : 
 'PentMix.Table.Vary.Margin.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Vary.price_on_input' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Vary.tableau' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+272e774bb731adbdf1dfc6a0eb327aa9a939c33936516d2e1ac7b113033a25b9  EdgeEquivalent.lean
+fab6d286b9974a50e493894d0719e682a819809a7c62487b29bf3f64437cd9af  SideJet.lean
+242517cdaf0b679baf93caf24cf68b248cc46e72aa63815ca43b4616bfd324d0  SideRows.lean
+0c1d9dcb22484e5ebbd0bfe838edb9ad1737f234bbe7362604d41259f77416ac  SideCriterion.lean
+f69ca4bd90777be66cd812fe44d5264c50814e71e67c226b9c92868495c4adc5  SideCriterionAudit.lean
+b705c56fd22a149175e15c25cfd09f014356795ab8fc4429a5042569f28d53ee  OrbitSides.lean
+790831a94d18f9862e3e74bfd43c8fa98b01dec2ba40f6541e2aa5f7398e93c3  OrbitSidesAudit.lean
+36ce80524e82d4cfd0f371f887fdef0a34a985b12eb18f74a6760d6c4a5d27f7  ConeSegments.lean
+b00dac513133bb103fed59ba829e40ce4bafc6ff310afb197ef5664d2526aca4  ConeSegmentsAudit.lean
+2d87a39604e22a210cdf2d317137ba13664953921d6c9e9e55d53f5d3c9c07ec  OrbitIncidence.lean
+4a19fcd09e499c6ee7798ba9d1198706aeb9175a3c407f57d63aeb8cb986d191  OrbitVerify.lean
+d437b801ad901cfbb6ffccae562a5324f99bd6be1dba99f4a92a07fb6b93b22d  OrbitVerifyAudit.lean
+PentMix.Table.Vary.through_zero : ∀ (F : C(PentMix.E, ℝ)) (a b : PentMix.E) (r s t : ℝ),
+  (t - s) * PentMix.Table.Vary.lineTri F a b r s t =
+    -s * PentMix.Table.Vary.lineTri F a b r s 0 + t * PentMix.Table.Vary.lineTri F a b r 0 t
+PentMix.Table.Vary.line_first : ∀ (F : C(PentMix.E, ℝ)) (a b : PentMix.E) (s t : ℝ),
+  (t - s) * PentMix.Table.Vary.lineTri F a b 0 s t =
+    t * PentMix.Table.Vary.lineTri F a b 0 0 t - s * PentMix.Table.Vary.lineTri F a b 0 0 s
+@PentMix.Table.Vary.edge_jets : ∀ {F : C(PentMix.E, ℝ)} {a b : PentMix.E},
+  PentMix.Table.Vary.EdgeZero F a b →
+    PentMix.Table.Vary.height F a b 0 = 0 ∧
+      PentMix.Table.Vary.slope F a b 0 = 0 ∧
+        PentMix.Table.Vary.height F a b 1 = 0 ∧ PentMix.Table.Vary.slope F a b 1 = 0
+PentMix.Table.Vary.line_repeated : ∀ (F : C(PentMix.E, ℝ)) (a b : PentMix.E) (s t : ℝ),
+  (t - s) ^ 2 * PentMix.Table.Vary.lineTri F a b s s t =
+    PentMix.Table.Vary.height F a b t - PentMix.Table.Vary.height F a b s - (t - s) * PentMix.Table.Vary.slope F a b s
+PentMix.Table.Vary.line_distinct : ∀ (F : C(PentMix.E, ℝ)) (a b : PentMix.E) (r s t : ℝ),
+  (s - r) * (t - s) * (t - r) * PentMix.Table.Vary.lineTri F a b r s t =
+    (t - s) * PentMix.Table.Vary.height F a b r - (t - r) * PentMix.Table.Vary.height F a b s +
+      (s - r) * PentMix.Table.Vary.height F a b t
+PentMix.Table.Vary.knots_eval : ∀ (F : C(PentMix.E, ℝ)) (a b : PentMix.E) {r s t : ℝ},
+  r ≠ s ∨ s ≠ t →
+    PentMix.Table.Vary.knots (PentMix.Table.Vary.height F a b) (PentMix.Table.Vary.slope F a b) r s t =
+      PentMix.Table.Vary.lineTri F a b r s t
+@PentMix.Table.Vary.Margin.side_rows : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ} {F : C(PentMix.E, ℝ)} {d : ℝ},
+  PentMix.Table.Vary.Margin n F d →
+    ∀ (w : PentMix.Table.Vary.SideRows p n),
+      MeasureTheory.volume.real PentMix.Table.S * (↑n * d) ≤
+        w.eval (PentMix.Table.Vary.heights F p) (PentMix.Table.Vary.slopes F p)
+@PentMix.Table.Vary.EdgeMixture.of_mix : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ},
+  PentMix.Table.Vary.ordered p →
+    PentMix.Table.Vary.center p = 0 → PentMix.Mix (PentMix.Table.Vary.polygon p) n → PentMix.Table.Vary.EdgeMixture n p
+@PentMix.Table.Vary.EdgeMixture.excludes : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ} {F : C(PentMix.E, ℝ)} {d : ℝ},
+  PentMix.Table.Vary.EdgeMixture n p →
+    0 < n →
+      PentMix.Table.Vary.Margin n F d →
+        0 < d → PentMix.Table.Vary.AllEdges F p → PentMix.Table.Vary.score F p ≤ 0 → False
+@PentMix.Table.Vary.strict_price : ∀ {n : ℕ} {P : Set PentMix.E},
+  3 ≤ n → PentMix.IsPentagon P → ¬PentMix.Published P n → ∃ p F d, PentMix.Table.Vary.StrictPrice n F p d
+@PentMix.Table.Vary.price_iff : ∀ {n : ℕ},
+  3 ≤ n → ((∃ P, PentMix.IsPentagon P ∧ ¬PentMix.Published P n) ↔ ∃ p F d, PentMix.Table.Vary.StrictPrice n F p d)
+@PentMix.Table.Vary.mixture_iff : ∀ {n : ℕ},
+  3 ≤ n →
+    ((∀ (P : Set PentMix.E), PentMix.IsPentagon P → PentMix.Published P n) ↔
+      ∀ (p : PentMix.Table.Vary.Corners),
+        PentMix.Table.Vary.ordered p → PentMix.Table.Vary.center p = 0 → PentMix.Table.Vary.EdgeMixture n p)
+PentMix.Table.Vary.mixtures_iff_all : PentMix.AllPentagons ↔
+  ∀ (n : ℕ),
+    3 ≤ n →
+      n ≤ 5 →
+        ∀ (p : PentMix.Table.Vary.Corners),
+          PentMix.Table.Vary.ordered p → PentMix.Table.Vary.center p = 0 → PentMix.Table.Vary.EdgeMixture n p
+@PentMix.Table.Vary.StrictPrice.side_data : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ} {F : C(PentMix.E, ℝ)} {d : ℝ},
+  PentMix.Table.Vary.StrictPrice n F p d → 0 < n → PentMix.Table.Vary.PositiveSides n p
+@PentMix.Table.Vary.side_test_of_weights : ∀ {p : PentMix.Table.Vary.Corners} {n m : ℕ}
+  (rows : Fin m → PentMix.Table.Vary.SideRows p n) (a : Fin m → ℝ),
+  (∀ (i : Fin m), 0 ≤ a i) →
+    (∃ i, 0 < a i) →
+      (∀ (H D : PentMix.Table.Vary.SideData), PentMix.Table.Vary.pinned H D → ∑ i, a i * (rows i).eval H D = 0) →
+        PentMix.Table.Vary.SideTest n p
+@PentMix.Table.Vary.PositiveSides.excludes : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ},
+  PentMix.Table.Vary.PositiveSides n p → ¬PentMix.Table.Vary.SideTest n p
+@PentMix.Table.Vary.strict_failure_iff : ∀ {n : ℕ},
+  3 ≤ n →
+    ((∃ P, PentMix.IsPentagon P ∧ ¬PentMix.Published P n) ↔
+      ∃ p,
+        PentMix.Table.Vary.ordered p ∧
+          PentMix.Table.Vary.center p = 0 ∧ ¬PentMix.Table.Vary.EdgeMixture n p ∧ PentMix.Table.Vary.PositiveSides n p)
+@PentMix.Table.Vary.solve_of_sides : ∀ {n : ℕ},
+  3 ≤ n →
+    (∀ (p : PentMix.Table.Vary.Corners),
+        PentMix.Table.Vary.ordered p →
+          PentMix.Table.Vary.center p = 0 → PentMix.Table.Vary.SideTest n p ∨ PentMix.Table.Vary.EdgeMixture n p) →
+      ∀ (P : Set PentMix.E), PentMix.IsPentagon P → PentMix.Published P n
+PentMix.Table.Vary.solve_all_of_sides : (∀ (n : ℕ),
+    3 ≤ n →
+      n ≤ 5 →
+        ∀ (p : PentMix.Table.Vary.Corners),
+          PentMix.Table.Vary.ordered p →
+            PentMix.Table.Vary.center p = 0 →
+              PentMix.Table.Vary.SideTest n p ∨ PentMix.Table.Vary.EdgeMixture n p ∨ PentMix.Table.Vary.Reject n p) →
+  PentMix.AllPentagons
+'PentMix.Table.Vary.through_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.line_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.edge_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.line_repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.line_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.knots_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Margin.side_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.EdgeMixture.of_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.EdgeMixture.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.strict_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.price_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.mixture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.mixtures_iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.StrictPrice.side_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.side_test_of_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.PositiveSides.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.strict_failure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.solve_of_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.solve_all_of_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PentMix.Table.Vary.edge_jets : ∀ {F : C(PentMix.E, ℝ)} {a b : PentMix.E},
+  PentMix.Table.Vary.EdgeZero F a b →
+    PentMix.Table.Vary.height F a b 0 = 0 ∧
+      PentMix.Table.Vary.slope F a b 0 = 0 ∧
+        PentMix.Table.Vary.height F a b 1 = 0 ∧ PentMix.Table.Vary.slope F a b 1 = 0
+PentMix.Table.Vary.line_first : ∀ (F : C(PentMix.E, ℝ)) (a b : PentMix.E) (s t : ℝ),
+  (t - s) * PentMix.Table.Vary.lineTri F a b 0 s t =
+    t * PentMix.Table.Vary.lineTri F a b 0 0 t - s * PentMix.Table.Vary.lineTri F a b 0 0 s
+PentMix.Table.Vary.through_zero : ∀ (F : C(PentMix.E, ℝ)) (a b : PentMix.E) (r s t : ℝ),
+  (t - s) * PentMix.Table.Vary.lineTri F a b r s t =
+    -s * PentMix.Table.Vary.lineTri F a b r s 0 + t * PentMix.Table.Vary.lineTri F a b r 0 t
+PentMix.Table.Vary.line_repeated : ∀ (F : C(PentMix.E, ℝ)) (a b : PentMix.E) (s t : ℝ),
+  (t - s) ^ 2 * PentMix.Table.Vary.lineTri F a b s s t =
+    PentMix.Table.Vary.height F a b t - PentMix.Table.Vary.height F a b s - (t - s) * PentMix.Table.Vary.slope F a b s
+PentMix.Table.Vary.line_distinct : ∀ (F : C(PentMix.E, ℝ)) (a b : PentMix.E) (r s t : ℝ),
+  (s - r) * (t - s) * (t - r) * PentMix.Table.Vary.lineTri F a b r s t =
+    (t - s) * PentMix.Table.Vary.height F a b r - (t - r) * PentMix.Table.Vary.height F a b s +
+      (s - r) * PentMix.Table.Vary.height F a b t
+PentMix.Table.Vary.repeated_eval : ∀ (F : C(PentMix.E, ℝ)) (a b : PentMix.E) {s t : ℝ},
+  s ≠ t →
+    PentMix.Table.Vary.repeated (PentMix.Table.Vary.height F a b) (PentMix.Table.Vary.slope F a b) s t =
+      PentMix.Table.Vary.lineTri F a b s s t
+PentMix.Table.Vary.knots_eval : ∀ (F : C(PentMix.E, ℝ)) (a b : PentMix.E) {r s t : ℝ},
+  r ≠ s ∨ s ≠ t →
+    PentMix.Table.Vary.knots (PentMix.Table.Vary.height F a b) (PentMix.Table.Vary.slope F a b) r s t =
+      PentMix.Table.Vary.lineTri F a b r s t
+@PentMix.Table.Vary.Margin.side_rows : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ} {F : C(PentMix.E, ℝ)} {d : ℝ},
+  PentMix.Table.Vary.Margin n F d →
+    ∀ (w : PentMix.Table.Vary.SideRows p n),
+      MeasureTheory.volume.real PentMix.Table.S * (↑n * d) ≤
+        w.eval (PentMix.Table.Vary.heights F p) (PentMix.Table.Vary.slopes F p)
+PentMix.Table.Vary.payment_eq : ∀ (F : C(PentMix.E, ℝ)) (p : PentMix.Table.Vary.Corners) (M : PentMix.Table.Vary.End2),
+  PentMix.Table.Vary.payment p M (PentMix.Table.Vary.heights F p) (PentMix.Table.Vary.slopes F p) =
+    PentMix.Table.Vary.speed F p ((PentMix.Table.Vary.atList p) M)
+@PentMix.Table.Vary.price_side_pos : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ} {F : C(PentMix.E, ℝ)} {d : ℝ},
+  PentMix.Table.Vary.ordered p →
+    0 < n →
+      0 < d →
+        PentMix.Table.Vary.Margin n F d →
+          ∀ (w : PentMix.Table.Vary.SideRows p n),
+            0 < w.eval (PentMix.Table.Vary.heights F p) (PentMix.Table.Vary.slopes F p)
+@PentMix.Table.Vary.fixed_of_weights : ∀ {p : PentMix.Table.Vary.Corners} {n m : ℕ}
+  (rows : Fin m → PentMix.Table.Vary.SideRows p n) (a : Fin m → ℝ),
+  (∀ (i : Fin m), 0 ≤ a i) →
+    (∃ i, 0 < a i) →
+      ∀ (M : PentMix.Table.Vary.End2),
+        (∀ (H D : PentMix.Table.Vary.SideData),
+            PentMix.Table.Vary.originZero H D → ∑ i, a i * (rows i).eval H D = PentMix.Table.Vary.payment p M H D) →
+          PentMix.Table.Vary.FixedSideTest n p
+@PentMix.Table.Vary.FixedSideTest.published : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ} [NeZero n],
+  PentMix.Table.Vary.FixedSideTest n p →
+    PentMix.Table.Vary.ordered p → PentMix.Table.Vary.center p = 0 → PentMix.Published (PentMix.Table.Vary.polygon p) n
+'PentMix.Table.Vary.edge_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.line_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.through_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.line_repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.line_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.repeated_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.knots_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Margin.side_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.payment_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.price_side_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.fixed_of_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.FixedSideTest.published' depends on axioms: [propext, Classical.choice, Quot.sound]
+PentMix.Table.Vary.line_difference : ∀ (F : C(PentMix.E, ℝ)) (a b : PentMix.E) {s t : ℝ},
+  s ≠ t →
+    PentMix.Table.Vary.lineTri F a b s s t + PentMix.Table.Vary.lineTri F a b s t t =
+      (PentMix.Table.Vary.slope F a b t - PentMix.Table.Vary.slope F a b s) / (t - s)
+@PentMix.Table.Vary.both_halves : ∀ {n : ℕ} (p : PentMix.Table.Vary.Corners) (w : PentMix.Table.Vary.ChordRow p n)
+  (F : C(PentMix.E, ℝ)),
+  w.initial.eval (PentMix.Table.Vary.heights F p) (PentMix.Table.Vary.slopes F p) +
+      w.finalRow.eval (PentMix.Table.Vary.heights F p) (PentMix.Table.Vary.slopes F p) =
+    w.eval (PentMix.Table.Vary.slopes F p)
+PentMix.Table.Vary.radial_eq : ∀ (p : PentMix.Table.Vary.Corners) (F : C(PentMix.E, ℝ)),
+  PentMix.Table.Vary.radial p (PentMix.Table.Vary.slopes F p) = PentMix.Table.Vary.coneSum p F
+@PentMix.Table.Vary.OrbitPrice.segment : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ} {F : C(PentMix.E, ℝ)} {d : ℝ},
+  PentMix.Table.Vary.OrbitPrice n p F d →
+    PentMix.Table.Vary.ordered p →
+      0 < n →
+        ∃ D,
+          (∀ (i : Fin 5), D i 0 = 0) ∧
+            PentMix.Table.Vary.radial p D = 0 ∧ ∀ (w : PentMix.Table.Vary.ChordRow p n), 0 < w.eval D
+@PentMix.Table.Vary.segment_certificate : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ} [NeZero n],
+  PentMix.Table.Vary.ordered p →
+    PentMix.Table.Vary.center p = 0 →
+      ∀ {ι : Type} [inst : Fintype ι] (w : ι → PentMix.Table.Vary.ChordRow p n) (a : ι → ℝ),
+        (∀ (i : ι), 0 ≤ a i) →
+          (∃ i, 0 < a i) →
+            (∀ (D : PentMix.Table.Vary.SideData),
+                (∀ (i : Fin 5), D i 0 = 0) → ∑ i, a i * (w i).eval D = PentMix.Table.Vary.radial p D) →
+              PentMix.Published (PentMix.Table.Vary.polygon p) n
+'PentMix.Table.Vary.line_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.both_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.radial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.OrbitPrice.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.segment_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PentMix.Table.Vary.Block.same : ∀ {N : ℕ} (r : Fin N → PentMix.E) (F : C(PentMix.E, ℝ)) {a b c x y z : Fin N},
+  PentMix.Table.Param.SkewFiveFast.isPerm3 (a, b, c) (x, y, z) = true →
+    PentMix.Table.tri F (r x) (r y) (r z) = PentMix.Table.tri F (r a) (r b) (r c)
+@PentMix.Table.Vary.Block.val_aggregate : ∀ {n m K : ℕ} (x y : ℝ) (w : Fin m → PentMix.Table.Param.Bi.Poly)
+  (z : Fin m → Fin n → PentMix.Table.Vary.Block.Key K) (k : PentMix.Table.Vary.Block.Key K),
+  PentMix.Table.Param.Bi.val x y (PentMix.Table.Vary.Block.aggregate w z k) =
+    PentMix.Table.Vary.Block.total (fun b => PentMix.Table.Param.Bi.val x y (w b)) z k
+@PentMix.Table.Vary.Block.collect : ∀ {n m K : ℕ} (w : Fin m → ℝ) (z : Fin m → Fin n → PentMix.Table.Vary.Block.Key K)
+  (g : PentMix.Table.Vary.Block.Key K → ℝ), ∑ b, w b * ∑ j, g (z b j) = ∑ k, PentMix.Table.Vary.Block.total w z k * g k
+PentMix.Table.Vary.Block.line_path : ∀ (F : C(PentMix.E, ℝ)), PentMix.Table.PathLaw (PentMix.Table.Vary.line F)
+@PentMix.Table.Vary.Block.row_sum : ∀ {n m N K : ℕ} (r : Fin N → PentMix.E) (F : C(PentMix.E, ℝ)) (e : Fin 5 → Fin N)
+  (T : Fin K → PentMix.Table.Vary.Block.Face N) (w : Fin m → ℝ) (z : Fin m → Fin n → PentMix.Table.Vary.Block.Key K)
+  (A B C : Fin m → Fin n → Fin N),
+  (∀ (b : Fin m) (j : Fin n),
+      PentMix.Table.Param.SkewFiveFast.isPerm3 (PentMix.Table.Vary.Block.read T e (z b j)) (A b j, B b j, C b j) =
+        true) →
+    ∑ b, w b * ∑ j, PentMix.Table.tri F (r (A b j)) (r (B b j)) (r (C b j)) =
+      ∑ k,
+        PentMix.Table.Vary.Block.total w z k * PentMix.Table.Vary.Block.face r (PentMix.Table.Vary.Block.read T e k) F
+PentMix.Table.Vary.Block.velocity_sum : ∀ (p : PentMix.Table.Vary.Corners) (F : C(PentMix.E, ℝ))
+  (M : PentMix.Table.Vary.End2),
+  ∑ i,
+      PentMix.Table.Vary.rate F (p i) (p (PentMix.Table.Rim.turn i)) (M (PentMix.Table.Vary.adjusted p i))
+        (M (PentMix.Table.Vary.adjusted p (PentMix.Table.Rim.turn i))) =
+    PentMix.Table.Vary.speed F p ((PentMix.Table.Vary.atList (PentMix.Table.Vary.adjusted p)) M)
+@PentMix.Table.Vary.Block.sum_sides : ∀ {N : ℕ} {p : PentMix.Table.Vary.Corners} (r : Fin N → PentMix.E)
+  (e : Fin 5 → Fin N),
+  (∀ (i : Fin 5), r (e i) = p i) →
+    ∀ (M : PentMix.Table.Vary.End2) (F : C(PentMix.E, ℝ)),
+      ∑ x,
+          PentMix.Table.Vary.Block.velocityAt p M x.1 x.2 *
+            PentMix.Table.Vary.Block.face r (PentMix.Table.Vary.Block.edgeFace e x.1 x.2) F =
+        PentMix.Table.Vary.speed F p ((PentMix.Table.Vary.atList (PentMix.Table.Vary.adjusted p)) M)
+@PentMix.Table.Vary.Block.sum_triangles : ∀ {N K : ℕ} {p : PentMix.Table.Vary.Corners} {a : ℝ} (r : Fin N → PentMix.E)
+  (T : Fin K → PentMix.Table.Vary.Block.Face N) (w : Fin K → ℝ) (F : C(PentMix.E, ℝ)),
+  (∀ (G : PentMix.E → PentMix.E → ℝ),
+      PentMix.Table.PathLaw G →
+        ∑ k, w k * PentMix.Table.Vary.Block.cycleSum r (T k) G =
+          a * PentMix.Table.boundary G (p 0) (p 1) (p 2) (p 3) (p 4)) →
+    ∑ k, PentMix.Table.Vary.Block.oriented r (T k) * w k * PentMix.Table.Vary.Block.face r (T k) F =
+      a * PentMix.Table.Vary.score F p
+@PentMix.Table.Vary.Block.verified : ∀ {n m N K : ℕ} {P : Set PentMix.E} {p : PentMix.Table.Vary.Corners} {a : ℝ}
+  [NeZero n],
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      ∀ (r : Fin N → PentMix.E) (e : Fin 5 → Fin N),
+        (∀ (i : Fin 5), r (e i) = p i) →
+          ∀ (T : Fin K → PentMix.Table.Vary.Block.Face N) (A B C : Fin m → Fin n → Fin N) (w : Fin m → ℝ)
+            (z : Fin m → Fin n → PentMix.Table.Vary.Block.Key K),
+            (∀ (b : Fin m), 0 ≤ w b) →
+              (∃ b, 0 < w b) →
+                (∀ (b : Fin m) (i : Fin n),
+                    PentMix.Table.Param.SkewFiveFast.isPerm3 (PentMix.Table.Vary.Block.read T e (z b i))
+                        (A b i, B b i, C b i) =
+                      true) →
+                  (∀ (b : Fin m), ∑ i, r (A b i) = n • PentMix.Table.Rim.mean p) →
+                    (∀ (b : Fin m), ∑ i, r (B b i) = n • PentMix.Table.Rim.mean p) →
+                      (∀ (b : Fin m), ∑ i, r (C b i) = n • PentMix.Table.Rim.mean p) →
+                        ∀ (v : Fin K → ℝ) (M : PentMix.Table.Vary.End2),
+                          (∀ (k : Fin K),
+                              PentMix.Table.Vary.Block.total w z (Sum.inl k) =
+                                PentMix.Table.Vary.Block.oriented r (T k) * v k) →
+                            (∀ (i : Fin 5) (j : Bool),
+                                PentMix.Table.Vary.Block.total w z (Sum.inr (i, j)) =
+                                  PentMix.Table.Vary.Block.velocityAt p M i j) →
+                              0 ≤ a →
+                                (∀ (G : PentMix.E → PentMix.E → ℝ),
+                                    PentMix.Table.PathLaw G →
+                                      ∑ k, v k * PentMix.Table.Vary.Block.cycleSum r (T k) G =
+                                        a * PentMix.Table.boundary G (p 0) (p 1) (p 2) (p 3) (p 4)) →
+                                  PentMix.Published P n
+'PentMix.Table.Vary.Block.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Block.val_aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Block.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Block.line_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Block.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Block.velocity_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Block.sum_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Block.sum_triangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Block.verified' depends on axioms: [propext, Classical.choice, Quot.sound]

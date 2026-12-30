@@ -421,3 +421,15 @@ OrbitOriginal
 OrbitOriginalAudit
 OrbitCosts
 OrbitCostsAudit
+EdgeEquivalent
+SideJet
+SideRows
+SideCriterion
+SideCriterionAudit
+OrbitSides
+OrbitSidesAudit
+ConeSegments
+ConeSegmentsAudit
+OrbitIncidence
+OrbitVerify
+OrbitVerifyAudit
