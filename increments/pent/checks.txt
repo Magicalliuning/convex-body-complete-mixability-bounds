@@ -2196,3 +2196,26 @@ PentMix.Table.Rim.filtered_density : ¬PentMix.AllPentagons ↔
 'PentMix.Table.Rim.filtered_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Rim.filtered_density' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Rim.returns_to_problem' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+c9759304ed57632d0479d450d5d51995582ca2530f5f5efff87392bc57d4ef8e  SkewFiveA2HalfData.lean
+d7b47bb07c04e58b82ce6880eecd5e534211a48a5306e4f5262b14d9d8448e71  SkewFiveA2Half.lean
+46148fb152e855ea27081929d821eb4d4c6a13ab5a556c2b5107cff883593964  SkewFiveA2HalfAudit.lean
+@PentMix.Table.Param.SkewFiveA2Half.a2half_open : ∀ {x y : ℝ},
+  0 < x →
+    0 < y →
+      PentMix.Published
+        (PentMix.Table.Param.Skew.beveled 1 (PentMix.Table.Param.SkewFiveA2Half.uHi x y)
+          (PentMix.Table.Param.SkewFiveA2Half.vHi y))
+        5
+@PentMix.Table.Param.SkewFiveA2Half.five_a2half_open : ∀ {u v : ℝ},
+  0 < u →
+    u < 1 →
+      1 / 2 < v →
+        v < 1 →
+          2 + v / 2 < PentMix.Table.Param.SkewFive.sx u v → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+@PentMix.Table.Param.SkewFiveA2Half.five_upper_square : ∀ {u v : ℝ},
+  1 / 2 ≤ u → u < 1 → 1 / 2 ≤ v → v < 1 → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+'PentMix.Table.Param.SkewFiveA2Half.a2half_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveA2Half.five_a2half_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveA2Half.five_upper_square' depends on axioms: [propext, Classical.choice, Quot.sound]

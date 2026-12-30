@@ -4,6 +4,8 @@ Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical expl
 
 Let K be a compact convex subset of the Euclidean plane with nonempty interior and exactly five extreme points. List them in counterclockwise order as a, b, c, d, e. Write g for the integral of the identity with respect to normalized area on K.
 
+[Five copies for all cuts with 1/2 ≤ u,v < 1](UpperSquare.md) includes unequal cut parameters arbitrarily close to the square. A two-variable certificate uses 17 blocks and 49 triangles.
+
 [Finite boundary columns](FiniteRim.md) removes the continuous site choices from the five-column sufficient criterion. A vertex has 10, 200 or 4000 candidate codes at three, four or five copies. The proof includes parallel-side degeneracies, ensures a valid choice always exists and retains the exact integer refutation criterion after screening.
 
 **Five columns on the boundary of any convex pentagon.** [One column through each vertex](Inscribed.md) exists for every count n ≥ 3. The three short counts each have a sufficient linear test on at most 5n labels. The universal linear inequalities remain open.
