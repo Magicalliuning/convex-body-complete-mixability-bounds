@@ -3174,3 +3174,97 @@ PentMix.Table.Param.SkewFiveGlobal.corner_iff : (∀ (P : Set PentMix.E),
 'PentMix.Table.Param.SkewFiveGlobal.all_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Param.SkewFiveGlobal.parallel_all_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Param.SkewFiveGlobal.corner_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+21775c9395e510136a228b2ddaaaf1b146a7e47f6590a5e6a761a1cbc03d940a  CenterList.lean
+55f1580e985d9caffc94af6568bb699c326d679756c36363653d0c1900f5efde  CenterMotion.lean
+469753bfed74b412e673aa8c30a35a599d9c5fbbdec27bcd7e496e1f5b297eb1  CenterPrice.lean
+cc3cb312cdf2bda4d0c49f565eb8299262e46eb054cbea3633f9d4b5ceb1ee27  StationaryEdges.lean
+0c4994924d0427ba0daed841af5d27b25d654f2ea17ec447d727ce5dcbe53f01  StationaryEdgesAudit.lean
+@PentMix.Table.Vary.center_eq : ∀ {P : Set PentMix.E} {p : PentMix.Table.Vary.Corners},
+  PentMix.IsPentagon P → PentMix.Table.Rim.ordered P p → PentMix.Table.Vary.center p = PentMix.centroid P
+@PentMix.Table.Vary.centered_valid : ∀ {p : PentMix.Table.Vary.Corners},
+  PentMix.Table.Vary.ordered p → PentMix.Table.Vary.centered p ∈ PentMix.Table.Vary.family
+@PentMix.Table.Vary.center_limit : ∀ {p : PentMix.Table.Vary.Corners},
+  p ∈ PentMix.Table.Vary.admissible →
+    PentMix.Table.Vary.area p ≠ 0 → PentMix.Table.Vary.centered p ∈ closure PentMix.Table.Vary.family
+@PentMix.Table.Vary.centered_moment : ∀ {p : PentMix.Table.Vary.Corners},
+  p ∈ closure PentMix.Table.Vary.family → ∀ (i : Fin 2), PentMix.Table.Vary.score (PentMix.Table.coord i) p = 0
+@PentMix.Table.Vary.Worst.positive : ∀ {p : PentMix.Table.Vary.Corners} {F : C(PentMix.E, ℝ)} {n : ℕ},
+  PentMix.Table.Vary.Worst n F p → 0 < PentMix.Table.Vary.area p
+@PentMix.Table.Vary.drift_formula : ∀ {p : PentMix.Table.Vary.Corners},
+  p ∈ closure PentMix.Table.Vary.family →
+    ∀ (v : PentMix.Table.Vary.Corners) (t : ℝ),
+      PentMix.Table.Vary.center (PentMix.Table.Vary.move p v t) = t • PentMix.Table.Vary.drift p v t
+@PentMix.Table.Vary.centered_move : ∀ {p : PentMix.Table.Vary.Corners},
+  p ∈ closure PentMix.Table.Vary.family →
+    ∀ (v : PentMix.Table.Vary.Corners) (t : ℝ),
+      PentMix.Table.Vary.centered (PentMix.Table.Vary.move p v t) =
+        PentMix.Table.Vary.move p (PentMix.Table.Vary.velocity p v t) t
+@PentMix.Table.Vary.two_sided_zero : ∀ {f : ℝ → ℝ}, ContinuousAt f 0 → (∀ᶠ (t : ℝ) in nhds 0, 0 ≤ t * f t) → f 0 = 0
+@PentMix.Table.Vary.Worst.stationary : ∀ {p v : PentMix.Table.Vary.Corners} {F : C(PentMix.E, ℝ)} {n : ℕ},
+  PentMix.Table.Vary.Worst n F p →
+    PentMix.Table.Vary.free p v → PentMix.Table.Vary.speed F p (PentMix.Table.Vary.velocity p v 0) = 0
+@PentMix.Table.Vary.Global.corrected : ∀ {F : C(PentMix.E, ℝ)} {n : ℕ},
+  PentMix.Table.Vary.Global n F → ∀ (a b : ℝ), PentMix.Table.Vary.Global n (PentMix.Table.Vary.corrected F a b)
+PentMix.Table.Vary.corrected_score : ∀ (F : C(PentMix.E, ℝ)) (p : PentMix.Table.Vary.Corners) (a b : ℝ),
+  PentMix.Table.Vary.score (PentMix.Table.Vary.corrected F a b) p =
+    PentMix.Table.Vary.score F p - a * PentMix.Table.Vary.score (PentMix.Table.coord 0) p -
+      b * PentMix.Table.Vary.score (PentMix.Table.coord 1) p
+PentMix.Table.Vary.velocity_rate : ∀ (F : C(PentMix.E, ℝ)) (p v : PentMix.Table.Vary.Corners),
+  PentMix.Table.Vary.speed F p (PentMix.Table.Vary.velocity p v 0) =
+    PentMix.Table.Vary.speed F p v - PentMix.Table.Vary.speed F p fun x => PentMix.Table.Vary.drift p v 0
+PentMix.Table.Vary.corrected_rate : ∀ (F : C(PentMix.E, ℝ)) (p v : PentMix.Table.Vary.Corners) (a b : ℝ),
+  PentMix.Table.Vary.speed (PentMix.Table.Vary.corrected F a b) p v =
+    PentMix.Table.Vary.speed F p v - a * PentMix.Table.Vary.speed (PentMix.Table.coord 0) p v -
+      b * PentMix.Table.Vary.speed (PentMix.Table.coord 1) p v
+@PentMix.Table.Vary.Worst.corrected_speed : ∀ {p v : PentMix.Table.Vary.Corners} {F : C(PentMix.E, ℝ)} {n : ℕ},
+  PentMix.Table.Vary.Worst n F p →
+    PentMix.Table.Vary.free p v → PentMix.Table.Vary.speed (PentMix.Table.Vary.calibrated p F) p v = 0
+@PentMix.Table.Vary.Worst.calibration : ∀ {p : PentMix.Table.Vary.Corners} {F : C(PentMix.E, ℝ)} {n : ℕ},
+  PentMix.Table.Vary.Worst n F p →
+    PentMix.Table.Vary.Global n (PentMix.Table.Vary.calibrated p F) ∧
+      PentMix.Table.Vary.score (PentMix.Table.Vary.calibrated p F) p < 0 ∧
+        ∀ (v : PentMix.Table.Vary.Corners),
+          PentMix.Table.Vary.free p v → PentMix.Table.Vary.speed (PentMix.Table.Vary.calibrated p F) p v = 0
+@PentMix.Table.Vary.free_of_ordered : ∀ {p : PentMix.Table.Vary.Corners},
+  PentMix.Table.Vary.ordered p → ∀ (v : PentMix.Table.Vary.Corners), PentMix.Table.Vary.free p v
+@PentMix.Table.Vary.first_edge : ∀ {p : PentMix.Table.Vary.Corners} {F : C(PentMix.E, ℝ)},
+  PentMix.Table.Vary.ordered p →
+    (∀ (v : PentMix.Table.Vary.Corners), PentMix.Table.Vary.speed F p v = 0) → PentMix.Table.Vary.EdgeZero F (p 0) (p 1)
+@PentMix.Table.Vary.all_edges : ∀ {p : PentMix.Table.Vary.Corners} {F : C(PentMix.E, ℝ)},
+  PentMix.Table.Vary.ordered p →
+    (∀ (v : PentMix.Table.Vary.Corners), PentMix.Table.Vary.speed F p v = 0) → PentMix.Table.Vary.AllEdges F p
+@PentMix.Table.Vary.Worst.critical : ∀ {p : PentMix.Table.Vary.Corners} {F : C(PentMix.E, ℝ)} {n : ℕ},
+  PentMix.Table.Vary.Worst n F p → PentMix.Table.Vary.Critical n (PentMix.Table.Vary.calibrated p F) p
+@PentMix.Table.Vary.Critical.returns : ∀ {p : PentMix.Table.Vary.Corners} {F : C(PentMix.E, ℝ)} {n : ℕ} [NeZero n],
+  PentMix.Table.Vary.Critical n F p →
+    ∀ {V : Set PentMix.Table.Vary.Corners},
+      IsOpen V →
+        p ∈ V →
+          ∃ q,
+            PentMix.Table.Vary.ordered q ∧
+              PentMix.Table.Vary.adjusted q ∈ V ∧
+                PentMix.IsPentagon (PentMix.Table.Vary.polygon q) ∧ ¬PentMix.Published (PentMix.Table.Vary.polygon q) n
+PentMix.Table.Vary.critical_iff : ¬PentMix.AllPentagons ↔ ∃ n, 3 ≤ n ∧ n ≤ 5 ∧ ∃ F p, PentMix.Table.Vary.Critical n F p
+'PentMix.Table.Vary.center_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.centered_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.center_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.centered_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Worst.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.drift_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.centered_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.two_sided_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Worst.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Global.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.corrected_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.velocity_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.corrected_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Worst.corrected_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Worst.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.free_of_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.first_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.all_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Worst.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Critical.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.critical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
