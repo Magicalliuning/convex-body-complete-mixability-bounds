@@ -4,6 +4,8 @@ Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical expl
 
 Let K be a compact convex subset of the Euclidean plane with nonempty interior and exactly five extreme points. List them in counterclockwise order as a, b, c, d, e. Write g for the integral of the identity with respect to normalized area on K.
 
+**All counts from ten on, for every convex pentagon.** [A finite test on the three barycentric weights](Ten.md) proves the ten-copy case. [A single rounding argument](PentEleven.lean) handles eleven and above. See the [Lean signature and axiom audit](PentTenAudit.lean).
+
 **Every convex pentagon at eleven copies and above.** [Odd numbers of remaining entries](Eleven.md) use the three-copy integral test on a centrally symmetric intersection. The argument covers arbitrary pentagons, with [the full signature](PentElevenAudit.lean) in dimension two.
 
 **All counts from twelve on, without shape restrictions.** [The two rounding cases](Twelve.md) cover every full-dimensional convex pentagon. At one common height, round three contact weights down for two reflected pairs or round them up for one. [The public signature](PentTwelveAudit.lean) uses the original uniform-area and complete-mixability definitions.

@@ -1402,3 +1402,62 @@ PentMix.Table.Reserve.eleven : ∀ (K : Set (EuclideanSpace ℝ (Fin 2))) (n : �
 'PentMix.Table.Reserve.at_least_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Reserve.odd_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.SymmetricTest.compact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+594b7417496778ea456a962b87c3f1d9fd863214f4e50d509e50ce636a5b6342  PentPrice.lean
+86db3c732f7955d9fb5baccced8830dd247979870d1e8aab761e1cdc6a96a08a  PentTen.lean
+632624df6611bc7f3ff885d90396e55bebb2c9412a61260c349d382aca6869de  PentTenAudit.lean
+1d353d62e9edae85bd5c9ebcf4ecf0406ccc1d0202b3e4e50818b9f9c093e189  TenJoint.lean
+@PentMix.Table.Reserve.cost_bound : ∀ {P : Set PentMix.E} {f : PentMix.E → ℝ} {A : Finset PentMix.E} {M : ℝ}
+  {n i j k r : ℕ} {a b c s : PentMix.E},
+  PentMix.Pair.Gap P n A f M →
+    a ∈ A →
+      b ∈ A →
+        c ∈ A →
+          2 ≤ r →
+            i + j + k + r = n →
+              i • a + j • b + k • c + (↑r / 2) • s = n • PentMix.centroid P →
+                ↑n * MeasureTheory.volume.real (PentMix.Pair.lens P s) < ↑r * MeasureTheory.volume.real P
+@PentMix.Table.Reserve.price_point : ∀ {P : Set PentMix.E} {a b : PentMix.E},
+  PentMix.IsPentagon P →
+    a ∈ P →
+      b ∈ P →
+        ∀ {x y d : ℝ},
+          0 < d →
+            PentMix.Table.Reserve.Price x y d →
+              ∃ z ∈ P,
+                ∀ (l : Fin 2),
+                  d * (z.ofLp l - (PentMix.centroid P).ofLp l) =
+                    x * (a.ofLp l - (PentMix.centroid P).ofLp l) + y * (b.ofLp l - (PentMix.centroid P).ofLp l)
+@PentMix.Table.Reserve.no_hit : ∀ {P : Set PentMix.E} {f : PentMix.E → ℝ} {A : Finset PentMix.E} {M : ℝ} {n i j k r : ℕ}
+  {a b c : PentMix.E} {u v w t : ℝ},
+  PentMix.Pair.Gap P n A f M →
+    a ∈ A →
+      b ∈ A →
+        c ∈ A →
+          u + v + w = 1 →
+            (∀ (l : Fin 2), u * a.ofLp l + v * b.ofLp l + w * c.ofLp l = (PentMix.centroid P).ofLp l) →
+              PentMix.Table.Reserve.Hit n u v w i j k r t → False
+@PentMix.Table.Reserve.weights_suffice : ∀ {P : Set PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P →
+    ∀ [NeZero n],
+      (∀ (u v w : ℝ), 0 ≤ u → u ≤ v → v ≤ w → u + v + w = 1 → PentMix.Table.Reserve.Covers n u v w) →
+        PentMix.Published P n
+PentMix.Table.Reserve.cover_ten : ∀ (u v w : ℝ),
+  0 ≤ u → u ≤ v → v ≤ w → u + v + w = 1 → PentMix.Table.Reserve.Covers 10 u v w
+PentMix.Table.Reserve.ten : ∀ (K : Set (EuclideanSpace ℝ (Fin 2))),
+  IsConvexBody K → (Set.extremePoints ℝ K).ncard = 5 → CompletelyMixable 10 (uniformOn K)
+PentMix.Table.Reserve.at_least_ten : ∀ (K : Set (EuclideanSpace ℝ (Fin 2))) (n : ℕ),
+  IsConvexBody K → (Set.extremePoints ℝ K).ncard = 5 → 10 ≤ n → CompletelyMixable n (uniformOn K)
+'PentMix.Table.Reserve.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Reserve.price_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Reserve.no_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Reserve.weights_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Reserve.cover_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Reserve.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Reserve.at_least_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentPentagon.ten_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Reserve.at_least_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Reserve.at_least_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Reserve.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.SymmetricTest.compact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
