@@ -2567,3 +2567,379 @@ Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c
 'PentMix.Table.Param.SkewFiveAX.ax_open' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Param.SkewFiveAX.five_ax_open' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Param.SkewFiveAX.five_lower_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+cad5760523efeb6ce29d602ab9fbd6e1f4cb87a3ef725fe8dbec9a502c098f21  OctBudget.lean
+67b6972334c1b3d7831e4ca2f3da1907e1950df141df174cb6710ac7d40d42d4  OctRound.lean
+90bd8921173ffe2305251ed83b991822efe66e3bb7ce845959a9c53734b48399  OctShape.lean
+62c446b9e5f7329dbc0beafccaec90aa088dcc76744dece27ceba73c0a714ad2  OctChoice.lean
+adaaed3b65f8033a0d98903245a87807904349784adc61e30b9c8e101c76c2aa  OctTail.lean
+648e2d227dab313d737e1e3523ffd5202bc4d162863f2706c595a9d0694bbb98  OctSide.lean
+d46c691e41ac5ffd36ef3fd8bb9152e2a67e412f8531c087e6aaac572169e6a0  OctBalance.lean
+00b102fcb8f86d422bb47b9c6ba975e59bfa9208b5b4ea17865bbe0fff8122b8  OctSpill.lean
+1961ae642f7019e5ddff7f49cdd004f2306eb4c1b983858f0ca4e1c835425539  OctClip.lean
+1c3bdd58ad9161bd0a8e8a787f4c0426988bba35ae29fd221ab170cca5dd2817  OctAlgebra.lean
+e8f92f55af782bb8b25510a56e0b946b177536bd00bb0604136ea9c51f608b15  OctIntegral.lean
+fe04f1f1d10e673f5e19fa79b33846c09c8332e6e28b4eb3151d5c51fb10a890  OctGeometry.lean
+607f29dc380be08532ccf1279b2194d7227cde453928dfa958589a6f72162bf7  OctDeficit.lean
+72103484d55ee3222017075098bf7987c59a0cd2860d28b660412a0240e422f6  OctCharge.lean
+51dc1a38e5640bfbcf9535199b71e98a07bdbd9795bb5dfe5e304a94a0595be3  PentOct.lean
+45263e877fb5995b7689deeeb8d9d6c356d54f6316d1a58dacd3cf43e5a7b819  PentOctAudit.lean
+@PentMix.Table.Eight.Excluded.side_range : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q x : ℝ},
+  PentMix.Table.Eight.Excluded P a b p q →
+    x ∈ PentMix.Table.Nine.sec P a b 0 → -PentMix.Table.Eight.leftEnd p q < x ∧ x < PentMix.Table.Eight.rightEnd p q
+@PentMix.Table.Eight.Excluded.independent : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q : ℝ},
+  PentMix.Table.Eight.Excluded P a b p q → PentMix.Table.det 0 (a - b) (b - PentMix.centroid P) ≠ 0
+@PentMix.Table.Eight.Excluded.band : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q : ℝ},
+  PentMix.Table.Eight.Excluded P a b p q → ∃ L R, PentMix.Table.Eight.Band P a b p q L R
+@PentMix.Table.Eight.Band.bounds : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q L R : ℝ},
+  PentMix.Table.Eight.Band P a b p q L R →
+    2 / 3 ≤ L + R ∧ L + R ≤ 20 / 21 ∧ 3 / 5 ≤ PentMix.Table.Eight.spanY p q ∧ PentMix.Table.Eight.spanY p q ≤ 1
+@PentMix.Table.Eight.Band.short_side : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q L R : ℝ},
+  PentMix.Table.Eight.Band P a b p q L R → L + R - (1 - (L + R)) * PentMix.Table.Eight.spanY p q ≤ 19 / 20 * (L + R)
+@PentMix.Table.Eight.Band.choice : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q L R : ℝ},
+  PentMix.Table.Eight.Band P a b p q L R →
+    ∃ s,
+      (s = PentMix.Table.Eight.aimL p ∨ s = PentMix.Table.Eight.aimR p) ∧
+        |s - PentMix.Table.Eight.shift L R (PentMix.Table.Eight.height p q)| ≤ PentMix.Table.Eight.allowance L R
+@PentMix.Table.Eight.Band.tail_width : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q t x z L R : ℝ},
+  PentMix.Table.Eight.Band P a b p q L R →
+    PentMix.Table.Eight.spanY p q + 1 / 15 ≤ t →
+      x ∈ PentMix.Table.Nine.sec P a b (-t) →
+        z ∈ PentMix.Table.Nine.sec P a b (-t) →
+          x ≤ z → z - x ≤ PentMix.Table.Eight.large L R * PentMix.Table.Eight.cap (PentMix.Table.Eight.spanY p q) t
+@PentMix.Table.Eight.Band.back_limit : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q t L R : ℝ},
+  PentMix.Table.Eight.Band P a b p q L R →
+    0 ≤ t →
+      0 < PentMix.Table.Eight.back P a b t →
+        PentMix.Table.Eight.back P a b t ≤ L + R - (1 - (L + R)) * t ∧
+          (PentMix.Table.Eight.spanY p q + 1 / 15 ≤ t →
+            PentMix.Table.Eight.back P a b t ≤
+              PentMix.Table.Eight.large L R * PentMix.Table.Eight.cap (PentMix.Table.Eight.spanY p q) t)
+@PentMix.Table.Eight.Band.paired_cap : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q t L R : ℝ},
+  PentMix.Table.Eight.Band P a b p q L R →
+    t ∈ Set.Icc (PentMix.Table.Eight.spanY p q) (PentMix.Table.Eight.spanY p q + 1 / 15) →
+      PentMix.Table.Eight.back P a b t +
+          PentMix.Table.Eight.back P a b (2 * (PentMix.Table.Eight.spanY p q + 1 / 15) - t) ≤
+        2 *
+            (PentMix.Table.Eight.large L R *
+              PentMix.Table.Eight.cap (PentMix.Table.Eight.spanY p q) (PentMix.Table.Eight.spanY p q + 1 / 15)) +
+          1 / 200
+@PentMix.Table.Eight.mass_ratio : ∀ {f g : ℝ → ℝ},
+  PentMix.Table.Chord.Side f →
+    PentMix.Table.Chord.Side g →
+      PentMix.Table.Chord.Opposite f g →
+        PentMix.Table.Chord.moment f = PentMix.Table.Chord.moment g →
+          4 * PentMix.Table.Chord.mass g ≤ 5 * PentMix.Table.Chord.mass f
+@PentMix.Table.Eight.head_estimate : ∀ {f : ℝ → ℝ} {B : ℝ},
+  PentMix.Table.Chord.Side f →
+    0 ≤ B →
+      B ≤ 2 * PentMix.Table.Chord.mass f → B - B ^ 2 / (4 * PentMix.Table.Chord.mass f) ≤ ∫ (t : ℝ) in Set.Icc 0 B, f t
+@PentMix.Table.Eight.scaled_width : ∀ {W : ℝ} {P : Set PentMix.E} {r s : PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.det 0 r s ≠ 0 →
+      PentMix.Table.Chord.width P (PentMix.centroid P) r s 0 = W →
+        0 < W →
+          PentMix.Table.Chord.Side
+            (PentMix.Table.Eight.unitWidth W (PentMix.Table.Chord.width P (PentMix.centroid P) r s))
+@PentMix.Table.Eight.Band.opposite : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q L R : ℝ},
+  PentMix.Table.Eight.Band P a b p q L R →
+    PentMix.Table.Chord.Opposite (PentMix.Table.Eight.unitWidth (L + R) (PentMix.Table.Eight.front P a b))
+      (PentMix.Table.Eight.unitWidth (L + R) (PentMix.Table.Eight.back P a b))
+@PentMix.Table.Eight.Band.moments : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q L R : ℝ},
+  PentMix.Table.Eight.Band P a b p q L R →
+    PentMix.Table.Chord.moment (PentMix.Table.Eight.unitWidth (L + R) (PentMix.Table.Eight.front P a b)) =
+      PentMix.Table.Chord.moment (PentMix.Table.Eight.unitWidth (L + R) (PentMix.Table.Eight.back P a b))
+@PentMix.Table.Eight.Band.area_bound : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q L R : ℝ},
+  PentMix.Table.Eight.Band P a b p q L R →
+    4 * (PentMix.Table.Eight.factor P a b * MeasureTheory.volume.real P) ≤
+      9 * PentMix.Table.Chord.mass (PentMix.Table.Eight.back P a b)
+@PentMix.Table.Eight.Band.head : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q L R : ℝ},
+  PentMix.Table.Eight.Band P a b p q L R →
+    (L + R) * PentMix.Table.Eight.spanY p q -
+        (L + R) ^ 2 * PentMix.Table.Eight.spanY p q ^ 2 /
+          (4 * PentMix.Table.Chord.mass (PentMix.Table.Eight.back P a b)) ≤
+      ∫ (t : ℝ) in Set.Icc 0 (PentMix.Table.Eight.spanY p q), PentMix.Table.Eight.back P a b t
+@PentMix.Table.Eight.paired_area : ∀ {f : ℝ → ℝ} {u m C : ℝ},
+  MeasureTheory.Integrable f MeasureTheory.volume →
+    u ≤ m → (∀ x ∈ Set.Icc u m, f x + f (2 * m - x) ≤ C) → ∫ (x : ℝ) in Set.Icc u (2 * m - u), f x ≤ (m - u) * C
+@PentMix.Table.Eight.Band.spill : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q L R : ℝ},
+  PentMix.Table.Eight.Band P a b p q L R →
+    ∫ (t : ℝ) in Set.Ici (PentMix.Table.Eight.spanY p q), PentMix.Table.Eight.back P a b t ≤
+      523 / 1000 * PentMix.Table.Eight.large L R + 1 / 3000
+@PentMix.Table.Eight.cut_iff : ∀ {P : Set PentMix.E} {a b : PentMix.E} {d s y x : ℝ},
+  x ∈ PentMix.Table.Eight.cut P a b s d y ↔
+    x ∈ PentMix.Table.Nine.sec P a b y ∧ s - x ∈ PentMix.Table.Nine.sec P a b (d - y)
+@PentMix.Table.Eight.Band.lens_interval : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q L R s y : ℝ},
+  PentMix.Table.Eight.Band P a b p q L R →
+    ∀ {u v : ℝ},
+      |s - PentMix.Table.Eight.shift L R (PentMix.Table.Eight.height p q)| ≤ PentMix.Table.Eight.allowance L R →
+        y ∈ Set.Icc (-PentMix.Table.Eight.spanY p q) (PentMix.Table.Eight.height p q / 2) →
+          PentMix.Table.Eight.lowX L y ≤ u →
+            v ≤ PentMix.Table.Eight.highX R y →
+              Set.Icc u v ⊆ PentMix.Table.Nine.sec P a b y →
+                v - u - PentMix.Table.Eight.loss L R (PentMix.Table.Eight.height p q) y ≤
+                  PentMix.Table.Eight.lengthAt P a b s (PentMix.Table.Eight.height p q) y
+@PentMix.Table.Eight.Band.lens_negative : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q L R s y : ℝ},
+  PentMix.Table.Eight.Band P a b p q L R →
+    |s - PentMix.Table.Eight.shift L R (PentMix.Table.Eight.height p q)| ≤ PentMix.Table.Eight.allowance L R →
+      y ∈ Set.Icc (-PentMix.Table.Eight.spanY p q) 0 →
+        PentMix.Table.Eight.front P a b y - PentMix.Table.Eight.loss L R (PentMix.Table.Eight.height p q) y ≤
+          PentMix.Table.Eight.lengthAt P a b s (PentMix.Table.Eight.height p q) y
+@PentMix.Table.Eight.Band.lens_positive : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q L R s y : ℝ},
+  PentMix.Table.Eight.Band P a b p q L R →
+    |s - PentMix.Table.Eight.shift L R (PentMix.Table.Eight.height p q)| ≤ PentMix.Table.Eight.allowance L R →
+      y ∈ Set.Icc 0 (PentMix.Table.Eight.height p q / 2) →
+        L + R + (1 - (L + R)) * y - PentMix.Table.Eight.loss L R (PentMix.Table.Eight.height p q) y ≤
+          PentMix.Table.Eight.lengthAt P a b s (PentMix.Table.Eight.height p q) y
+@PentMix.Table.Eight.cost_floor : ∀ {G B H L R : ℝ},
+  L + R ≤ 20 / 21 →
+    3 / 5 ≤ B →
+      B ≤ 1 →
+        2 / 3 ≤ L + R →
+          4 / 5 * (L + R) ≤ G →
+            (L + R) * B - (L + R) ^ 2 * B ^ 2 / (4 * G) ≤ H →
+              G - H ≤ 523 / 1000 * PentMix.Table.Eight.large L R + 1 / 3000 →
+                27 / 32 * G ≤
+                  2 * H + (1 / 3 - (L + R)) * (2 * B - 1) + (1 - (L + R)) * (1 - B) ^ 2 / 2 +
+                    (1 + B) * PentMix.Table.Eight.gain L R
+@PentMix.Table.Eight.section_integral : ∀ {L R d : ℝ} {f w : ℝ → ℝ} {B : ℝ},
+  0 ≤ B →
+    0 ≤ d →
+      d = 1 - B →
+        MeasureTheory.Integrable f MeasureTheory.volume →
+          MeasureTheory.Integrable w MeasureTheory.volume →
+            (∀ (t : ℝ), 0 ≤ f t) →
+              (∀ (t : ℝ), f (d - t) = f t) →
+                (∀ y ∈ Set.Icc (-B) 0, w y - PentMix.Table.Eight.loss L R d y ≤ f y) →
+                  (∀ y ∈ Set.Icc 0 (d / 2), L + R + (1 - (L + R)) * y - PentMix.Table.Eight.loss L R d y ≤ f y) →
+                    (2 * ∫ (t : ℝ) in Set.Icc 0 B, w (-t)) + (1 / 3 - (L + R)) * (2 * B - 1) +
+                          (1 - (L + R)) * (1 - B) ^ 2 / 2 +
+                        (1 + B) * PentMix.Table.Eight.gain L R ≤
+                      ∫ (y : ℝ), f y
+@PentMix.Table.Eight.Band.lower_lens : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q L R s : ℝ},
+  PentMix.Table.Eight.Band P a b p q L R →
+    |s - PentMix.Table.Eight.shift L R (PentMix.Table.Eight.height p q)| ≤ PentMix.Table.Eight.allowance L R →
+      3 * MeasureTheory.volume.real P ≤
+        8 *
+          MeasureTheory.volume.real
+            (PentMix.Pair.lens P (PentMix.Table.Eight.sumPoint P a b s (PentMix.Table.Eight.height p q)))
+@PentMix.Table.Eight.Band.alternative : ∀ {P : Set PentMix.E} {a b : PentMix.E} {p q L R : ℝ},
+  PentMix.Table.Eight.Band P a b p q L R →
+    ∃ s,
+      (s = PentMix.Table.Eight.aimL p ∨ s = PentMix.Table.Eight.aimR p) ∧
+        3 * MeasureTheory.volume.real P ≤
+          8 *
+            MeasureTheory.volume.real
+              (PentMix.Pair.lens P (PentMix.Table.Eight.sumPoint P a b s (PentMix.Table.Eight.height p q)))
+@PentMix.Table.Eight.strict_round : ∀ {u v w : ℝ} {n r : ℕ} {d : ℝ},
+  r + 2 ≤ n →
+    d ≤ 1 →
+      0 ≤ u →
+        0 ≤ v →
+          0 ≤ w →
+            u + v + w = ↑n - ↑r - d →
+              (∃ i j k, i + j + k + r + 2 = n ∧ ↑i ≤ u ∧ ↑j ≤ v ∧ ↑k ≤ w) ∨
+                ∃ i j k, i + j + k + r = n ∧ 0 < i ∧ 0 < j ∧ 0 < k ∧ u ≤ ↑i ∧ v ≤ ↑j ∧ w ≤ ↑k
+@PentMix.Table.Eight.choose_pivot : ∀ {u v w : ℝ} {n i j k : ℕ},
+  0 ≤ u →
+    u ≤ v →
+      v ≤ w →
+        u + v + w = 1 →
+          i + j + k + 2 = n →
+            (↑n - 2 - 1) * u ≤ ↑i →
+              (↑n - 2 - 1) * v ≤ ↑j →
+                (↑n - 2 - 1) * w ≤ ↑k →
+                  PentMix.Table.Eight.Excess n u v w i j k ∨
+                    PentMix.Table.Eight.Excess n v w u j k i ∨ PentMix.Table.Eight.Excess n w u v k i j
+@PentMix.Table.Eight.no_round_down : ∀ {P : Set PentMix.E} {A : Finset PentMix.E} {u v w : ℝ} {a b c : PentMix.E}
+  {n i j k : ℕ},
+  PentMix.Table.Eight.Scarce P n A →
+    a ∈ A →
+      b ∈ A →
+        c ∈ A →
+          PentMix.Pair.Aligned P a b c u v w →
+            i + j + k + 4 = n → ↑i ≤ (↑n - 2 - 1) * u → ↑j ≤ (↑n - 2 - 1) * v → ↑k ≤ (↑n - 2 - 1) * w → False
+@PentMix.Table.Eight.excluded : ∀ {P : Set PentMix.E} {A : Finset PentMix.E} {a b c : PentMix.E} {n i j k : ℕ},
+  PentMix.Table.Eight.Scarce P n A →
+    a ∈ A →
+      b ∈ A →
+        c ∈ A →
+          ∀ {r : ℕ} {x y t : ℝ},
+            2 ≤ r →
+              r ≤ 4 →
+                i + j + k + r = n →
+                  t ∈ Set.Icc (1 / 2) 2 →
+                    9 * ↑r ≤ 2 * 8 * (2 - t) ^ 2 →
+                      i • a + j • b + k • c +
+                            (↑r / 2) • PentMix.Table.Slide.ray P t (PentMix.Table.Nine.point P a b x y) =
+                          n • PentMix.centroid P →
+                        x ∉ PentMix.Table.Nine.sec P a b y
+@PentMix.Table.Eight.refute : ∀ {P : Set PentMix.E} {A : Finset PentMix.E} {a b c : PentMix.E} {u v w : ℝ}
+  {n i j k : ℕ},
+  PentMix.Table.Eight.Scarce P n A →
+    a ∈ A →
+      b ∈ A →
+        c ∈ A →
+          u + v + w = 1 →
+            (∀ (l : Fin 2), u * a.ofLp l + v * b.ofLp l + w * c.ofLp l = (PentMix.centroid P).ofLp l) →
+              0 < i → 0 < j → PentMix.Table.Eight.Excess n u v w i j k → False
+@PentMix.Table.Eight.area_alternative : ∀ {P : Set PentMix.E} {A : Finset PentMix.E} {n : ℕ},
+  8 ≤ n → PentMix.Table.Eight.Scarce P n A → False
+@PentMix.Table.Eight.reserve_exists : ∀ {P : Set PentMix.E} {A : Finset PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P →
+    8 ≤ n →
+      PentMix.Pair.Contacts P A →
+        ∃ a ∈ A,
+          ∃ b ∈ A,
+            ∃ c ∈ A,
+              ∃ i j k r,
+                2 ≤ r ∧
+                  r ≤ 4 ∧
+                    i + j + k + r = n ∧
+                      ∃ s,
+                        i • a + j • b + k • c + (↑r / 2) • s = n • PentMix.centroid P ∧
+                          ↑r * MeasureTheory.volume.real P ≤ 8 * MeasureTheory.volume.real (PentMix.Pair.lens P s)
+@PentMix.Table.Eight.deficit : ∀ {P : Set PentMix.E} {n : ℕ} [NeZero n] {ν : MeasureTheory.Measure PentMix.E}
+  [MeasureTheory.IsProbabilityMeasure ν],
+  PentMix.IsPentagon P →
+    (∀ᵐ (x : PentMix.E) ∂ν, x ∈ P) →
+      ∫ (x : PentMix.E), x ∂ν = PentMix.centroid P →
+        ENNReal.ofReal (8 / ↑n) • PentMix.uniformOn P ≤ ν →
+          ¬PentMix.Table.Nine.Pass ν n P (n • PentMix.centroid P) → ∃ A f M, PentMix.Table.Eight.Deficit P n A f M
+@PentMix.Table.Eight.repeat_bound : ∀ {P : Set PentMix.E} {f : PentMix.E → ℝ} {A : Finset PentMix.E} {M : ℝ}
+  {n i j k r : ℕ} {a b c s : PentMix.E},
+  PentMix.Table.Eight.Deficit P n A f M →
+    a ∈ A →
+      b ∈ A →
+        c ∈ A →
+          0 < r →
+            i + j + k + r + r = n →
+              i • a + j • b + k • c + r • s = n • PentMix.centroid P →
+                8 * MeasureTheory.volume.real (PentMix.Pair.lens P s) < 2 * ↑r * MeasureTheory.volume.real P
+@PentMix.Table.Eight.odd_bound : ∀ {P : Set PentMix.E} {f : PentMix.E → ℝ} {A : Finset PentMix.E} {M : ℝ}
+  {n i j k r : ℕ} {a b c s : PentMix.E},
+  PentMix.Table.Eight.Deficit P n A f M →
+    a ∈ A →
+      b ∈ A →
+        c ∈ A →
+          i + j + k + 3 + r + r = n →
+            i • a + j • b + k • c + (s + (1 / 2) • s) + r • s = n • PentMix.centroid P →
+              8 * MeasureTheory.volume.real (PentMix.Pair.lens P s) < (3 + 2 * ↑r) * MeasureTheory.volume.real P
+@PentMix.Table.Eight.cost_bound : ∀ {P : Set PentMix.E} {f : PentMix.E → ℝ} {A : Finset PentMix.E} {M : ℝ}
+  {n i j k r : ℕ} {a b c s : PentMix.E},
+  PentMix.Table.Eight.Deficit P n A f M →
+    a ∈ A →
+      b ∈ A →
+        c ∈ A →
+          2 ≤ r →
+            i + j + k + r = n →
+              i • a + j • b + k • c + (↑r / 2) • s = n • PentMix.centroid P →
+                8 * MeasureTheory.volume.real (PentMix.Pair.lens P s) < ↑r * MeasureTheory.volume.real P
+@PentMix.Table.Eight.Deficit.scarce : ∀ {P : Set PentMix.E} {f : PentMix.E → ℝ} {A : Finset PentMix.E} {M : ℝ} {n : ℕ},
+  PentMix.Table.Eight.Deficit P n A f M → PentMix.Table.Eight.Scarce P n A
+@PentMix.Table.Eight.robust_joint : ∀ {P : Set PentMix.E} {ν : MeasureTheory.Measure PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P →
+    8 ≤ n →
+      ∀ [MeasureTheory.IsProbabilityMeasure ν],
+        (∀ᵐ (x : PentMix.E) ∂ν, x ∈ P) →
+          ∫ (x : PentMix.E), x ∂ν = PentMix.centroid P →
+            ENNReal.ofReal (8 / ↑n) • PentMix.uniformOn P ≤ ν →
+              ∃ μ,
+                MeasureTheory.IsProbabilityMeasure μ ∧
+                  (∀ (i : Fin n), MeasureTheory.Measure.map (fun x => x i) μ = ν) ∧
+                    ∀ᵐ (x : Fin n → PentMix.E) ∂μ, ∑ i, x i = n • PentMix.centroid P
+@PentMix.Table.Eight.robust : ∀ {P : Set PentMix.E} {ν : MeasureTheory.Measure PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P →
+    8 ≤ n →
+      ∀ [MeasureTheory.IsProbabilityMeasure ν],
+        (∀ᵐ (x : PentMix.E) ∂ν, x ∈ P) →
+          ∫ (x : PentMix.E), x ∂ν = PentMix.centroid P →
+            ENNReal.ofReal (8 / ↑n) • PentMix.uniformOn P ≤ ν →
+              OMA.S_finance_convex_body_complete_mixability.CompletelyMixable n ν
+@PentMix.Table.Eight.uniform_joint : ∀ {P : Set PentMix.E} {n : ℕ}, PentMix.IsPentagon P → 8 ≤ n → PentMix.Mix P n
+@PentMix.Table.Eight.eight : ∀ {P : Set PentMix.E}, PentMix.IsPentagon P → PentMix.Published P 8
+PentMix.Table.Eight.from_eight : ∀ (K : Set (EuclideanSpace ℝ (Fin 2))) (n : ℕ),
+  OMA.S_finance_convex_body_complete_mixability.IsConvexBody K →
+    (Set.extremePoints ℝ K).ncard = 5 →
+      8 ≤ n →
+        OMA.S_finance_convex_body_complete_mixability.CompletelyMixable n
+          (OMA.S_finance_convex_body_complete_mixability.uniformOn K)
+PentMix.Table.Eight.joint_eight : ∀ (K : Set PentMix.E) (n : ℕ),
+  PentMix.IsPentagon K →
+    8 ≤ n →
+      ∃ μ,
+        MeasureTheory.IsProbabilityMeasure μ ∧
+          (∀ (i : Fin n),
+              MeasureTheory.Measure.map (fun x => x i) μ =
+                (MeasureTheory.volume K)⁻¹ • MeasureTheory.volume.restrict K) ∧
+            ∀ᵐ (x : Fin n → PentMix.E) ∂μ,
+              ∑ i, x i = n • ∫ (y : PentMix.E), y ∂(MeasureTheory.volume K)⁻¹ • MeasureTheory.volume.restrict K
+@PentMix.Table.Eight.mixture : ∀ {P : Set PentMix.E} {ν : MeasureTheory.Measure PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P →
+    8 ≤ n →
+      ∀ [MeasureTheory.IsProbabilityMeasure ν],
+        (∀ᵐ (x : PentMix.E) ∂ν, x ∈ P) →
+          ∫ (x : PentMix.E), x ∂ν = PentMix.centroid P →
+            ∀ {t : ℝ},
+              0 ≤ t →
+                t ≤ 1 - 8 / ↑n →
+                  ∃ μ,
+                    MeasureTheory.IsProbabilityMeasure μ ∧
+                      (∀ (i : Fin n),
+                          MeasureTheory.Measure.map (fun x => x i) μ =
+                            ENNReal.ofReal (1 - t) • PentMix.uniformOn P + ENNReal.ofReal t • ν) ∧
+                        ∀ᵐ (x : Fin n → PentMix.E) ∂μ, ∑ i, x i = n • PentMix.centroid P
+@PentMix.Table.Eight.one_ninth : ∀ {P : Set PentMix.E} {ν : MeasureTheory.Measure PentMix.E},
+  PentMix.IsPentagon P →
+    ∀ [MeasureTheory.IsProbabilityMeasure ν],
+      (∀ᵐ (x : PentMix.E) ∂ν, x ∈ P) →
+        ∫ (x : PentMix.E), x ∂ν = PentMix.centroid P →
+          OMA.S_finance_convex_body_complete_mixability.CompletelyMixable 9
+            (ENNReal.ofReal (8 / 9) • PentMix.uniformOn P + ENNReal.ofReal (1 / 9) • ν)
+'PentMix.Table.Eight.Excluded.side_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.Excluded.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.Excluded.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.Band.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.Band.short_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.Band.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.Band.tail_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.Band.back_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.Band.paired_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.mass_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.head_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.scaled_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.Band.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.Band.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.Band.area_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.Band.head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.paired_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.Band.spill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.cut_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.Band.lens_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.Band.lens_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.Band.lens_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.cost_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.section_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.Band.lower_lens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.Band.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.strict_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.choose_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.no_round_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.refute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.area_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.reserve_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.repeat_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.odd_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.Deficit.scarce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.robust_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.uniform_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.from_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.joint_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Eight.one_ninth' depends on axioms: [propext, Classical.choice, Quot.sound]

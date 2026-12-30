@@ -4,6 +4,8 @@ Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical expl
 
 Let K be a compact convex subset of the Euclidean plane with nonempty interior and exactly five extreme points. List them in counterclockwise order as a, b, c, d, e. Write g for the integral of the identity with respect to normalized area on K.
 
+**Every n ≥ 8 for every convex pentagon.** [The two possible three-entry sums](AllEight.md) give a larger reflection overlap in the remaining rounding case. The theorem also covers any probability law with the same centroid and support in P that dominates (8/n) times normalized area. At n = 9 this allows a 1/9 component of arbitrary same-centroid mass.
+
 [Five copies on 0 < u,v ≤ 6/25](LowerSquare.md) covers cuts arbitrarily close to the triangle limit, including unequal rates of approach. The proof uses two five-entry columns and 68 shared triangles.
 
 [A nine-copy mixture with a 1/36 arbitrary component](Mixture.md) records an explicit application of the earlier measure bound. The second law may have atoms and must have the same mean and be supported on the pentagon.
