@@ -2238,3 +2238,203 @@ b1ac8ff4a024b368066e67931d5215c10dfbe77bb6f2815602c5352df840126e  SkewFiveVStar.
 'PentMix.Table.Param.SkewFiveVStar.vstar_open' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Param.SkewFiveVStar.five_vstar_open' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Param.SkewFiveVStar.five_vstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+d9c7622d277f27b52758de193e564a5fdc3e57f4e270d469cb2847da47762920  PairedTriple.lean
+91e58233464b34c31f4190baf14eacc6af88875d527b522f1bf5cc502f6489dc  PairPenalty.lean
+5aa588d1b00b192fba3e327ab8a509073fc5e51c3336193cd92d2dadc3aef69c  PairAdvance.lean
+caa87ea604e981aca1b87f39261871efd0ed2053aaf9ddd0c27272353f00708b  PairAdvanceAudit.lean
+3235f3d21ede1e8eb2bdfb72475aa7599c1e5687aac700040ef717df93a9d389  TwoSite.lean
+e9de5cf61f0aac6985831c60d536aa8f1a62299d205e605fe00780ecb6e232bd  TwoSiteAudit.lean
+1255657c01636cad4ee26edb4b94999d92bffd656208f8664761645404f7b509  TripleRows.lean
+b8534e9efabc122f278fc7291b8a7906e605d872fd36b65f8b3b2e083d7ba580  TriplePick.lean
+0522fc6dd14f9ada3131ca6883a9e7631b0790282507e3a8594345a5ffafcb78  TriplePickAudit.lean
+@PentMix.Replace.compact_relation : ∀ {P : Set PentMix.E} {b : PentMix.E → PentMix.E},
+  IsCompact P → Continuous b → IsCompact (PentMix.Replace.relation P b)
+@PentMix.Replace.Bound.law : ∀ {P : Set PentMix.E} {b : PentMix.E → PentMix.E},
+  PentMix.Replace.Bound P b → PentMix.IsPentagon P → Continuous b → PentMix.Replace.Law P b
+@PentMix.Replace.Law.bound : ∀ {P : Set PentMix.E} {b : PentMix.E → PentMix.E},
+  PentMix.Replace.Law P b → PentMix.IsPentagon P → PentMix.Replace.Bound P b
+@PentMix.Replace.dual : ∀ {P : Set PentMix.E} {b : PentMix.E → PentMix.E},
+  PentMix.IsPentagon P → Continuous b → (PentMix.Replace.Law P b ↔ PentMix.Replace.Bound P b)
+@PentMix.Replace.back_iff : ∀ {P : Set PentMix.E},
+  PentMix.IsPentagon P → (PentMix.Replace.Law P (PentMix.Replace.back P) ↔ PentMix.Published P 3)
+@PentMix.Replace.penalty : ∀ {X : Type} [inst : TopologicalSpace X] {S : Set X},
+  IsCompact S →
+    ∀ {F r : X → ℝ},
+      Continuous F →
+        Continuous r → (∀ x ∈ S, 0 ≤ r x) → (∀ x ∈ S, r x = 0 → 0 < F x) → ∃ L, 0 ≤ L ∧ ∀ x ∈ S, 0 ≤ F x + L * r x
+@PentMix.Replace.penalize : ∀ {P : Set PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P →
+    ∀ (f : C(PentMix.E, ℝ)),
+      (∀ x ∈ PentMix.Dual.slice n P (n • PentMix.centroid P), 0 < ∑ i, f (x i)) →
+        ∃ L,
+          0 ≤ L ∧
+            ∀ (x : Fin n → PentMix.E),
+              (∀ (i : Fin n), x i ∈ P) → 0 ≤ ∑ i, f (x i) + L * ‖∑ i, x i - n • PentMix.centroid P‖
+@PentMix.Replace.envelope : ∀ {P : Set PentMix.E},
+  PentMix.IsPentagon P →
+    ∀ (f : C(PentMix.E, ℝ)) {L : ℝ},
+      0 ≤ L →
+        ∃ H,
+          (∀ (z a : PentMix.E), a ∈ P → ∀ b ∈ P, H z ≤ PentMix.Replace.cost f (PentMix.centroid P) L (a, b) z) ∧
+            ∀ (z : PentMix.E), ∃ a ∈ P, ∃ b ∈ P, H z = PentMix.Replace.cost f (PentMix.centroid P) L (a, b) z
+@PentMix.Replace.strict_failure : ∀ {P : Set PentMix.E} {n : ℕ} [NeZero n],
+  PentMix.IsPentagon P →
+    ¬PentMix.Mix P n →
+      ∃ f,
+        ∫ (x : PentMix.E), f x ∂PentMix.uniformOn P < 0 ∧
+          ∀ x ∈ PentMix.Dual.slice n P (n • PentMix.centroid P), 0 < ∑ i, f (x i)
+@PentMix.Replace.rest : ∀ {P : Set PentMix.E} {k : ℕ},
+  PentMix.IsPentagon P →
+    PentMix.Mix P (k + 1) →
+      ∀ (f H : C(PentMix.E, ℝ)) (L : ℝ),
+        (∀ (z : PentMix.E), ∃ a ∈ P, ∃ b ∈ P, H z = PentMix.Replace.cost f (PentMix.centroid P) L (a, b) z) →
+          (∀ (x : Fin (k + 2) → PentMix.E),
+              (∀ (i : Fin (k + 2)), x i ∈ P) → 0 ≤ ∑ i, f (x i) + L * ‖∑ i, x i - (k + 2) • PentMix.centroid P‖) →
+            0 ≤ ∫ (x : PentMix.E), H x ∂PentMix.uniformOn P + ↑k * ∫ (x : PentMix.E), f x ∂PentMix.uniformOn P
+@PentMix.Replace.step : ∀ {P : Set PentMix.E} {k : ℕ},
+  PentMix.IsPentagon P →
+    PentMix.Replace.Bound P (PentMix.Replace.forward P) → PentMix.Mix P (k + 1) → PentMix.Mix P (k + 2)
+@PentMix.Replace.advance : ∀ {P : Set PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P →
+    PentMix.Replace.Law P (PentMix.Replace.forward P) → 0 < n → PentMix.Published P n → PentMix.Published P (n + 1)
+@PentMix.Replace.all_of_triples : ∀ {P : Set PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Replace.Law P (PentMix.Replace.back P) →
+      PentMix.Replace.Law P (PentMix.Replace.forward P) → ∀ (n : ℕ), 3 ≤ n → PentMix.Published P n
+@PentMix.Replace.all_of_bounds : ∀ {P : Set PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Replace.Bound P (PentMix.Replace.back P) →
+      PentMix.Replace.Bound P (PentMix.Replace.forward P) → ∀ (n : ℕ), 3 ≤ n → PentMix.Published P n
+PentMix.Replace.reduces : (∀ (P : Set PentMix.E),
+    PentMix.IsPentagon P →
+      PentMix.Replace.Bound P (PentMix.Replace.back P) ∧ PentMix.Replace.Bound P (PentMix.Replace.forward P)) →
+  PentMix.AllPentagons
+@PentMix.Replace.residual : ∀ {P : Set PentMix.E},
+  PentMix.IsPentagon P →
+    ((∃ n, 3 ≤ n ∧ ¬PentMix.Published P n) ↔
+      ¬PentMix.Published P 3 ∨
+        ¬PentMix.Replace.Bound P (PentMix.Replace.forward P) ∧ (¬PentMix.Published P 4 ∨ ¬PentMix.Published P 5))
+'PentMix.Replace.compact_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.Bound.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.Law.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.back_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.penalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.strict_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.all_of_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.all_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PentMix.Replace.Minor.three : ∀ {P : Set PentMix.E} {f H : C(PentMix.E, ℝ)},
+  PentMix.Replace.Minor P f H →
+    PentMix.Replace.Finish3 P f H → ∀ x ∈ PentMix.Dual.slice 3 P (3 • PentMix.centroid P), 0 ≤ ∑ i, f (x i)
+@PentMix.Replace.Minor.four : ∀ {P : Set PentMix.E} {f H : C(PentMix.E, ℝ)},
+  PentMix.Replace.Minor P f H →
+    PentMix.Replace.Finish4 P H → ∀ x ∈ PentMix.Dual.slice 4 P (4 • PentMix.centroid P), 0 ≤ ∑ i, f (x i)
+@PentMix.Replace.Minor.five : ∀ {P : Set PentMix.E} {f H : C(PentMix.E, ℝ)},
+  PentMix.Replace.Minor P f H →
+    PentMix.Replace.Finish5 P f H → ∀ x ∈ PentMix.Dual.slice 5 P (5 • PentMix.centroid P), 0 ≤ ∑ i, f (x i)
+@PentMix.Replace.TwoSite.refutes : ∀ {P : Set PentMix.E},
+  PentMix.IsPentagon P → ∀ {n : ℕ}, PentMix.Replace.TwoSite P n → ¬PentMix.Published P n
+@PentMix.Replace.recover : ∀ {P : Set PentMix.E} {n : ℕ} [NeZero n],
+  PentMix.IsPentagon P →
+    ¬PentMix.Published P n →
+      ∃ f H L,
+        ∫ (x : PentMix.E), f x ∂PentMix.uniformOn P < 0 ∧
+          PentMix.Replace.Envelope P f H L ∧ PentMix.Replace.Penalized P n f L
+@PentMix.Replace.Envelope.three : ∀ {P : Set PentMix.E} {f H : C(PentMix.E, ℝ)} {L : ℝ},
+  PentMix.Replace.Envelope P f H L → PentMix.Replace.Penalized P 3 f L → PentMix.Replace.Finish3 P f H
+@PentMix.Replace.Envelope.four : ∀ {P : Set PentMix.E} {f H : C(PentMix.E, ℝ)} {L : ℝ},
+  PentMix.Replace.Envelope P f H L →
+    PentMix.Replace.Penalized P 4 f L →
+      PentMix.Replace.Minor P f (PentMix.Replace.oddPart P H) ∧ PentMix.Replace.Finish4 P (PentMix.Replace.oddPart P H)
+@PentMix.Replace.Envelope.five : ∀ {P : Set PentMix.E} {f H : C(PentMix.E, ℝ)} {L : ℝ},
+  PentMix.Replace.Envelope P f H L → PentMix.Replace.Penalized P 5 f L → PentMix.Replace.Finish5 P f H
+@PentMix.Replace.two_site_iff : ∀ {P : Set PentMix.E},
+  PentMix.IsPentagon P → ∀ {n : ℕ}, 3 ≤ n → n ≤ 5 → (¬PentMix.Published P n ↔ PentMix.Replace.TwoSite P n)
+@PentMix.Replace.all_iff_no_two_site : ∀ {P : Set PentMix.E},
+  PentMix.IsPentagon P → ((∀ (n : ℕ), 3 ≤ n → PentMix.Published P n) ↔ ¬∃ n, PentMix.Replace.TwoSite P n)
+'PentMix.Replace.Minor.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.Minor.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.Minor.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.TwoSite.refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.Envelope.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.Envelope.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.Envelope.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.two_site_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.all_iff_no_two_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PentMix.Replace.same_point : ∀ {g : PentMix.E} {a b c : Fin 3 → PentMix.E},
+  a 0 + a 1 = a 2 + g →
+    b 0 + b 1 = b 2 + g →
+      c 0 + c 1 = c 2 + g →
+        ∀ (u : PentMix.Table.R2),
+          PentMix.Table.pt (a 0) (b 0) (c 0) u + PentMix.Table.pt (a 1) (b 1) (c 1) u =
+            PentMix.Table.pt (a 2) (b 2) (c 2) u + g
+@PentMix.Replace.test_rows : ∀ {P : Set PentMix.E},
+  PentMix.IsPentagon P →
+    ∀ {f h : C(PentMix.E, ℝ)},
+      (∀ x ∈ P, ∀ y ∈ P, ∀ z ∈ P, x + y = PentMix.Replace.forward P z → 0 ≤ f x + f y + h z) →
+        ∀ {a b c : Fin 3 → PentMix.E},
+          a ∈ PentMix.Replace.relation P (PentMix.Replace.forward P) →
+            b ∈ PentMix.Replace.relation P (PentMix.Replace.forward P) →
+              c ∈ PentMix.Replace.relation P (PentMix.Replace.forward P) →
+                0 ≤
+                  PentMix.Table.tri f (a 0) (b 0) (c 0) + PentMix.Table.tri f (a 1) (b 1) (c 1) +
+                    PentMix.Table.tri h (a 2) (b 2) (c 2)
+@PentMix.Replace.bound_of_arrays : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E} {ι : Type} {r : ι → PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      (∀ (i : ι), r i ∈ P) →
+        ∀ {e : Fin 5 → ι},
+          (∀ (j : Fin 5), r (e j) = p j) →
+            PentMix.Replace.arrayTest r e (PentMix.centroid P) → PentMix.Replace.Bound P (PentMix.Replace.forward P)
+PentMix.Replace.size : Fintype.card PentMix.Replace.Site = 36 ∧ Fintype.card PentMix.Replace.Pick = 10 ^ 5 * 25 ^ 10
+@PentMix.Replace.exists_pick : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E},
+  PentMix.IsPentagon P → PentMix.Table.Rim.ordered P p → ∃ t, PentMix.Replace.valid p t
+@PentMix.Replace.jump_mem : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      ∀ (j : Fin 5) (ik : Fin 5 × Fin 5),
+        PentMix.Replace.jump p j ik ∈ P ∧ PentMix.Replace.jump p j ik + p j - PentMix.Table.Rim.mean p ∈ P
+@PentMix.Replace.site_mem : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      ∀ {t : PentMix.Replace.Pick},
+        PentMix.Replace.valid p t → ∀ (i : PentMix.Replace.Site), PentMix.Replace.site p t i ∈ P
+PentMix.Replace.pairCol_balanced : ∀ (p : Fin 5 → PentMix.E) (t : PentMix.Replace.Pick) (j : Fin 5),
+  PentMix.Replace.balanced (PentMix.Replace.site p t) (PentMix.Table.Rim.mean p) (PentMix.Replace.pairCol j)
+PentMix.Replace.fixedCol_balanced : ∀ (p : Fin 5 → PentMix.E) (t : PentMix.Replace.Pick) (j : PentMix.Replace.Site),
+  PentMix.Replace.balanced (PentMix.Replace.site p t) (PentMix.Table.Rim.mean p) (PentMix.Replace.fixedCol j)
+PentMix.Replace.jumpCol_balanced : ∀ (p : Fin 5 → PentMix.E) (t : PentMix.Replace.Pick) (j : PentMix.Replace.Jump),
+  PentMix.Replace.balanced (PentMix.Replace.site p t) (PentMix.Table.Rim.mean p) (PentMix.Replace.jumpCol j)
+@PentMix.Replace.Signed.law : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E},
+  PentMix.Replace.Signed p →
+    PentMix.IsPentagon P → PentMix.Table.Rim.ordered P p → PentMix.Replace.Law P (PentMix.Replace.forward P)
+@PentMix.Replace.two_tests : ∀ {P : Set PentMix.E} {p : Fin 5 → PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      PentMix.Table.Rim.Three p → PentMix.Replace.Signed p → ∀ (n : ℕ), 3 ≤ n → PentMix.Published P n
+PentMix.Replace.three_variables : (∀ (p : Fin 5 → PentMix.E),
+    PentMix.Table.CCW (p 0) (p 1) (p 2) (p 3) (p 4) → PentMix.Table.Rim.Three p ∧ PentMix.Replace.Signed p) →
+  PentMix.AllPentagons
+'PentMix.Replace.same_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.test_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.bound_of_arrays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.exists_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.jump_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.site_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.pairCol_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.fixedCol_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.jumpCol_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.Signed.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.two_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Replace.three_variables' depends on axioms: [propext, Classical.choice, Quot.sound]

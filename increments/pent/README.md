@@ -4,6 +4,8 @@ Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical expl
 
 Let K be a compact convex subset of the Euclidean plane with nonempty interior and exactly five extreme points. List them in counterclockwise order as a, b, c, d, e. Write g for the integral of the identity with respect to normalized area on K.
 
+[One pair inequality for all three short counts](TwoSites.md) gives an exact failure test with two continuous functions. Each inequality uses at most two free planar points. Separately, an auxiliary coupling with X+Y=Z+g raises any positive copy count by one. Two finite systems on triples now suffice for every count, with no separate search over four- or five-entry columns.
+
 [Five copies on the closed square 1/5 ≤ u,v ≤ 1/4](SmallSquare.md) covers unequal cuts below the prior 7/27 threshold with a 21-block, 43-triangle certificate.
 
 [Five copies for all cuts with 1/2 ≤ u,v < 1](UpperSquare.md) includes unequal cut parameters arbitrarily close to the square. A two-variable certificate uses 17 blocks and 49 triangles.
