@@ -1566,3 +1566,224 @@ PentMix.Table.Param.SkewRimCut.parallel_three : PentMix.Table.Param.SkewRimCut.N
 'PentMix.Table.Param.SkewRimCut.same_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Param.SkewRimCut.of_no_corner_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Param.SkewRimCut.parallel_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+a54cd458a42858e4bd6d155e3a1f9a551ec7ad7ca434c4aa05eef96d147e2976  SkewFiveBase.lean
+5506f7c7eb7ec5ac61d644a55ed785600d39a4f148e5ec33ddcd2c8f43b1012c  SkewCutRange.lean
+e4468d4bd2a2bad8fe1e05c2bad558fba6c5995f97a45289534dc32dd6a70296  SkewCutRangeAudit.lean
+2886d54e064d127e0181fa1e81226a9249a9e2d40f9b2a758f6f925efa849498  SkewStrip.lean
+d99a19cc91372779cbb697085fcaac9ad9e70cd8c9f298c73e41efe270166e51  SkewStripAudit.lean
+de4660a05a6becaf9cee946a890b0342970cceb67b7fd154753ebc38ca33154f  SkewFiveACData.lean
+e407614bc30090b0553dfbd0a501eadd00c60fca48e9f957cdcc888ac2f0c18a  SkewFiveFast.lean
+5961e19e3ec25702d71bd87791c66e438e39b6361dabb59de4ceef195d7e2edc  SkewFiveAC.lean
+ebcc693c7c712c458e5580c9d6cb7baa0cfb5c2ae66798f416d63910afd83cea  SkewFiveACAudit.lean
+5e2b671d2ac7542b3dd4c67d2df32257b765b6935dc6621e8e75e5db437078be  SkewFiveA2LoData.lean
+555fd668453b2840a28affa2e79bd9c118954e9c764d8f8f746ef53b135ddf20  SkewFiveA2Lo.lean
+e00a6a4d1acf334944bb10e18f03b98eed361464635e5e1378c8640a8c7fa667  SkewFiveA2LoAudit.lean
+c640202f23336e97c906920fb67d8fd3d6dbd6438ef5b74cbb3e04feed448673  SkewFiveA2MidData.lean
+7fd8958bf5f0b9a726798025302b86f648f6a19ecba4fa7e6a42ca0cfcb031b0  SkewFiveA2Mid.lean
+3b3fefbd6275daaca8d4342a85855ba8ddd6755c680a85423df83f6c53c52a92  SkewFiveA2MidAudit.lean
+c534d5c1f32af5facf3883934917e76bf53f4a88fdcf9a50dd49b2488013925a  SkewEither.lean
+0833c5a6c63d0ccaf52ecc9d4580e429e25ccd61863bebaf1fb0222ab36d6932  SkewEitherAudit.lean
+0e669be8d3252e2a098bd3d5ace08dd0b9f604531557580002e73dd20ee98749  SkewEight.lean
+a70075423a408c532c634ad6384a89fa52fc2d74394465f48c4e89ff59f792d0  SkewEightAudit.lean
+@PentMix.Table.Param.SkewCutRange.two_iff : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 → (PentMix.Table.Param.SkewFive.sx u v < 2 ↔ u * ((1 - v) * (4 + 5 * v)) < 1 + v - 5 * v ^ 2)
+@PentMix.Table.Param.SkewCutRange.low_cap : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 → v ∈ Set.Ioo 0 1 → PentMix.Table.Param.SkewFive.sx u v < 2 → u < 7 / 27
+PentMix.Table.Param.SkewCutRange.cap_attained : PentMix.Table.Param.SkewFive.sx (7 / 27) (1 / 10) = 2
+@PentMix.Table.Param.SkewCutRange.cap_at_tenth : ∀ {u : ℝ},
+  u ∈ Set.Ioo 0 1 → (PentMix.Table.Param.SkewFive.sx u (1 / 10) < 2 ↔ u < 7 / 27)
+@PentMix.Table.Param.SkewCutRange.low_quarter : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 → v ∈ Set.Ioo 0 1 → 1 / 5 ≤ v → PentMix.Table.Param.SkewFive.sx u v < 2 → u < 1 / 4
+@PentMix.Table.Param.SkewCutRange.mid_floor : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Icc (6 / 25) (1 / 2) → 1 / 4 ≤ u → v ≤ u → 2 + (v - 6 / 25) / 2 < PentMix.Table.Param.SkewFive.sx u v
+PentMix.Table.Param.SkewCutRange.nonempty_strip : 6 / 25 < 51 / 200 ∧
+  1 / 4 < 51 / 200 ∧ 51 / 200 < 7 / 27 ∧ PentMix.Table.Param.SkewFive.sx (51 / 200) (1 / 10) < 2
+'PentMix.Table.Param.SkewCutRange.two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewCutRange.low_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewCutRange.cap_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewCutRange.cap_at_tenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewCutRange.low_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewCutRange.mid_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewCutRange.nonempty_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PentMix.Table.Param.SkewStrip.strip_floor : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 → v ∈ Set.Ioo 0 1 → 6 / 25 ≤ u → 49 / 25 < PentMix.Table.Param.SkewFive.sx u v
+@PentMix.Table.Param.SkewStrip.high_pos : ∀ {v s : ℝ},
+  s < 2 → v ∈ Set.Ioo 0 (1 / 5) → 0 < PentMix.Table.Param.SkewStrip.high s v
+@PentMix.Table.Param.SkewStrip.inverse_mem : ∀ {v s : ℝ},
+  s ∈ Set.Ioo (49 / 25) 2 → v ∈ Set.Ioo 0 (1 / 5) → PentMix.Table.Param.SkewStrip.inverse s v ∈ Set.Ioo v 1
+@PentMix.Table.Param.SkewStrip.sx_identity : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      ∀ (s : ℝ),
+        3 * PentMix.Table.Param.SkewOut.denUV u v * (PentMix.Table.Param.SkewFive.sx u v - s) =
+          PentMix.Table.Param.SkewStrip.high s v * u - PentMix.Table.Param.SkewStrip.low s v
+@PentMix.Table.Param.SkewStrip.sx_inverse : ∀ {v s : ℝ},
+  s ∈ Set.Ioo (49 / 25) 2 →
+    v ∈ Set.Ioo 0 (1 / 5) → PentMix.Table.Param.SkewFive.sx (PentMix.Table.Param.SkewStrip.inverse s v) v = s
+@PentMix.Table.Param.SkewStrip.stripS_mem : ∀ {x : ℝ},
+  0 < x → PentMix.Table.Param.SkewStrip.stripS x ∈ Set.Ioo (49 / 25) 2
+@PentMix.Table.Param.SkewStrip.stripV_mem : ∀ {y : ℝ},
+  0 < y → PentMix.Table.Param.SkewStrip.stripV y ∈ Set.Ioo 0 (1 / 5)
+@PentMix.Table.Param.SkewStrip.stripU_mem : ∀ {x y : ℝ},
+  0 < x → 0 < y → PentMix.Table.Param.SkewStrip.stripU x y ∈ Set.Ioo (PentMix.Table.Param.SkewStrip.stripV y) 1
+@PentMix.Table.Param.SkewStrip.strip_sx : ∀ {x y : ℝ},
+  0 < x →
+    0 < y →
+      PentMix.Table.Param.SkewFive.sx (PentMix.Table.Param.SkewStrip.stripU x y)
+          (PentMix.Table.Param.SkewStrip.stripV y) =
+        PentMix.Table.Param.SkewStrip.stripS x
+@PentMix.Table.Param.SkewStrip.parametrizes : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 (1 / 5) →
+      PentMix.Table.Param.SkewFive.sx u v ∈ Set.Ioo (49 / 25) 2 →
+        ∃ x y, 0 < x ∧ 0 < y ∧ PentMix.Table.Param.SkewStrip.stripU x y = u ∧ PentMix.Table.Param.SkewStrip.stripV y = v
+'PentMix.Table.Param.SkewStrip.strip_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewStrip.high_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewStrip.inverse_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewStrip.sx_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewStrip.sx_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewStrip.stripS_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewStrip.stripV_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewStrip.stripU_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewStrip.strip_sx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewStrip.parametrizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PentMix.Table.Param.SkewFiveAC.ac_open : ∀ {x y : ℝ},
+  0 < x →
+    0 < y →
+      PentMix.Published
+        (PentMix.Table.Param.Skew.beveled 1 (PentMix.Table.Param.SkewFiveAC.uAC x y)
+          (PentMix.Table.Param.SkewFiveAC.vAC y))
+        5
+@PentMix.Table.Param.SkewFiveAC.five_ac_open : ∀ {u v : ℝ},
+  0 < u →
+    u < 1 →
+      0 < v →
+        v < 1 / 2 →
+          2 + v < PentMix.Table.Param.SkewFive.sx u v → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+@PentMix.Table.Param.SkewFiveAC.five_ac : ∀ {u v : ℝ},
+  0 < u →
+    u < 1 →
+      0 < v →
+        v ≤ 1 / 2 →
+          2 + v ≤ PentMix.Table.Param.SkewFive.sx u v → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+@PentMix.Table.Param.SkewFiveAC.five_ac_sym : ∀ {u v : ℝ},
+  0 < u →
+    u ≤ 1 / 2 →
+      0 < v →
+        v < 1 →
+          2 + u ≤ PentMix.Table.Param.SkewFive.sy u v → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+'PentMix.Table.Param.SkewFiveAC.ac_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveAC.five_ac_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveAC.five_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveAC.five_ac_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PentMix.Table.Param.SkewFiveA2Lo.a2lo_open : ∀ {x y : ℝ},
+  0 < x →
+    0 < y →
+      PentMix.Published
+        (PentMix.Table.Param.Skew.beveled 1 (PentMix.Table.Param.SkewFiveA2Lo.uLo x y)
+          (PentMix.Table.Param.SkewFiveA2Lo.vLo y))
+        5
+@PentMix.Table.Param.SkewFiveA2Lo.five_a2lo_open : ∀ {u v : ℝ},
+  0 < u →
+    u < 1 →
+      0 < v →
+        v < 6 / 25 →
+          2 < PentMix.Table.Param.SkewFive.sx u v →
+            PentMix.Table.Param.SkewFive.sx u v < 2 + v → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+@PentMix.Table.Param.SkewFiveA2Lo.five_a2lo : ∀ {u v : ℝ},
+  0 < u →
+    u < 1 →
+      0 < v →
+        v ≤ 6 / 25 →
+          2 ≤ PentMix.Table.Param.SkewFive.sx u v →
+            PentMix.Table.Param.SkewFive.sx u v ≤ 2 + v → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+'PentMix.Table.Param.SkewFiveA2Lo.a2lo_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveA2Lo.five_a2lo_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveA2Lo.five_a2lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PentMix.Table.Param.SkewFiveA2Mid.a2mid_open : ∀ {x y : ℝ},
+  0 < x →
+    0 < y →
+      PentMix.Published
+        (PentMix.Table.Param.Skew.beveled 1 (PentMix.Table.Param.SkewFiveA2Mid.uMid x y)
+          (PentMix.Table.Param.SkewFiveA2Mid.vMid y))
+        5
+@PentMix.Table.Param.SkewFiveA2Mid.five_a2mid_open : ∀ {u v : ℝ},
+  0 < u →
+    u < 1 →
+      6 / 25 < v →
+        v < 1 / 2 →
+          2 + (v - 6 / 25) / 2 < PentMix.Table.Param.SkewFive.sx u v →
+            PentMix.Table.Param.SkewFive.sx u v < 2 + v → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+@PentMix.Table.Param.SkewFiveA2Mid.five_a2mid : ∀ {u v : ℝ},
+  0 < u →
+    u < 1 →
+      6 / 25 ≤ v →
+        v ≤ 1 / 2 →
+          2 + (v - 6 / 25) / 2 ≤ PentMix.Table.Param.SkewFive.sx u v →
+            PentMix.Table.Param.SkewFive.sx u v ≤ 2 + v → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+'PentMix.Table.Param.SkewFiveA2Mid.a2mid_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveA2Mid.five_a2mid_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveA2Mid.five_a2mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PentMix.Table.Param.SkewEither.long_short_five : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 → v ≤ u → 7 / 27 ≤ u → v ≤ 1 / 2 → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+@PentMix.Table.Param.SkewEither.corner_five : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 → 1 / 2 < u → v * (1 + u) < u → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+@PentMix.Table.Param.SkewEither.three_or_five : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 3 ∨
+        PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+@PentMix.Table.Param.SkewEither.mixed_counts : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      v ≤ u →
+        7 / 27 ≤ u →
+          v ≤ 1 / 2 →
+            u ≤ 1 / 2 ∨ u ≤ v * (1 + u) →
+              ∀ (n : ℕ), 3 ≤ n → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) n
+@PentMix.Table.Param.SkewEither.affine_three_or_five : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      ∀ (o r s : PentMix.E),
+        PentMix.Table.det 0 r s ≠ 0 →
+          PentMix.Published (PentMix.Table.hull5 o (o + r) (o + r + u • s) (o + v • r + s) (o + s)) 3 ∨
+            PentMix.Published (PentMix.Table.hull5 o (o + r) (o + r + u • s) (o + v • r + s) (o + s)) 5
+@PentMix.Table.Param.SkewEither.parallel_three_or_five : ∀ {P : Set PentMix.E} {a b c d e : PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Cycle P a b c d e →
+      PentMix.Table.Param.Skew.Pairs a b c d e → PentMix.Published P 3 ∨ PentMix.Published P 5
+@PentMix.Table.Param.SkewEither.common_counts : ∀ {P : Set PentMix.E},
+  PentMix.Mix P 4 →
+    PentMix.Mix P 3 ∨ PentMix.Mix P 5 → ∀ (n : ℕ), n = 4 ∨ n = 8 ∨ n = 9 ∨ n = 10 ∨ 12 ≤ n → PentMix.Mix P n
+@PentMix.Table.Param.SkewEither.parallel_counts : ∀ {P : Set PentMix.E} {a b c d e : PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Cycle P a b c d e →
+      PentMix.Table.Param.Skew.Pairs a b c d e →
+        ∀ (n : ℕ),
+          n = 4 ∨ n = 8 ∨ n = 9 ∨ n = 10 ∨ 12 ≤ n →
+            OMA.S_finance_convex_body_complete_mixability.CompletelyMixable n
+              (OMA.S_finance_convex_body_complete_mixability.uniformOn P)
+'PentMix.Table.Param.SkewEither.long_short_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewEither.corner_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewEither.three_or_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewEither.mixed_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewEither.affine_three_or_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewEither.parallel_three_or_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewEither.common_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewEither.parallel_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PentMix.Table.Param.SkewEither.from_eight : ∀ (P : Set (EuclideanSpace ℝ (Fin 2))) (n : ℕ),
+  OMA.S_finance_convex_body_complete_mixability.IsConvexBody P →
+    (Set.extremePoints ℝ P).ncard = 5 →
+      ∀ {a b c d e : PentMix.E},
+        PentMix.Table.Cycle P a b c d e →
+          PentMix.Table.Param.Skew.Pairs a b c d e →
+            8 ≤ n →
+              OMA.S_finance_convex_body_complete_mixability.CompletelyMixable n
+                (OMA.S_finance_convex_body_complete_mixability.uniformOn P)
+'PentMix.Table.Param.SkewEither.from_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
