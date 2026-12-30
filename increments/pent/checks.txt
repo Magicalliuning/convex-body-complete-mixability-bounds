@@ -2219,3 +2219,22 @@ d7b47bb07c04e58b82ce6880eecd5e534211a48a5306e4f5262b14d9d8448e71  SkewFiveA2Half
 'PentMix.Table.Param.SkewFiveA2Half.a2half_open' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Param.SkewFiveA2Half.five_a2half_open' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Param.SkewFiveA2Half.five_upper_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+3be0b99e0e176597d61c5618db679bc2009ba865a2144ca0640954c65a31a49b  SkewFiveVStarData.lean
+b1ac8ff4a024b368066e67931d5215c10dfbe77bb6f2815602c5352df840126e  SkewFiveVStar.lean
+17cf881ad0f84c776924a8006e32d3ff03aaf169506475047dbc321484947e85  SkewFiveVStarAudit.lean
+@PentMix.Table.Param.SkewFiveVStar.vstar_open : ∀ {x y : ℝ},
+  0 < x →
+    0 < y →
+      PentMix.Published
+        (PentMix.Table.Param.Skew.beveled 1 (PentMix.Table.Param.SkewFiveVStar.uVS x)
+          (PentMix.Table.Param.SkewFiveVStar.vVS y))
+        5
+@PentMix.Table.Param.SkewFiveVStar.five_vstar_open : ∀ {u v : ℝ},
+  1 / 5 < u → u < 1 / 4 → 1 / 5 < v → v < 1 / 4 → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+@PentMix.Table.Param.SkewFiveVStar.five_vstar : ∀ {u v : ℝ},
+  1 / 5 ≤ u → u ≤ 1 / 4 → 1 / 5 ≤ v → v ≤ 1 / 4 → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+'PentMix.Table.Param.SkewFiveVStar.vstar_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveVStar.five_vstar_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveVStar.five_vstar' depends on axioms: [propext, Classical.choice, Quot.sound]
