@@ -2547,3 +2547,23 @@ Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c
         ∫ (x : E), x ∂ν = centroid P →
           CompletelyMixable 9 (ENNReal.ofReal (35 / 36) • uniformOn P + ENNReal.ofReal (1 / 36) • ν)
 'PentMix.Table.Nine.one_in_thirty_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+275f50acb1801f0f1d779af2fb145096ad7e79c870544102361d0d6e16eed0c8  SkewFiveAXData.lean
+26e6bd47a354b2faee56c08395736dc62167b9c051b86452423902ad46931687  SkewAxis.lean
+62a58931dfc23c1a610f06f33dbaac3f314bd095bf1c320e05259fcb16e8fa46  SkewFiveAX.lean
+3a03e3ec67762c9a96b2824c4611fbfd3b2055bc3f1d74f2cba1e76a798017cd  SkewFiveAXAudit.lean
+@PentMix.Table.Param.SkewFiveAX.ax_open : ∀ {x y : ℝ},
+  0 < x →
+    0 < y →
+      PentMix.Published
+        (PentMix.Table.Param.Skew.beveled 1 (PentMix.Table.Param.SkewFiveAX.uAX x)
+          (PentMix.Table.Param.SkewFiveAX.vAX x y))
+        5
+@PentMix.Table.Param.SkewFiveAX.five_ax_open : ∀ {u v : ℝ},
+  0 < v → v < u → u < 6 / 25 → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+@PentMix.Table.Param.SkewFiveAX.five_lower_square : ∀ {u v : ℝ},
+  0 < u → u ≤ 6 / 25 → 0 < v → v ≤ 6 / 25 → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+'PentMix.Table.Param.SkewFiveAX.ax_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveAX.five_ax_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveAX.five_lower_square' depends on axioms: [propext, Classical.choice, Quot.sound]
