@@ -2943,3 +2943,46 @@ PentMix.Table.Eight.joint_eight : ∀ (K : Set PentMix.E) (n : ℕ),
 'PentMix.Table.Eight.joint_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Eight.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Eight.one_ninth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+bbe45c60bb51ef44b7133294fbcd50ad70dc6b514e0421d8aa74ca17c6af354b  SkewFiveAlmost.lean
+659eecf778012c61a545f14346ef13b1642242de3cf077625915fb02b5014d49  SkewFiveAlmostAudit.lean
+@PentMix.Table.Param.SkewFiveAlmost.separate : ∀ {u v : ℝ},
+  ¬(PentMix.Table.Param.SkewFiveAlmost.Strip u v ∧ PentMix.Table.Param.SkewFiveAlmost.Tip u v)
+@PentMix.Table.Param.SkewFiveAlmost.ordered : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      v ≤ u →
+        ¬PentMix.Table.Param.SkewFiveAlmost.Strip u v → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+@PentMix.Table.Param.SkewFiveAlmost.three_off_tip : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      v ≤ u → ¬PentMix.Table.Param.SkewFiveAlmost.Tip u v → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 3
+@PentMix.Table.Param.SkewFiveAlmost.ordered_failure : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      v ≤ u →
+        ((∃ n, 3 ≤ n ∧ ¬PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) n) ↔
+          PentMix.Table.Param.SkewFiveAlmost.Tip u v ∧ ¬PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 3 ∨
+            PentMix.Table.Param.SkewFiveAlmost.Strip u v ∧
+              ¬PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5)
+@PentMix.Table.Param.SkewFiveAlmost.away : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      v ≤ u →
+        ¬PentMix.Table.Param.SkewFiveAlmost.Strip u v →
+          ¬PentMix.Table.Param.SkewFiveAlmost.Tip u v →
+            ∀ (n : ℕ), 3 ≤ n → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) n
+@PentMix.Table.Param.SkewFiveAlmost.lower_all : ∀ {u v : ℝ},
+  u ∈ Set.Ioc 0 (6 / 25) →
+    v ∈ Set.Ioc 0 (6 / 25) → ∀ (n : ℕ), 3 ≤ n → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) n
+@PentMix.Table.Param.SkewFiveAlmost.upper_all : ∀ {u v : ℝ},
+  u ∈ Set.Ico (1 / 2) 1 →
+    v ∈ Set.Ico (1 / 2) 1 → ∀ (n : ℕ), 3 ≤ n → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) n
+'PentMix.Table.Param.SkewFiveAlmost.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveAlmost.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveAlmost.three_off_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveAlmost.ordered_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveAlmost.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveAlmost.lower_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveAlmost.upper_all' depends on axioms: [propext, Classical.choice, Quot.sound]
