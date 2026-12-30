@@ -3568,3 +3568,200 @@ PentMix.Table.Diagonal.solve : (∀ (p : Fin 5 → PentMix.E),
 'PentMix.Table.Diagonal.five' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Diagonal.same_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Diagonal.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+aa1acd7498bb533a35dc4b690c2a3cc0e91ca826b43729e3177dccc200951b5c  MarginFloor.lean
+ac37655c1c828e6a761a14f4ed8fbf9b70ded52ad4cc97c229c3cbfd08efc847  LinearImages.lean
+77a677dd7695811df3b432d39e194a2f103bcf883ccf38ec0ee17f5ee8fa6d5f  OrbitMinimum.lean
+bd6b5ec22ad111f31cc6ab322ff3d121b0878768c4e60dd4248b7a14481b7032  EdgeMixture.lean
+cf4a290991fc3d879d1b22c80aabf391b3fed95a5aa51ea9ea562cdf00c78ffa  OrbitLaw.lean
+1ada9fd9ced378d063bc0342fc127e39de743ec7f4532ddb6967cdb52efb4423  OrbitLawAudit.lean
+1bd1dad2ec98b1898d2bf89eb73b040378026db18183483f04465e67f5868c0f  OrbitOriginal.lean
+b268d8ec1819b30b2cbaa17b3fddc8f03cb316b83b3438c346c2ffd69d6c15a6  OrbitOriginalAudit.lean
+b56e28ee60f99c490024e7439c964bd055848ae2f1e39739658a3b075237daef  OrbitCosts.lean
+6a139167b6cf53cf44454f9cbfec7fbf925d625f03ace27308761a872fb6f987  OrbitCostsAudit.lean
+@PentMix.Table.Vary.Margin.correct : ∀ {n : ℕ} {F : C(PentMix.E, ℝ)} {d : ℝ},
+  PentMix.Table.Vary.Margin n F d → ∀ (a b : ℝ), PentMix.Table.Vary.Margin n (PentMix.Table.Vary.corrected F a b) d
+@PentMix.Table.Vary.Witness.raise : ∀ {P : Set PentMix.E} {n : ℕ} {F : C(PentMix.E, ℝ)},
+  PentMix.Table.Vary.Witness P n F →
+    PentMix.IsPentagon P →
+      ∃ d,
+        0 < d ∧
+          PentMix.Table.Vary.Witness P n (PentMix.Table.Vary.liftPrice F d) ∧
+            PentMix.Table.Vary.Margin n (PentMix.Table.Vary.liftPrice F d) d
+@PentMix.Table.Vary.Worst.least_corrected : ∀ {n : ℕ} {p : PentMix.Table.Vary.Corners} {F : C(PentMix.E, ℝ)},
+  PentMix.Table.Vary.Worst n F p → PentMix.Table.Vary.LeastScore (PentMix.Table.Vary.calibrated p F) p
+@PentMix.Table.Vary.strong_minimum : ∀ {P : Set PentMix.E} {n : ℕ} [NeZero n],
+  PentMix.IsPentagon P →
+    ¬PentMix.Published P n →
+      ∃ p F d,
+        PentMix.Table.Vary.Critical n F p ∧ PentMix.Table.Vary.LeastScore F p ∧ 0 < d ∧ PentMix.Table.Vary.Margin n F d
+@PentMix.Table.Vary.aggregate_uniform : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ},
+  PentMix.Table.Vary.ordered p →
+    PentMix.Table.Vary.center p = 0 →
+      PentMix.Mix (PentMix.Table.Vary.polygon p) n →
+        PentMix.Table.Vary.Aggregate n p fun H =>
+          ↑n * (MeasureTheory.volume.real (PentMix.Table.Vary.polygon p))⁻¹ * PentMix.Table.Vary.score H p
+@PentMix.Table.Vary.Aggregate.positive : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ} {F : C(PentMix.E, ℝ)} {d : ℝ}
+  {Q : C(PentMix.E, ℝ) → ℝ},
+  PentMix.Table.Vary.Aggregate n p Q → 0 < n → PentMix.Table.Vary.Margin n F d → 0 < d → 0 < Q F
+PentMix.Table.Vary.image_det : ∀ (L : PentMix.Table.Vary.End2) (x y z : PentMix.E),
+  PentMix.Table.det (L x) (L y) (L z) = PentMix.Table.Vary.jac L * PentMix.Table.det x y z
+PentMix.Table.Vary.image_score : ∀ (L : PentMix.Table.Vary.End2) (p : PentMix.Table.Vary.Corners) (F : C(PentMix.E, ℝ)),
+  PentMix.Table.Vary.score F ((PentMix.Table.Vary.atList p) L) =
+    PentMix.Table.Vary.jac L * PentMix.Table.Vary.score (PentMix.Table.Vary.pull L F) p
+@PentMix.Table.Vary.image_order : ∀ {p : PentMix.Table.Vary.Corners} {L : PentMix.Table.Vary.End2},
+  PentMix.Table.Vary.ordered p →
+    0 < PentMix.Table.Vary.jac L → PentMix.Table.Vary.ordered ((PentMix.Table.Vary.atList p) L)
+@PentMix.Table.Vary.image_mean : ∀ {L : PentMix.Table.Vary.End2},
+  PentMix.Table.Vary.jac L ≠ 0 →
+    ∀ (p : PentMix.Table.Vary.Corners),
+      PentMix.Table.Rim.mean ((PentMix.Table.Vary.atList p) L) = L (PentMix.Table.Rim.mean p)
+@PentMix.Table.Vary.centered_image : ∀ {p : PentMix.Table.Vary.Corners} {L : PentMix.Table.Vary.End2},
+  PentMix.Table.Vary.ordered p →
+    PentMix.Table.Vary.center p = 0 →
+      0 < PentMix.Table.Vary.jac L → (PentMix.Table.Vary.atList p) L ∈ PentMix.Table.Vary.family
+@PentMix.Table.Vary.orbit_minimum : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ} {F : C(PentMix.E, ℝ)},
+  PentMix.Table.Vary.ordered p →
+    PentMix.Table.Vary.center p = 0 →
+      PentMix.Table.Vary.Witness (PentMix.Table.Vary.polygon p) n F → ∃ L, PentMix.Table.Vary.OrbitMin p F L
+@PentMix.Table.Vary.OrbitMin.stationary : ∀ {p : PentMix.Table.Vary.Corners} {L : PentMix.Table.Vary.End2}
+  {F : C(PentMix.E, ℝ)},
+  PentMix.Table.Vary.OrbitMin p F L →
+    PentMix.Table.Vary.ordered p →
+      ∀ (M : PentMix.Table.Vary.End2),
+        PentMix.Table.Vary.speed (PentMix.Table.Vary.pull L F) p ((PentMix.Table.Vary.atList p) M) = 0
+@PentMix.Table.Vary.orbit_failure : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ} [NeZero n],
+  PentMix.Table.Vary.ordered p →
+    PentMix.Table.Vary.center p = 0 →
+      ¬PentMix.Published (PentMix.Table.Vary.polygon p) n → ∃ F d, PentMix.Table.Vary.OrbitPrice n p F d
+@PentMix.Table.Vary.motion_iff : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ} [NeZero n],
+  PentMix.Table.Vary.ordered p →
+    PentMix.Table.Vary.center p = 0 →
+      (PentMix.Published (PentMix.Table.Vary.polygon p) n ↔ PentMix.Table.Vary.MotionLaw n p)
+@PentMix.Table.Vary.motion_joint : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ} [NeZero n],
+  PentMix.Table.Vary.ordered p →
+    PentMix.Table.Vary.center p = 0 →
+      PentMix.Table.Vary.MotionLaw n p →
+        ∃ μ,
+          MeasureTheory.IsProbabilityMeasure μ ∧
+            (∀ (i : Fin n),
+                MeasureTheory.Measure.map (fun x => x i) μ =
+                  (MeasureTheory.volume (PentMix.Table.Vary.polygon p))⁻¹ •
+                    MeasureTheory.volume.restrict (PentMix.Table.Vary.polygon p)) ∧
+              ∀ᵐ (x : Fin n → PentMix.E) ∂μ,
+                ∑ i, x i =
+                  n •
+                    ∫ (y : PentMix.E),
+                      y ∂(MeasureTheory.volume (PentMix.Table.Vary.polygon p))⁻¹ •
+                        MeasureTheory.volume.restrict (PentMix.Table.Vary.polygon p)
+PentMix.Table.Vary.linear_density : ∀ (M : PentMix.Table.Vary.End2) (p : PentMix.Table.Vary.Corners)
+  (F : C(PentMix.E, ℝ)),
+  PentMix.Table.Vary.speed F p ((PentMix.Table.Vary.atList p) M) =
+    PentMix.Table.Vary.edgeSum F p (fun i => PentMix.Table.Vary.sideCoeff M (p i) (p (PentMix.Table.Rim.turn i)) (p i))
+      fun i => PentMix.Table.Vary.sideCoeff M (p i) (p (PentMix.Table.Rim.turn i)) (p (PentMix.Table.Rim.turn i))
+PentMix.Table.Vary.cone_eq_speed : ∀ (p : PentMix.Table.Vary.Corners) (F : C(PentMix.E, ℝ)),
+  PentMix.Table.Vary.coneSum p F = PentMix.Table.Vary.speed F p ((PentMix.Table.Vary.atList p) LinearMap.id)
+@PentMix.Table.Vary.cone_iff : ∀ {p : PentMix.Table.Vary.Corners} {n : ℕ} [NeZero n],
+  PentMix.Table.Vary.ordered p →
+    PentMix.Table.Vary.center p = 0 →
+      (PentMix.Published (PentMix.Table.Vary.polygon p) n ↔
+        ∃ a b,
+          0 ≤ a ∧
+            0 ≤ b ∧
+              PentMix.Table.Vary.Aggregate n p fun H =>
+                a * PentMix.Table.Vary.score H p + b * PentMix.Table.Vary.coneSum p H)
+'PentMix.Table.Vary.Margin.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Witness.raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Worst.least_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.strong_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.aggregate_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Aggregate.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.image_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.image_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.image_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.image_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.centered_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.orbit_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.OrbitMin.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.orbit_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.motion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.motion_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.linear_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.cone_eq_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.cone_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PentMix.Table.Vary.adjusted_zero : ∀ {p : PentMix.Table.Vary.Corners},
+  PentMix.Table.Vary.ordered p → PentMix.Table.Vary.center (PentMix.Table.Vary.adjusted p) = 0
+@PentMix.Table.Vary.shift_polygon : ∀ {p : PentMix.Table.Vary.Corners} {P : Set PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      PentMix.Table.Vary.polygon (PentMix.Table.Vary.adjusted p) = (fun x => x - PentMix.Table.Rim.mean p) '' P
+@PentMix.Table.Vary.adjusted_iff : ∀ {p : PentMix.Table.Vary.Corners} {P : Set PentMix.E} {n : ℕ},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      (PentMix.Published P n ↔ PentMix.Published (PentMix.Table.Vary.polygon (PentMix.Table.Vary.adjusted p)) n)
+@PentMix.Table.Vary.motion_original : ∀ {p : PentMix.Table.Vary.Corners} {P : Set PentMix.E} {n : ℕ} [NeZero n],
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      (PentMix.Published P n ↔ PentMix.Table.Vary.MotionLaw n (PentMix.Table.Vary.adjusted p))
+@PentMix.Table.Vary.original_joint : ∀ {p : PentMix.Table.Vary.Corners} {P : Set PentMix.E} {n : ℕ} [NeZero n],
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      PentMix.Table.Vary.MotionLaw n (PentMix.Table.Vary.adjusted p) →
+        ∃ μ,
+          MeasureTheory.IsProbabilityMeasure μ ∧
+            (∀ (i : Fin n),
+                MeasureTheory.Measure.map (fun x => x i) μ =
+                  (MeasureTheory.volume P)⁻¹ • MeasureTheory.volume.restrict P) ∧
+              ∀ᵐ (x : Fin n → PentMix.E) ∂μ,
+                ∑ i, x i = n • ∫ (y : PentMix.E), y ∂(MeasureTheory.volume P)⁻¹ • MeasureTheory.volume.restrict P
+@PentMix.Table.Vary.all_counts_motion : ∀ {p : PentMix.Table.Vary.Corners} {P : Set PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      ((∀ (n : ℕ), 3 ≤ n → PentMix.Published P n) ↔
+        PentMix.Table.Vary.MotionLaw 3 (PentMix.Table.Vary.adjusted p) ∧
+          PentMix.Table.Vary.MotionLaw 4 (PentMix.Table.Vary.adjusted p) ∧
+            PentMix.Table.Vary.MotionLaw 5 (PentMix.Table.Vary.adjusted p))
+'PentMix.Table.Vary.adjusted_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.shift_polygon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.adjusted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.motion_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.original_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.all_counts_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PentMix.Table.Vary.recenter_tri : ∀ (F : C(PentMix.E, ℝ)) (a b c g : PentMix.E),
+  PentMix.Table.tri (PentMix.Table.Vary.recenter F g) a b c = PentMix.Table.tri F (a - g) (b - g) (c - g)
+PentMix.Table.Vary.recenter_speed : ∀ (p v : PentMix.Table.Vary.Corners) (F : C(PentMix.E, ℝ)),
+  PentMix.Table.Vary.speed (PentMix.Table.Vary.recenter F (PentMix.Table.Rim.mean p)) p v =
+    PentMix.Table.Vary.speed F (PentMix.Table.Vary.adjusted p) v
+@PentMix.Table.Vary.Margin.rows : ∀ {n : ℕ} {F : C(PentMix.E, ℝ)} {d : ℝ},
+  PentMix.Table.Vary.Margin n F d →
+    ∀ (A B C : Fin n → PentMix.E),
+      ∑ j, A j = 0 →
+        ∑ j, B j = 0 →
+          ∑ j, C j = 0 →
+            MeasureTheory.volume.real PentMix.Table.S * (↑n * d) ≤ ∑ j, PentMix.Table.tri F (A j) (B j) (C j)
+@PentMix.Table.Vary.price_on_input : ∀ {P : Set PentMix.E} {p : PentMix.Table.Vary.Corners} {n : ℕ} [NeZero n],
+  PentMix.IsPentagon P → PentMix.Table.Rim.ordered P p → ¬PentMix.Published P n → ∃ F, PentMix.Table.Vary.Cost n p F
+@PentMix.Table.Vary.tableau : ∀ {P : Set PentMix.E} {p : PentMix.Table.Vary.Corners} {n : ℕ} [NeZero n],
+  PentMix.IsPentagon P →
+    PentMix.Table.Rim.ordered P p →
+      ∀ {ι : Type} [inst : Fintype ι] (A B C : ι → Fin n → PentMix.E) (weight : ι → ℝ),
+        (∀ (i : ι), 0 ≤ weight i) →
+          (∃ i, 0 < weight i) →
+            (∀ (i : ι), ∑ j, A i j = n • PentMix.Table.Rim.mean p) →
+              (∀ (i : ι), ∑ j, B i j = n • PentMix.Table.Rim.mean p) →
+                (∀ (i : ι), ∑ j, C i j = n • PentMix.Table.Rim.mean p) →
+                  ∀ (a : ℝ),
+                    0 ≤ a →
+                      ∀ (M : PentMix.Table.Vary.End2),
+                        (∀ (H : C(PentMix.E, ℝ)),
+                            ∑ i, weight i * ∑ j, PentMix.Table.tri H (A i j) (B i j) (C i j) =
+                              a * PentMix.Table.Vary.score H p +
+                                PentMix.Table.Vary.speed H p
+                                  ((PentMix.Table.Vary.atList (PentMix.Table.Vary.adjusted p)) M)) →
+                          PentMix.Published P n
+'PentMix.Table.Vary.recenter_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.recenter_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.Margin.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.price_on_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Vary.tableau' depends on axioms: [propext, Classical.choice, Quot.sound]

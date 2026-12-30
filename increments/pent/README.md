@@ -4,6 +4,8 @@ Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical expl
 
 Let K be a compact convex subset of the Euclidean plane with nonempty interior and exactly five extreme points. List them in counterclockwise order as a, b, c, d, e. Write g for the integral of the identity with respect to normalized area on K.
 
+**An equivalent test for each individual pentagon.** [Varying the linear image of one fixed shape](MovingSides.md) permits a joint law whose pooled marginals are a mixture of area and explicit affine densities along sides. The area coefficient can even be zero. Each successful test yields the original all-uniform joint law.
+
 **Two diagonals with strictly interior completions.** [A determinant test and three-column reduction](Diagonals.md) select four different vertices that can be paired into two centered triples in every pentagon. For n = 3, 4, 5 the resulting linear systems use at most 9, 12, 15 sites, respectively.
 
 **The extremal list is a genuine pentagon.** [Excluding redundant vertices](StrictObstruction.md) makes all ten side equalities unconditional at a counterexample selected by minimization. For that same centered polygon, every finite choice of sites admits a feasible table of simplex averages.
