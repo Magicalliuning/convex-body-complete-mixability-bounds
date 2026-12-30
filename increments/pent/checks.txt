@@ -3103,3 +3103,74 @@ PentMix.Table.Vary.flux_cont : ∀ (F : C(PentMix.E, ℝ)) (p : PentMix.Table.Va
 'PentMix.Table.Vary.edge_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Vary.score_move' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PentMix.Table.Vary.flux_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+e57abed5dd31b4e6274844fe10429ac42c7c96f150cc588e8be040f336eb6520  SkewFiveSliverData.lean
+c5ebb09af6429581c26d3ff683ded143f79819f1af70daaa5d24161b477040c0  SkewFiveSliver.lean
+ae48796669e21994be3d0841e7ffe4a6afae69c7c3fb62684ff47747361d39c7  SkewFiveSliverAudit.lean
+0a728d879b253353302bdcc3f87626b90e5215c8e725b2d3136e620418594902  SkewFiveGlobal.lean
+a8dd2eba5295a631e0b2f5a5168d5f3f71962b5cca611bafc95e2a86e8d0c1b9  SkewFiveGlobalAudit.lean
+@PentMix.Table.Param.SkewFiveSliver.sliver_open : ∀ {x y : ℝ},
+  0 < x →
+    0 < y →
+      PentMix.Published
+        (PentMix.Table.Param.Skew.beveled 1 (PentMix.Table.Param.SkewFiveSliver.uAX x y)
+          (PentMix.Table.Param.SkewFiveSliver.vAX x y))
+        5
+@PentMix.Table.Param.SkewFiveSliver.five_sliver : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 (1 / 5) →
+      PentMix.Table.Param.SkewFive.sx u v ∈ Set.Ioo (49 / 25) 2 →
+        PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+'PentMix.Table.Param.SkewFiveSliver.sliver_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveSliver.five_sliver' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PentMix.Table.Param.SkewFiveGlobal.ordered : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 → v ∈ Set.Ioo 0 1 → v ≤ u → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+@PentMix.Table.Param.SkewFiveGlobal.all_five : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 → v ∈ Set.Ioo 0 1 → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) 5
+@PentMix.Table.Param.SkewFiveGlobal.affine_five : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      ∀ (o r s : PentMix.E),
+        PentMix.Table.det 0 r s ≠ 0 →
+          PentMix.Published (PentMix.Table.hull5 o (o + r) (o + r + u • s) (o + v • r + s) (o + s)) 5
+@PentMix.Table.Param.SkewFiveGlobal.parallel_five : ∀ {P : Set PentMix.E} {a b c d e : PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Cycle P a b c d e →
+      PentMix.Table.Param.Skew.Pairs a b c d e →
+        OMA.S_finance_convex_body_complete_mixability.CompletelyMixable 5
+          (OMA.S_finance_convex_body_complete_mixability.uniformOn P)
+@PentMix.Table.Param.SkewFiveGlobal.parallel_iff_three : ∀ {P : Set PentMix.E} {a b c d e : PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Cycle P a b c d e →
+      PentMix.Table.Param.Skew.Pairs a b c d e → ((∀ (n : ℕ), 3 ≤ n → PentMix.Published P n) ↔ PentMix.Published P 3)
+@PentMix.Table.Param.SkewFiveGlobal.all_wide : ∀ {u v : ℝ},
+  u ∈ Set.Ioo 0 1 →
+    v ∈ Set.Ioo 0 1 →
+      u ≤ 1 / 2 ∨ u ≤ v * (1 + u) →
+        v ≤ 1 / 2 ∨ v ≤ u * (1 + v) → ∀ (n : ℕ), 3 ≤ n → PentMix.Published (PentMix.Table.Param.Skew.beveled 1 u v) n
+@PentMix.Table.Param.SkewFiveGlobal.parallel_all_wide : ∀ {P : Set PentMix.E} {a b c d e : PentMix.E},
+  PentMix.IsPentagon P →
+    PentMix.Table.Cycle P a b c d e →
+      PentMix.Table.Param.Skew.Pairs a b c d e →
+        2 * PentMix.Table.det a b c ≤ PentMix.Table.det a b e ∨
+            PentMix.Table.det a b c * PentMix.Table.det a b e ≤
+              PentMix.Table.det a d e * (PentMix.Table.det a b e + PentMix.Table.det a b c) →
+          2 * PentMix.Table.det a d e ≤ PentMix.Table.det a b e ∨
+              PentMix.Table.det a d e * PentMix.Table.det a b e ≤
+                PentMix.Table.det a b c * (PentMix.Table.det a b e + PentMix.Table.det a d e) →
+            ∀ (n : ℕ), 3 ≤ n → PentMix.Published P n
+PentMix.Table.Param.SkewFiveGlobal.corner_iff : (∀ (P : Set PentMix.E),
+    PentMix.IsPentagon P →
+      ∀ (a b c d e : PentMix.E),
+        PentMix.Table.Cycle P a b c d e →
+          PentMix.Table.Param.Skew.Pairs a b c d e → ∀ (n : ℕ), 3 ≤ n → PentMix.Published P n) ↔
+  PentMix.Table.Param.SkewFiveGlobal.Corner
+'PentMix.Table.Param.SkewFiveGlobal.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveGlobal.all_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveGlobal.affine_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveGlobal.parallel_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveGlobal.parallel_iff_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveGlobal.all_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveGlobal.parallel_all_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PentMix.Table.Param.SkewFiveGlobal.corner_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

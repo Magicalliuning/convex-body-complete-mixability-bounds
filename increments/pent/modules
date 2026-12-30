@@ -383,3 +383,8 @@ GlobalMinimum
 GlobalMinimumAudit
 AreaFlux
 AreaFluxAudit
+SkewFiveSliverData
+SkewFiveSliver
+SkewFiveSliverAudit
+SkewFiveGlobal
+SkewFiveGlobalAudit
