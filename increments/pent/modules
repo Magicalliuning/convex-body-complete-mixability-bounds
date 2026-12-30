@@ -325,3 +325,11 @@ RimPair
 RimWords
 RimCriterion
 RimCriterionAudit
+RimSides
+RimIntersection
+RimPick
+RimEntries
+RimFinite
+RimFiniteAudit
+RimGrid
+RimGridAudit
