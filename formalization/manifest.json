@@ -1,0 +1,1027 @@
+{
+  "lean": "4.33.1",
+  "leanCommit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "proofs": [
+    {
+      "id": "four-dimensional",
+      "directory": "src/four-dimensional",
+      "sources": [
+        {
+          "file": "FinanceDirections.lean",
+          "sha256": "572c622483a2687db2c4c032c8f599181dc1f1b7d3617fb6f50cdb6073215a54"
+        },
+        {
+          "file": "FinanceSharp.lean",
+          "sha256": "402da60ef09970763537f3b296b9b4c94cb52e294c6d88a4850384fd58686fcf"
+        },
+        {
+          "file": "CoreHull.lean",
+          "sha256": "62252de83a0de546eed1d8f4b7a4c88f99155bf9aa95c20226b9aa2c37f0a335"
+        },
+        {
+          "file": "ZeroJoint.lean",
+          "sha256": "fcc1db4b9bfbf59a2f3374c6354c0bc8fd3e623b96b39dae0222189310c67c76"
+        },
+        {
+          "file": "ShiftedCore.lean",
+          "sha256": "29429f40ef7d3f767c8bacdc7c0fce255ee16b1745633f2ac7794e243efbab85"
+        },
+        {
+          "file": "SmoothedTests.lean",
+          "sha256": "da4f8fc73ba55c331525a1346f3723c16f61d0b537983c897e3c3da2c65a2b82"
+        },
+        {
+          "file": "ReserveBound.lean",
+          "sha256": "1b46abf2a98d50fa875c3eb6a9896b4637eba718bb86914c21fd13e13db748a2"
+        },
+        {
+          "file": "Mixture.lean",
+          "sha256": "861ec159d4f2f57892e925f315e395cc370b6f85c9174ba719c21fe0946a6aa5"
+        },
+        {
+          "file": "VolumeCorollary.lean",
+          "sha256": "04d08ed687335c338270295a624ea90480327d15bab47f566ee2fbf0686ce10d"
+        }
+      ],
+      "targets": [
+        {
+          "name": "Reserve4.fourDimensionalVolume",
+          "module": "VolumeCorollary",
+          "check": "Reserve4.fourDimensionalVolume (C : Set Reserve4.Point) (hC : FinanceSym3.IsConvexBody C)\n  (hs : ∀ (x : Reserve4.Point), x ∈ C ↔ -x ∈ C) (K : Set Reserve4.Point) (hK : FinanceSym3.IsConvexBody K)\n  (hz : ∫ (x : FinanceSym3.V 4), x ∂FinanceSym3.uniformOn K = 0) (hsub : C ⊆ K) (hout : K ⊆ (11 / 10) • C)\n  (hvol : 375000 * MeasureTheory.volume K ≤ 375001 * MeasureTheory.volume C) (n : ℕ) (hn : 5 ≤ n) :\n  ∃ π,\n    MeasureTheory.IsProbabilityMeasure π ∧\n      (∀ (i : Fin n), MeasureTheory.Measure.map (fun x => x i) π = FinanceSym3.uniformOn K) ∧\n        ∀ᵐ (x : Fin n → Reserve4.Point) ∂π, ∑ i, x i = 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Reserve4.symmetricCoreMixture",
+          "module": "Mixture",
+          "check": "Reserve4.symmetricCoreMixture (C : Set Reserve4.Point) (hC : FinanceSym3.IsConvexBody C)\n  (hs : ∀ (x : Reserve4.Point), x ∈ C ↔ -x ∈ C) (p : ℝ) (hp : 0 ≤ p) (hp' : p ≤ 1 / 375000)\n  (σ : MeasureTheory.Measure Reserve4.Point) [MeasureTheory.IsProbabilityMeasure σ]\n  (hσ : ∀ᵐ (x : Reserve4.Point) ∂σ, x ∈ (11 / 10) • C) (hz : ∫ (x : Reserve4.Point), x ∂σ = 0) (n : ℕ) (hn : 5 ≤ n) :\n  ∃ π,\n    MeasureTheory.IsProbabilityMeasure π ∧\n      (∀ (i : Fin n),\n          MeasureTheory.Measure.map (fun x => x i) π =\n            ENNReal.ofReal (1 / (1 + p)) • (FinanceSym3.uniformOn C + ENNReal.ofReal p • σ)) ∧\n        ∀ᵐ (x : Fin n → Reserve4.Point) ∂π, ∑ i, x i = 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gauge-perimeter",
+      "directory": "src/gauge-perimeter",
+      "sources": [
+        {
+          "file": "GaugePlane.lean",
+          "sha256": "92115eb14c7e524d088847762d55981cd920f623993895f19e1f39aea4cb8b52"
+        },
+        {
+          "file": "PlaneFaces.lean",
+          "sha256": "c27cb3b5d00da62586847b009c00cc5c8d27030a88c0f12689ed465bfa907839"
+        },
+        {
+          "file": "PolyApprox.lean",
+          "sha256": "c1b1d095db9ad13ddb839ace56b71c5793ee4ec126fdbba81cdbfc37cc822495"
+        },
+        {
+          "file": "AreaLimit.lean",
+          "sha256": "f97f66874e40e3f7082c9f1d35654626813619644a143d868e08630bd8ae0852"
+        },
+        {
+          "file": "PlaneSection.lean",
+          "sha256": "162635dda7a49be5d385b03615e34a8077ec539d5b15dbd49b357f18cf1c6d4a"
+        },
+        {
+          "file": "PlaneFrame.lean",
+          "sha256": "d6f15004d926c19cc5afb6c2e164934928687a68a8636d7b48e2adff8ac2f355"
+        },
+        {
+          "file": "PlaneVolume.lean",
+          "sha256": "164e5610dd28d39557b5d70cc1c9417bc488fbf3d7c8982c5b65f12083fef9a6"
+        },
+        {
+          "file": "PlaneOrbit.lean",
+          "sha256": "b67727b52752720e9a928111220df00d712444c79ee92c5301917e3890565bce"
+        },
+        {
+          "file": "PlaneCells.lean",
+          "sha256": "113d0225bf92a74df3a1dd4bff60075f5ad908a35789aac98b513825eb97ce67"
+        },
+        {
+          "file": "PlaneCover.lean",
+          "sha256": "62c380d44bd756e240bf3a77cd0365749b00b5cc8dc30ca5fbfb6adbb7185168"
+        },
+        {
+          "file": "PolygonLaw.lean",
+          "sha256": "e5968eeedc04bf92686567be71e3ba2bcbc4e3a734cfc5adaceae388e8ba6a64"
+        },
+        {
+          "file": "CompactMoments.lean",
+          "sha256": "7a17cb2569fd47913a8e67924184a84935e365917a1e9e28d528b0dccd7a1cf9"
+        },
+        {
+          "file": "JointMoment.lean",
+          "sha256": "6eb0f67075d47922cdaf85c156c83a2c7054f7e1b828fe0982bf1dd773b5feae"
+        },
+        {
+          "file": "PerimeterLimit.lean",
+          "sha256": "4ae541cc35e54d8cb9419f13d519f134bb447d0952b8877c19066e0f43887824"
+        },
+        {
+          "file": "GaugePerimeter.lean",
+          "sha256": "f8bbe4f35fe9e262bea0da244666cdebf186e993c8906160e5040669a753ba03"
+        }
+      ],
+      "targets": [
+        {
+          "name": "GaugePlane.main",
+          "module": "GaugePerimeter",
+          "check": "GaugePlane.main (D : Set (ℝ × ℝ)) (hcompact : IsCompact D) (hconvex : Convex ℝ D) (hzero : 0 ∈ interior D) :\n  have p := fun x => sInf {t | 0 < t ∧ ∃ y ∈ D, t • y = x};\n  have C := {x | p x + p (-x) ≤ 2};\n  ∃ π,\n    MeasureTheory.IsProbabilityMeasure π ∧\n      (∀ (i : Fin 3),\n          MeasureTheory.Measure.map (fun v => v i) π = (MeasureTheory.volume C)⁻¹ • MeasureTheory.volume.restrict C) ∧\n        ∀ᵐ (v : Fin 3 → ℝ × ℝ) ∂π, v 0 + v 1 + v 2 = 0 ∧ p (v 0) + p (v 1) + p (v 2) = 2",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "odd-critical",
+      "directory": "src/odd-critical",
+      "sources": [
+        {
+          "file": "FinanceDirections.lean",
+          "sha256": "572c622483a2687db2c4c032c8f599181dc1f1b7d3617fb6f50cdb6073215a54"
+        },
+        {
+          "file": "FinanceSharp.lean",
+          "sha256": "402da60ef09970763537f3b296b9b4c94cb52e294c6d88a4850384fd58686fcf"
+        },
+        {
+          "file": "CoreHull.lean",
+          "sha256": "9399d5e883dcb110e178f79bc1f9f84a529ace07838dd080e88371b4a5cada3e"
+        },
+        {
+          "file": "ZeroJoint.lean",
+          "sha256": "0d07480550e9131937790348f92ce4c63246936e85872d6469c717920fb469f2"
+        },
+        {
+          "file": "ShiftedCore.lean",
+          "sha256": "f860c5d88ad67f7ee2efa66ba97504a0a380985e53414e2da45258cc5ef8924d"
+        },
+        {
+          "file": "SmoothedTests.lean",
+          "sha256": "c24050ec833f3c4351717933a7b0142c4e13e67210f9ad032897c3dbd0fde81e"
+        },
+        {
+          "file": "CriticalBudget.lean",
+          "sha256": "3d68163e12c2854ef9a4fea3a8dd27fcc8fa327b2bd68edc9524ef06789d2acf"
+        },
+        {
+          "file": "Reflection.lean",
+          "sha256": "fa8cc3f5625dc5c601bd2ab9a28e141040af409812148868ae415808ab2ab685"
+        },
+        {
+          "file": "ReserveBound.lean",
+          "sha256": "aeb98fe02c2b25b78bae48ccb5964dd063322759c4dbcc38ac2dba01c9d2b4fa"
+        },
+        {
+          "file": "Mixture.lean",
+          "sha256": "6b739921d156cab68279ec84ee23bd96642f66e7a5053861d17c545d82390e84"
+        },
+        {
+          "file": "VolumeCorollary.lean",
+          "sha256": "df155b6681e215bf3720dcf9c5252fb2ec36d5c35947638bae8a781e5aaa7ea6"
+        }
+      ],
+      "targets": [
+        {
+          "name": "OddCritical.oddCriticalMixture",
+          "module": "Mixture",
+          "check": "OddCritical.oddCriticalMixture (d : ℕ) (ho : Odd d) (hd : 3 ≤ d) (C : Set (OddCritical.Point d))\n  (hC : FinanceSym3.IsConvexBody C) (hs : ∀ (x : OddCritical.Point d), x ∈ C ↔ -x ∈ C) (p : ℝ) (hp : 0 ≤ p)\n  (hp' : p ≤ 1 / OddCritical.L d) (σ : MeasureTheory.Measure (OddCritical.Point d))\n  [MeasureTheory.IsProbabilityMeasure σ] (hσ : ∀ᵐ (x : OddCritical.Point d) ∂σ, x ∈ (11 / 10) • C)\n  (hz : ∫ (x : OddCritical.Point d), x ∂σ = 0) :\n  ∃ π,\n    MeasureTheory.IsProbabilityMeasure π ∧\n      (∀ (i : Fin (d + 1)),\n          MeasureTheory.Measure.map (fun x => x i) π =\n            ENNReal.ofReal (1 / (1 + p)) • (FinanceSym3.uniformOn C + ENNReal.ofReal p • σ)) ∧\n        ∀ᵐ (x : Fin (d + 1) → OddCritical.Point d) ∂π, ∑ i, x i = 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "OddCritical.oddCriticalVolume",
+          "module": "VolumeCorollary",
+          "check": "OddCritical.oddCriticalVolume (d : ℕ) (ho : Odd d) (hd : 3 ≤ d) (C : Set (OddCritical.Point d))\n  (hC : FinanceSym3.IsConvexBody C) (hs : ∀ (x : OddCritical.Point d), x ∈ C ↔ -x ∈ C) (K : Set (OddCritical.Point d))\n  (hK : FinanceSym3.IsConvexBody K) (hz : ∫ (x : FinanceSym3.V d), x ∂FinanceSym3.uniformOn K = 0) (hsub : C ⊆ K)\n  (hout : K ⊆ (11 / 10) • C)\n  (hvol : (MeasureTheory.volume K).toReal ≤ (1 + 1 / OddCritical.L d) * (MeasureTheory.volume C).toReal) :\n  ∃ π,\n    MeasureTheory.IsProbabilityMeasure π ∧\n      (∀ (i : Fin (d + 1)), MeasureTheory.Measure.map (fun x => x i) π = FinanceSym3.uniformOn K) ∧\n        ∀ᵐ (x : Fin (d + 1) → OddCritical.Point d) ∂π, ∑ i, x i = 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parallelogram",
+      "directory": "src/parallelogram",
+      "sources": [
+        {
+          "file": "FanAlgebra.lean",
+          "sha256": "0ec6c48422b6601fed64d25f265ba1859f2e33cd6541c3211e3fac6497bd6a5e"
+        },
+        {
+          "file": "CentralInterval.lean",
+          "sha256": "8f52f953f4c3cd51863c6355e38457cfc5ce7f88ac487f6ce958fc5b02e78872"
+        },
+        {
+          "file": "FanPoints.lean",
+          "sha256": "cad07ef27b38d05528791dc466f071d1132ad6240ea3f644d964f29f9ee8cf86"
+        },
+        {
+          "file": "TriSwap.lean",
+          "sha256": "4cfbd17e8ab7ce50ce6c3511bb76e7ab39a281d325e195e6134256ddfe6584a2"
+        },
+        {
+          "file": "TriIntegral.lean",
+          "sha256": "305b48f95ce8a18fd5b8650697a648913c44e57f6cd79039103494a23ee54419"
+        },
+        {
+          "file": "TetraIntegral.lean",
+          "sha256": "759386a63750f0010c38fcc64f8a3cdd2474b53cfdc4e58d303fdcdf941411ee"
+        },
+        {
+          "file": "TriangleCycle.lean",
+          "sha256": "7965d76b732822289d3c18be44491ff2f8a6618a79dbf84966dab9727a240fa6"
+        },
+        {
+          "file": "TriangleSigns.lean",
+          "sha256": "5c9d56da1d8c4377d80daa1ec90d4db5a319a445eb72ccff2c65835a6a824c0d"
+        },
+        {
+          "file": "TriangleLine.lean",
+          "sha256": "960186701710edd9836f06c3c3e524e9e52b376b682b19c3c278da8b6dda3034"
+        },
+        {
+          "file": "TriangleChain.lean",
+          "sha256": "030c88e584d64dc1d967782d1d5144c0a89a97dc38880ea4e4d52887fb4d0fa8"
+        },
+        {
+          "file": "SquareBalance.lean",
+          "sha256": "46af68f7c51a403284da2ba1b92dd726bf4c41bc6bd56188e802a48b7b2d88a5"
+        },
+        {
+          "file": "CompactMoments.lean",
+          "sha256": "7a17cb2569fd47913a8e67924184a84935e365917a1e9e28d528b0dccd7a1cf9"
+        },
+        {
+          "file": "JointMoment.lean",
+          "sha256": "6eb0f67075d47922cdaf85c156c83a2c7054f7e1b828fe0982bf1dd773b5feae"
+        },
+        {
+          "file": "PartnerSegments.lean",
+          "sha256": "2b9fd08a4ed0dbe5b9eb8ac0988f72a04d735682a6c0274a95528872a96caa9a"
+        },
+        {
+          "file": "PartnerRepair.lean",
+          "sha256": "1a3bf3e8b2d3946df3270d4d3e3a4df2a5d74935557fea2c0d4e31fb6d7e2716"
+        },
+        {
+          "file": "PartnerTile.lean",
+          "sha256": "79c0075f6ffec4bb7dbf7f2d18c399c4519d8f4b97a829970adaccfc5d4c7d0d"
+        },
+        {
+          "file": "PartnerDual.lean",
+          "sha256": "bd1471bd16c24a20953f8235d51e7cf35889803b35f9f827b0f6c43de2c855f6"
+        },
+        {
+          "file": "PartnerLaw.lean",
+          "sha256": "b4579f5048727ecdc60ceb0eb375a6571c3a8145e7c2092995362f1c8008141f"
+        },
+        {
+          "file": "SquareUniform.lean",
+          "sha256": "ee8d39613c30a1370508e3f0237723db197437fe6e088a1ad52c2c02fb84476b"
+        },
+        {
+          "file": "ScalarMean.lean",
+          "sha256": "70d2643deb871585e5c67223c7e6ae0fb64c64f37076ede88f18ece79ebea59e"
+        },
+        {
+          "file": "SquareBudget.lean",
+          "sha256": "1b344e6470f620de2a627d38da8e71f13379a2e01bddfe88f953d871795bc1ff"
+        },
+        {
+          "file": "SquareDensity.lean",
+          "sha256": "644cda6a663453bfec6eac71107a9965333ebc641f88966348b20d5b8ca021a1"
+        },
+        {
+          "file": "TentBounds.lean",
+          "sha256": "975f8e80847b09c57568afafec9ade150cc89fd1ec63f82dda1425dde9c8384a"
+        },
+        {
+          "file": "IntervalCut.lean",
+          "sha256": "84a5ea8323f501246f8c4931445d9a12e841958ea0988fde2cb280c09bed10bc"
+        },
+        {
+          "file": "Residual.lean",
+          "sha256": "d031c95b7e95fe3d9ec433b0558cf0aae200e37d5e8f6a776793768829b8e2d1"
+        },
+        {
+          "file": "Fibres.lean",
+          "sha256": "80a23271ed8838024adadfad9c5e249ca7a6becd4cf8cfb5ad19bb3de3172881"
+        },
+        {
+          "file": "CrossMoment.lean",
+          "sha256": "3fce8624c7198c4529d28227dc6d75966fb600233bc8ba7136d7db33df5aa50d"
+        },
+        {
+          "file": "TensorBound.lean",
+          "sha256": "c83ab37907083e3a451ab7c791a014ec12590b21ead4dd503a9de52ef1886329"
+        },
+        {
+          "file": "TripleDual.lean",
+          "sha256": "931b7b35b37d09eddf1d131ae25e142faf190a8d867fae88d9c81a3914937185"
+        },
+        {
+          "file": "Quadrants.lean",
+          "sha256": "6d85609e013158e4f4da86897a3f4cf670896e9e6f063654fafc8021713bdfb2"
+        },
+        {
+          "file": "CoreDual.lean",
+          "sha256": "2344d259fd0929b8ff1fa125a467f33c64f3b7e229340e056f61622af25937b4"
+        },
+        {
+          "file": "LargeRows.lean",
+          "sha256": "8062fc446f3a102f034f2397b91e28ee4f4b9d45f4bbf83aaa94099e5619cb03"
+        },
+        {
+          "file": "JointLaw.lean",
+          "sha256": "68619bff9bdba06dddbb12421bc5a8c5851e95c51eaa28bc42c485eda240fc2a"
+        },
+        {
+          "file": "JoinLaw.lean",
+          "sha256": "99b51eade7ea2ed9630c2941ea5a52ae90eb57860414c049ef2951186917861b"
+        },
+        {
+          "file": "AreaLaw.lean",
+          "sha256": "ee9055ab0450e13616eeaf7d9b474fb2908cdc83cc6c24ebdaaff36e1db9ea5a"
+        },
+        {
+          "file": "Mixture.lean",
+          "sha256": "d5e997682d8e47970ff40218c16c96b10e46999a14b5065c135b2240f4446f8a"
+        },
+        {
+          "file": "SideArea.lean",
+          "sha256": "2b7c9e31fc97a47ac45c72b4e4177919316d9061a12786118b60d1fcb86f9217"
+        },
+        {
+          "file": "AffineArea.lean",
+          "sha256": "8bb8a32c28378d7c203e50f7320b24bd5a3587c3d3d43ef3bb18a82854822692"
+        },
+        {
+          "file": "AffineMix.lean",
+          "sha256": "0eaf6eadcf71d9123a288825c37b8efe9825c771c79f593650e11690f48a57b6"
+        },
+        {
+          "file": "ShellBody.lean",
+          "sha256": "c5ba0cae478acbc0d140fede63822b0709ff52a20078aa613309a22e55237b9a"
+        },
+        {
+          "file": "CoreTheorem.lean",
+          "sha256": "384de03657df6fcc36568b2207daba2209b04ce3840d1f817d6ffc533c81f6f7"
+        }
+      ],
+      "targets": [
+        {
+          "name": "ParaShell.squareMixture",
+          "module": "Mixture",
+          "check": "ParaShell.squareMixture (ρ : ℝ) (hρ : 0 ≤ ρ) (hr : ρ ≤ 1 / 56) (η : MeasureTheory.Measure SquareFan.Plane)\n  [MeasureTheory.IsProbabilityMeasure η] (hs : ∀ᵐ (x : SquareFan.Plane) ∂η, x ∈ ParaShell.boxQ (11 / 10))\n  (hz : ParaShell.center η = 0) (n : ℕ) : 3 ≤ n → ParaShell.CompletelyMixable n (ParaShell.mixture ρ η)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ParaShell.parallelogramCore",
+          "module": "CoreTheorem",
+          "check": "ParaShell.parallelogramCore (K : Set SquareFan.Plane) (hc : IsCompact K) (hv : Convex ℝ K) (hi : (interior K).Nonempty)\n  (h :\n    ∃ H,\n      ParaShell.Parallelogram H ∧\n        H ⊆ K ∧\n          ParaShell.center (ParaShell.uniformOn H) = ParaShell.center (ParaShell.uniformOn K) ∧\n            49 * ParaShell.areaOf H ≥ 48 * ParaShell.areaOf K)\n  (n : ℕ) : 3 ≤ n → ParaShell.CompletelyMixable n (ParaShell.uniformOn K)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pentagon-three",
+      "directory": "src/regular-polygons",
+      "sources": [
+        {
+          "file": "RegularMix.lean",
+          "sha256": "59e026ffc86d52b04cda2dd2aeaa7918bf67512b346b63a89c72e42e5612026f"
+        },
+        {
+          "file": "Specification.lean",
+          "sha256": "e25f1b9896f4babbd20e641cec9d3ed823755d043203ba816c3353d7c86e9406"
+        },
+        {
+          "file": "Golden.lean",
+          "sha256": "bb00699ca2b219f1ccdfe8f10d89c9fa7417c18a2e0a506418a943cf2d4f8756"
+        },
+        {
+          "file": "Chart.lean",
+          "sha256": "d4fc7fa6fbd5ddb4ceed6ec5559fa472c96b5089a7145ec4e77de8eb6bced38b"
+        },
+        {
+          "file": "Normals.lean",
+          "sha256": "1f20520a9346b7fc287fc6094ebb980b89d123a2db808c6c9331c8e633d28751"
+        },
+        {
+          "file": "Averages.lean",
+          "sha256": "f2114191443521b55a40a62f8a5e5076da768073fa6eb690865f67f0897e6b5c"
+        },
+        {
+          "file": "Region.lean",
+          "sha256": "bf8216623df9a406c604140d3718d9ae54b03a99d8cf54928465a79cdd7fa726"
+        },
+        {
+          "file": "Transport.lean",
+          "sha256": "d33838757b0eaf1a7b0c90f0648df287ceb678ec9940700346840d6464129cef"
+        },
+        {
+          "file": "Simplex.lean",
+          "sha256": "f4a0e3b0d07e0e38beba5173d0bb7a0fb3f4dd7bcfda6198047f9f937042771f"
+        },
+        {
+          "file": "Support.lean",
+          "sha256": "e4441dfb24b7b1d59f17f175646205380dbeae21c3230d73ed453d751841cb5c"
+        },
+        {
+          "file": "Spline.lean",
+          "sha256": "5b4bf774639638776cccdb27f47a9ba7318d208d582c3a6bdc105a745e6deac1"
+        },
+        {
+          "file": "Axis.lean",
+          "sha256": "ae420ffaae92a73c8fa87f2b920c3ee614e133bc4eb084a277d8134c3c42e08b"
+        },
+        {
+          "file": "Fibres.lean",
+          "sha256": "92e7f73417d8068faa96ca051c90548ee2903692300c10fb44e12a54185b3d15"
+        },
+        {
+          "file": "TestDual.lean",
+          "sha256": "f914fd0fb8cfd2f18304fa17ad1c581a51967d5f50e3ee85ae1357a29655c1b9"
+        },
+        {
+          "file": "Pentagon3.lean",
+          "sha256": "b98b8ab98e410ba89de6f5b119a3647f416feac8e72439c1ae2324c675d28b20"
+        }
+      ],
+      "targets": [
+        {
+          "name": "RegularMix.pentagon3",
+          "module": "Pentagon3",
+          "check": "RegularMix.pentagon3 (θ : ℝ) : RegularMix.Joint (RegularMix.polygon 5 0 1 θ) 3 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planar-reserve",
+      "directory": "src/planar-reserve",
+      "sources": [
+        {
+          "file": "FinanceDirections.lean",
+          "sha256": "572c622483a2687db2c4c032c8f599181dc1f1b7d3617fb6f50cdb6073215a54"
+        },
+        {
+          "file": "FinanceSharp.lean",
+          "sha256": "402da60ef09970763537f3b296b9b4c94cb52e294c6d88a4850384fd58686fcf"
+        },
+        {
+          "file": "CoreHull.lean",
+          "sha256": "9399d5e883dcb110e178f79bc1f9f84a529ace07838dd080e88371b4a5cada3e"
+        },
+        {
+          "file": "ZeroJoint.lean",
+          "sha256": "0d07480550e9131937790348f92ce4c63246936e85872d6469c717920fb469f2"
+        },
+        {
+          "file": "GaugePlane.lean",
+          "sha256": "92115eb14c7e524d088847762d55981cd920f623993895f19e1f39aea4cb8b52"
+        },
+        {
+          "file": "PlaneFaces.lean",
+          "sha256": "c27cb3b5d00da62586847b009c00cc5c8d27030a88c0f12689ed465bfa907839"
+        },
+        {
+          "file": "PolyApprox.lean",
+          "sha256": "c1b1d095db9ad13ddb839ace56b71c5793ee4ec126fdbba81cdbfc37cc822495"
+        },
+        {
+          "file": "AreaLimit.lean",
+          "sha256": "f97f66874e40e3f7082c9f1d35654626813619644a143d868e08630bd8ae0852"
+        },
+        {
+          "file": "RimLayer.lean",
+          "sha256": "9f7ba93c47412391c19f0bda43bee3e60e298f67e2c4a04c60ef6bf36ad2e175"
+        },
+        {
+          "file": "RimGeometry.lean",
+          "sha256": "0b67bb72b4774d9fa2f53b03ce3872b8092b32e24668cfe1088805c0f1b9f160"
+        },
+        {
+          "file": "RimCompare.lean",
+          "sha256": "74b5488c9477c6e12908f0d237e7c3f8721bdbab1210a74076a14d7f2203fee3"
+        },
+        {
+          "file": "RimChart.lean",
+          "sha256": "d459d1429fd2d3aa5db22a1340a66c49cbee011d752387b777048043f1087baa"
+        },
+        {
+          "file": "RimCells.lean",
+          "sha256": "bd0dad2901b9646c12d4bea7631dbcb67511c06169ebd93f29c599a8e9fbd54b"
+        },
+        {
+          "file": "RimBranches.lean",
+          "sha256": "6373138da4dd6cb0f15ea381f65feb2d429d1e42f49fa04cd8e646a6bc92d5f6"
+        },
+        {
+          "file": "RimAssembly.lean",
+          "sha256": "8d1645c34a32e6547fcd277cd2c454bbdc52dd2b9a655640e780da3d52669c2d"
+        },
+        {
+          "file": "RimLimit.lean",
+          "sha256": "242987973d6fd3e06bde79d09b8adbe878953d317c002c9be7b61f0e82b63b2f"
+        },
+        {
+          "file": "RimEuclidean.lean",
+          "sha256": "eeeea396bee0dda688c072e51a141a4d99567cd758c40a41d1e9f18f52f07f84"
+        },
+        {
+          "file": "ContactHull.lean",
+          "sha256": "a38e4521fff666fe911ab8d1a07f4e14a74e4bdb9f43924d5e97558829fd707b"
+        },
+        {
+          "file": "Contacts.lean",
+          "sha256": "faabdd68f6e83bbeec4afe9eacd561a1aef42c54eed718a6db540740b45b8d23"
+        },
+        {
+          "file": "ContactFan.lean",
+          "sha256": "5902d1f52cb5653d5ee7748aea4906a7b35773d7078e5826ce558fb581a7ebae"
+        },
+        {
+          "file": "FanBody.lean",
+          "sha256": "e4470b3e2fa6b54cfb3a2ccb18ca1d3623d61955a4ddf360e5b17c94aa262154"
+        },
+        {
+          "file": "FanTiles.lean",
+          "sha256": "6ecf775a7531022e7e19cc46308aa8e4eab1385762277bee4a25507ecf3c0bdd"
+        },
+        {
+          "file": "CoreTools.lean",
+          "sha256": "6e09f0535ccd9a6239623b33502856e93aff99378ba0cccd2a6774a3d80068e2"
+        },
+        {
+          "file": "CorePlane.lean",
+          "sha256": "c9798c25241001be3af12b46be6d995e080d1a8e4367a1b3f66c02c9930a92f7"
+        },
+        {
+          "file": "SmoothArea.lean",
+          "sha256": "c437f97059c6c6ef1cfbea9174d24c513afb859132bc4d5a685d854e33a3818f"
+        },
+        {
+          "file": "NoiseTriangle.lean",
+          "sha256": "3e20e1ca9919d426879aa1b2903b0ebf9a206237bc6364cf28af32376fae753b"
+        },
+        {
+          "file": "RimCharge.lean",
+          "sha256": "2a54e991d92755e809a4ef35875391b94bfe813f6aa84e7184f0cd3280528383"
+        },
+        {
+          "file": "ThreeRows.lean",
+          "sha256": "c59666a6605f6ef4d28e01bb645d80c8065016a9f10de9009e632f5599c12741"
+        },
+        {
+          "file": "EvenPart.lean",
+          "sha256": "59392b0f2e61d1cec8eda4a33e6e775166a39fb17983f1351a223d266196829a"
+        },
+        {
+          "file": "FourFive.lean",
+          "sha256": "9bf0ade535fdf642bddcd2d82ce9fac8d03b87d97d3ef0b7f362b8ec0e6a24fe"
+        },
+        {
+          "file": "PlanarMixture.lean",
+          "sha256": "49d1f09e4f9edfeb15ed719011338ba92e71e39b06f53deb7fb7fecee5b852b8"
+        },
+        {
+          "file": "DominatedLaw.lean",
+          "sha256": "d5f40efd69f22f0dfa63f4834b347aa71817371c54c758987e927789e36fb02a"
+        },
+        {
+          "file": "MeasurableSandwich.lean",
+          "sha256": "b69d33cc5337880deac0aea797fea777f817a141d7192f8123cce06a69113207"
+        },
+        {
+          "file": "ReflectionArea.lean",
+          "sha256": "35b62510cdbc105c97e15872b427e515981972716dc76e796c178d4f207913f6"
+        },
+        {
+          "file": "AffineImages.lean",
+          "sha256": "f0b768193ede9e96d7734e9c4dd00eae2f67c12f34dc9b8eed4e6421847c7c03"
+        }
+      ],
+      "targets": [
+        {
+          "name": "PlanarReserve.dominatedLaw",
+          "module": "DominatedLaw",
+          "check": "PlanarReserve.dominatedLaw (C : Set PlanarReserve.E) (hC : FinanceSym3.IsConvexBody C)\n  (hs : ∀ (x : PlanarReserve.E), x ∈ C ↔ -x ∈ C) (ν : MeasureTheory.Measure PlanarReserve.E)\n  [MeasureTheory.IsProbabilityMeasure ν] (hν : ∀ᵐ (x : PlanarReserve.E) ∂ν, x ∈ C)\n  (hz : ∫ (x : PlanarReserve.E), x ∂ν = 0) (hdom : ENNReal.ofReal (12104 / 12129) • FinanceSym3.uniformOn C ≤ ν) (n : ℕ)\n  (hn : 3 ≤ n) :\n  ∃ π,\n    MeasureTheory.IsProbabilityMeasure π ∧\n      (∀ (i : Fin n), MeasureTheory.Measure.map (fun v => v i) π = ν) ∧\n        ∀ᵐ (v : Fin n → PlanarReserve.E) ∂π, ∑ i, v i = 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PlanarReserve.measurableSandwich",
+          "module": "MeasurableSandwich",
+          "check": "PlanarReserve.measurableSandwich (C : Set PlanarReserve.E) (hC : FinanceSym3.IsConvexBody C)\n  (hs : ∀ (x : PlanarReserve.E), x ∈ C ↔ -x ∈ C) (K : Set PlanarReserve.E)\n  (hK : MeasureTheory.NullMeasurableSet K MeasureTheory.volume) (hb : Bornology.IsBounded K)\n  (hz : ∫ (x : FinanceSym3.V 2), x ∂FinanceSym3.uniformOn K = 0) (hsub : C ⊆ K) (hout : K ⊆ (1001 / 1000) • C) (n : ℕ)\n  (hn : 3 ≤ n) :\n  ∃ π,\n    MeasureTheory.IsProbabilityMeasure π ∧\n      (∀ (i : Fin n), MeasureTheory.Measure.map (fun v => v i) π = FinanceSym3.uniformOn K) ∧\n        ∀ᵐ (v : Fin n → PlanarReserve.E) ∂π, ∑ i, v i = 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PlanarReserve.planarMixture",
+          "module": "PlanarMixture",
+          "check": "PlanarReserve.planarMixture (C : Set PlanarReserve.E) (hC : FinanceSym3.IsConvexBody C)\n  (hs : ∀ (x : PlanarReserve.E), x ∈ C ↔ -x ∈ C) (a : ℝ) (ha : 1 ≤ a) (ha' : a < 2)\n  (σ : MeasureTheory.Measure PlanarReserve.E) [MeasureTheory.IsProbabilityMeasure σ]\n  (hσ : ∀ᵐ (x : PlanarReserve.E) ∂σ, x ∈ a • C) (hz : ∫ (x : PlanarReserve.E), x ∂σ = 0) (p : ℝ) (hp : 0 ≤ p)\n  (hp' : p ≤ 25 * (1 - a / 2) ^ 2 / 3026) (n : ℕ) (hn : 3 ≤ n) :\n  ∃ π,\n    MeasureTheory.IsProbabilityMeasure π ∧\n      (∀ (i : Fin n),\n          MeasureTheory.Measure.map (fun v => v i) π =\n            ENNReal.ofReal (1 / (1 + p)) • (FinanceSym3.uniformOn C + ENNReal.ofReal p • σ)) ∧\n        ∀ᵐ (v : Fin n → PlanarReserve.E) ∂π, ∑ i, v i = 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PlanarReserve.reflectionArea",
+          "module": "ReflectionArea",
+          "check": "PlanarReserve.reflectionArea (K : Set PlanarReserve.E) (hK : FinanceSym3.IsConvexBody K)\n  (hz : ∫ (x : FinanceSym3.V 2), x ∂FinanceSym3.uniformOn K = 0)\n  (harea : 556 / 557 * MeasureTheory.volume.real K ≤ MeasureTheory.volume.real (K ∩ -K)) (n : ℕ) (hn : 3 ≤ n) :\n  ∃ π,\n    MeasureTheory.IsProbabilityMeasure π ∧\n      (∀ (i : Fin n), MeasureTheory.Measure.map (fun v => v i) π = FinanceSym3.uniformOn K) ∧\n        ∀ᵐ (v : Fin n → PlanarReserve.E) ∂π, ∑ i, v i = 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regular-polygons",
+      "directory": "src/regular-polygons",
+      "sources": [
+        {
+          "file": "RegularMix.lean",
+          "sha256": "59e026ffc86d52b04cda2dd2aeaa7918bf67512b346b63a89c72e42e5612026f"
+        },
+        {
+          "file": "Specification.lean",
+          "sha256": "e25f1b9896f4babbd20e641cec9d3ed823755d043203ba816c3353d7c86e9406"
+        },
+        {
+          "file": "Golden.lean",
+          "sha256": "bb00699ca2b219f1ccdfe8f10d89c9fa7417c18a2e0a506418a943cf2d4f8756"
+        },
+        {
+          "file": "Chart.lean",
+          "sha256": "d4fc7fa6fbd5ddb4ceed6ec5559fa472c96b5089a7145ec4e77de8eb6bced38b"
+        },
+        {
+          "file": "Normals.lean",
+          "sha256": "1f20520a9346b7fc287fc6094ebb980b89d123a2db808c6c9331c8e633d28751"
+        },
+        {
+          "file": "Averages.lean",
+          "sha256": "f2114191443521b55a40a62f8a5e5076da768073fa6eb690865f67f0897e6b5c"
+        },
+        {
+          "file": "Region.lean",
+          "sha256": "bf8216623df9a406c604140d3718d9ae54b03a99d8cf54928465a79cdd7fa726"
+        },
+        {
+          "file": "Transport.lean",
+          "sha256": "d33838757b0eaf1a7b0c90f0648df287ceb678ec9940700346840d6464129cef"
+        },
+        {
+          "file": "Simplex.lean",
+          "sha256": "f4a0e3b0d07e0e38beba5173d0bb7a0fb3f4dd7bcfda6198047f9f937042771f"
+        },
+        {
+          "file": "Support.lean",
+          "sha256": "e4441dfb24b7b1d59f17f175646205380dbeae21c3230d73ed453d751841cb5c"
+        },
+        {
+          "file": "Spline.lean",
+          "sha256": "5b4bf774639638776cccdb27f47a9ba7318d208d582c3a6bdc105a745e6deac1"
+        },
+        {
+          "file": "Axis.lean",
+          "sha256": "ae420ffaae92a73c8fa87f2b920c3ee614e133bc4eb084a277d8134c3c42e08b"
+        },
+        {
+          "file": "Fibres.lean",
+          "sha256": "92e7f73417d8068faa96ca051c90548ee2903692300c10fb44e12a54185b3d15"
+        },
+        {
+          "file": "TestDual.lean",
+          "sha256": "f914fd0fb8cfd2f18304fa17ad1c581a51967d5f50e3ee85ae1357a29655c1b9"
+        },
+        {
+          "file": "Pentagon3.lean",
+          "sha256": "b98b8ab98e410ba89de6f5b119a3647f416feac8e72439c1ae2324c675d28b20"
+        },
+        {
+          "file": "RestSpec.lean",
+          "sha256": "233dc2152020680208c215e772d30ca0b954d242cb1335959cc2bdffed067425"
+        },
+        {
+          "file": "JoinBlocks.lean",
+          "sha256": "ea6290985d636e4293654868b450040e773cb3cb2f51a34937b56332fe134769"
+        },
+        {
+          "file": "ManyDual.lean",
+          "sha256": "b7bc58d66e19321339f9d84bca598be7653e80ee47d5e92089f1dca4e261287e"
+        },
+        {
+          "file": "Plane.lean",
+          "sha256": "d937599cdfb22b583c89250dfcc45c3c0d5e7f5b02ecb6bba62d06f0efc3bdad"
+        },
+        {
+          "file": "Contraction.lean",
+          "sha256": "6b17970b436c88dfdab6e045658ff3a93f6b4b1df8dccd63fa8b6bab43cc4f5a"
+        },
+        {
+          "file": "Direct.lean",
+          "sha256": "7d47cbd231cb133764d7d6a8e15beb66a1fc92417ac386eaac4afaf9c6a6fd2e"
+        },
+        {
+          "file": "Angles.lean",
+          "sha256": "cb56f8bbeb9908b32d8289bb16d05153e257651c0d9da2e6c69ee1cd167c990a"
+        },
+        {
+          "file": "Parity.lean",
+          "sha256": "2f3d504c40694f14efaac10baf25f591dffa7365a6cb3768579e5c814b7381ca"
+        },
+        {
+          "file": "SymmetricBody.lean",
+          "sha256": "07ee4ce3cdd759c21c0a6bb3c24f38576ff0407f961df5cea877442da08e8d6b"
+        },
+        {
+          "file": "EvenShape.lean",
+          "sha256": "fdf6138098e292995b9e79bf4e17b9fab82c403fa089533111413044f4c4bd26"
+        },
+        {
+          "file": "Similarity.lean",
+          "sha256": "bcd0073b9f84474d455b9134d0803d91371a4351aad22f648bc575a5c751bd24"
+        },
+        {
+          "file": "RegularRange.lean",
+          "sha256": "792023eca99f8d322a8ef5fb1462f75e8347ca7baeece9491bce29788854f91a"
+        },
+        {
+          "file": "Slice.lean",
+          "sha256": "4988a556de1e44f08bd3578c32515101813b511a9185ff72ce1441c292ef207e"
+        },
+        {
+          "file": "MergeIntervals.lean",
+          "sha256": "61fd832ad93a904df1a2728f444e91caf7ea8a0895f9cbb3e107ac7233d0b5fc"
+        },
+        {
+          "file": "Tables.lean",
+          "sha256": "42a6ff66962396f24a8179a7fe69ba8e45b63c9f988dc7366fb2b51704dd0fbe"
+        },
+        {
+          "file": "TriFibres.lean",
+          "sha256": "3ff34804af799f2dac2f61a4af3351b1cc321972b3b417d3361cda44b11417b2"
+        },
+        {
+          "file": "Triangle.lean",
+          "sha256": "58797b51489410d9cd392a5f9bb4e793c56913237c49d95ef56020ea86d40eb2"
+        },
+        {
+          "file": "SevenNumbers.lean",
+          "sha256": "9c80f58911190c5b3f19a3c6fdb91214d3beaeae2e98fd0a5e278bcbef937d99"
+        },
+        {
+          "file": "SevenWidth.lean",
+          "sha256": "a064ab3bcdd84eab6e470565e4db2d7b2f90ccf5638328104f1f32bc9469e436"
+        },
+        {
+          "file": "SevenChart.lean",
+          "sha256": "f2b853fef1d884dc5f2720f08b9c0cff1029beca740109e977a025803892e20d"
+        },
+        {
+          "file": "SevenSupport.lean",
+          "sha256": "d7a2fd9313952443715eca4420a04bcaa22f1b3dc3a25abfa463868d9a3f6da8"
+        },
+        {
+          "file": "SevenColumns.lean",
+          "sha256": "a81091958e29a4c7781afdbd25ae16a67774d097f294483a27386b1605928c31"
+        },
+        {
+          "file": "SevenWeights.lean",
+          "sha256": "090ad13ee12e7492aceb4c8d6bdc28cd13369267df97eac4bd9b8f9e1a2fdbfa"
+        },
+        {
+          "file": "Heptagon.lean",
+          "sha256": "23f51cd841e9f4d9fd57159272700817f393b8b19c69cbbee9dd6523da61396a"
+        },
+        {
+          "file": "RegularAll.lean",
+          "sha256": "fa03b5957cb8524f11270c3574bde66f85be917ada4106f043db775d9fadacc7"
+        }
+      ],
+      "targets": [
+        {
+          "name": "RegularMix.heptagon4",
+          "module": "Direct",
+          "check": "RegularMix.heptagon4 (θ : ℝ) : RegularMix.Joint (RegularMix.polygon 7 0 1 θ) 4 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "RegularMix.heptagon5",
+          "module": "Direct",
+          "check": "RegularMix.heptagon5 (θ : ℝ) : RegularMix.Joint (RegularMix.polygon 7 0 1 θ) 5 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "RegularMix.heptagon8",
+          "module": "Direct",
+          "check": "RegularMix.heptagon8 (θ : ℝ) : RegularMix.Joint (RegularMix.polygon 7 0 1 θ) 8 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "RegularMix.pentagon4",
+          "module": "Direct",
+          "check": "RegularMix.pentagon4 (θ : ℝ) : RegularMix.Joint (RegularMix.polygon 5 0 1 θ) 4 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "RegularMix.regularAll",
+          "module": "RegularAll",
+          "check": "RegularMix.regularAll (k n : ℕ) (hk : 3 ≤ k) (hn : 3 ≤ n) (c : RegularMix.E) (r θ : ℝ) (hr : 0 < r) :\n  RegularMix.AreaOK (RegularMix.polygon k c r θ) ∧\n    MeasureTheory.Integrable (fun x => x) (RegularMix.uniformOn (RegularMix.polygon k c r θ)) ∧\n      ∫ (x : RegularMix.E), x ∂RegularMix.uniformOn (RegularMix.polygon k c r θ) = c ∧\n        RegularMix.Joint (RegularMix.polygon k c r θ) n (↑n • c)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simplex-cone",
+      "directory": "src/simplex-cone",
+      "sources": [
+        {
+          "file": "ConeBase.lean",
+          "sha256": "923bc3437c83c00d4d94eb74736b5028b0cb3c94dff4d9f164ef3e593792a658"
+        },
+        {
+          "file": "SimplexLaw.lean",
+          "sha256": "02c2a6c314a6c3a51c99be82edbeb692d78d94021256abe0acf6535526e43288"
+        },
+        {
+          "file": "SimplexSlice.lean",
+          "sha256": "442e4b57bf6731c3008474a2f762f594266f091c3a4dd749329b3887ff585475"
+        },
+        {
+          "file": "BetaMoments.lean",
+          "sha256": "0ed6a5416026adf27f6d721c256454976c078974e6176438995d19e93822b91d"
+        },
+        {
+          "file": "SliceMoments.lean",
+          "sha256": "1af5391d80ffa9d8dc3a68bc4813ab91a779ee516b55fd9bffc35a0df1bc6360"
+        },
+        {
+          "file": "CriticalHeight.lean",
+          "sha256": "392c5413470a1bcd8dfc0243a246b67c74d246fad733a4c4c9b95ecee6bfb7e1"
+        },
+        {
+          "file": "RankVolume.lean",
+          "sha256": "8223152aed04aa3f8ddc93c93228d9c95d8966f65e14c638aa71c4ddfddd7558"
+        },
+        {
+          "file": "ComplexVolume.lean",
+          "sha256": "3fea4ee40d0befa136fda33a22ce46ecac51318bf77597bfa697a1dbaf0d7c8d"
+        },
+        {
+          "file": "CellLaw.lean",
+          "sha256": "7b4dfe1ca6b1c357c7bf8cd22a87fae5970b6c5606333e0c8f2bc09445d3001d"
+        },
+        {
+          "file": "SphereLaw.lean",
+          "sha256": "e4ced170a76ff44a26eae97902406b1bed5ae417f5de04ad87cba2771cdce8d2"
+        },
+        {
+          "file": "FrameTurn.lean",
+          "sha256": "738dadad46c7d78fc579db0a8a2cdc0dd378018a3b749d385f668a691fa1911b"
+        },
+        {
+          "file": "FrameExist.lean",
+          "sha256": "529e81ca41e7d170e7d4406ab0a90ba7460b756d1ad755290fe53a235ed8c50e"
+        },
+        {
+          "file": "UnitaryAverage.lean",
+          "sha256": "682a6eb5ec6bbe9fe6b22e9fb1922be52491aff5efb54bd309dd850b6bbc357a"
+        },
+        {
+          "file": "WeightedTest.lean",
+          "sha256": "98a6c94e7bcb2741a4f5ee20c80072d64753338d584d4adfe4512102b5520c01"
+        },
+        {
+          "file": "IntervalMix.lean",
+          "sha256": "49505cdca9b4048ff98e84f4299b19ae17a93a6a587793f7ac94cbacf02434e8"
+        },
+        {
+          "file": "IntervalSelect.lean",
+          "sha256": "c3e123c0420fafe5bc3cca8d362bba50e894b82b6dfdda8d02c2147eff0761c6"
+        },
+        {
+          "file": "Contact.lean",
+          "sha256": "5aeec4a990f0e03f3b0b01c741ba4b158c5020d87f67b192bc153919e5ad3d56"
+        },
+        {
+          "file": "ScalarDualHeight.lean",
+          "sha256": "c6199a1e2e8fa70a1bde9896cec9ae0981e815783a310aa7d638678a25fc735a"
+        },
+        {
+          "file": "TiltDerivative.lean",
+          "sha256": "e1a85fd1a540e1b868e106ee42f3d1648a208119d869070b57039586a04b05d4"
+        },
+        {
+          "file": "HeightResult.lean",
+          "sha256": "1c66db747a8f6dbf1a7e42580a44323666159ba82c367bf9c89fd9adb745a303"
+        },
+        {
+          "file": "JoinHeight.lean",
+          "sha256": "940eb9821e7c8703fb685a8e88943f90b7e7eeae201534f3a0bb785205a5b19c"
+        },
+        {
+          "file": "SimplexVolume.lean",
+          "sha256": "777fb0cd1d99dc12efe6cca6719d57714f2e6c320731c8a0a324eb6783c1b3f2"
+        },
+        {
+          "file": "ConePartition.lean",
+          "sha256": "d14c591ecff4f266eef05aec346c5b39b06e6d53a6f1e7e7498ce771a636eb71"
+        },
+        {
+          "file": "ConeRadial.lean",
+          "sha256": "58f322352557765ec1343ba34f0a0524fed404b968b7f3fc8c3628ceb18b83ec"
+        },
+        {
+          "file": "ConeMarginal.lean",
+          "sha256": "fb4cd6021fdebd8a7f4a41d1cab98c3c98f6ec31403c8c1c9e9a29b8593a088d"
+        },
+        {
+          "file": "JoinRows.lean",
+          "sha256": "ae02a8fd7a53507f877d56dfb328fe3c9eca02db71e7aa6b133b6543eeb7a6fc"
+        },
+        {
+          "file": "JoinMarginals.lean",
+          "sha256": "2aa57403ed36b70c2d5d8f28f665316fdad621b334fe548545e6497e24095154"
+        },
+        {
+          "file": "SimplexConeMain.lean",
+          "sha256": "58cade31866220ce58893d31520cc6d551eaea13ddbf468e7b09401febb5750c"
+        }
+      ],
+      "targets": [
+        {
+          "name": "SimplexCone.main",
+          "module": "SimplexConeMain",
+          "check": "SimplexCone.main (d : ℕ) (hd : 2 ≤ d) (p : Fin (d + 1) → EuclideanSpace ℝ (Fin d)) (hp : AffineIndependent ℝ p)\n  (hc : Finset.centroid ℝ Finset.univ p = 0) (n : ℕ) (hn : d + 1 ≤ n) (z : EuclideanSpace ℝ (Fin d)) :\n  have K := (convexHull ℝ) (Set.range p);\n  have μ := OMA.S_finance_convex_body_complete_mixability.uniformOn K;\n  have ν := MeasureTheory.Measure.map (SimplexCone.rayWith K z) μ;\n  ∃ π,\n    MeasureTheory.IsProbabilityMeasure π ∧\n      MeasureTheory.Measure.map (fun x => x ⟨0, lt_of_lt_of_le (Nat.succ_pos d) hn⟩) π = ν ∧\n        (∀ (i : Fin n), ↑i ≠ 0 → MeasureTheory.Measure.map (fun x => x i) π = μ) ∧\n          ∀ᵐ (x : Fin n → EuclideanSpace ℝ (Fin d)) ∂π, ∑ i, x i = 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ]
+}
